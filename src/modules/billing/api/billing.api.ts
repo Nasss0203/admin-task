@@ -11,8 +11,14 @@ import type {
   AdminBillingSubscriptionListParams,
   AdminBillingWebhookEventList,
   AdminBillingWebhookEventListParams,
+  AdminMarketplaceCommissionRate,
+  AdminMarketplaceCommissionSettings,
+  AdminMarketplaceSaleList,
+  AdminMarketplaceSaleListParams,
+  AdminMarketplaceSalesOverview,
   CreateAdminBillingPlanPriceVersionInput,
   UpdateAdminBillingPlanInput,
+  UpdateAdminMarketplaceCommissionRateInput,
 } from "../types";
 
 export const billingApi = {
@@ -81,6 +87,35 @@ export const billingApi = {
     return apiClient.get<AdminBillingWebhookEventList>(
       "/admin/billing/webhook-events",
       { params },
+    );
+  },
+
+  getCommissionRate(): Promise<AdminMarketplaceCommissionSettings> {
+    return apiClient.get<AdminMarketplaceCommissionSettings>(
+      "/admin/marketplace/commission-rate",
+    );
+  },
+
+  getMarketplaceSalesOverview(): Promise<AdminMarketplaceSalesOverview> {
+    return apiClient.get<AdminMarketplaceSalesOverview>(
+      "/admin/marketplace/sales/overview",
+    );
+  },
+
+  getMarketplaceSales(
+    params: AdminMarketplaceSaleListParams = {},
+  ): Promise<AdminMarketplaceSaleList> {
+    return apiClient.get<AdminMarketplaceSaleList>("/admin/marketplace/sales", {
+      params,
+    });
+  },
+
+  updateCommissionRate(
+    input: UpdateAdminMarketplaceCommissionRateInput,
+  ): Promise<AdminMarketplaceCommissionRate> {
+    return apiClient.put<AdminMarketplaceCommissionRate>(
+      "/admin/marketplace/commission-rate",
+      input,
     );
   },
 };

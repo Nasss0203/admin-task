@@ -1,5 +1,5 @@
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
-import { RefreshCw, Webhook } from "lucide-react";
+import { Percent, RefreshCw, Webhook } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,9 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/shared/components/PageHeader";
 
+import { BillingCommissionPanel } from "../components/BillingCommissionPanel";
+import { BillingMarketplaceSalesCards } from "../components/BillingMarketplaceSalesCards";
+import { BillingMarketplaceSalesTable } from "../components/BillingMarketplaceSalesTable";
 import { BillingOverviewCards } from "../components/BillingOverviewCards";
 import { BillingPaymentOrdersTable } from "../components/BillingPaymentOrdersTable";
 import { BillingPlansTable } from "../components/BillingPlansTable";
@@ -19,7 +22,8 @@ type BillingTab =
 	| "subscriptions"
 	| "plans"
 	| "payment-orders"
-	| "webhook-events";
+	| "webhook-events"
+	| "commission";
 
 export function BillingPage() {
 	const [activeTab, setActiveTab] = useState<BillingTab>("subscriptions");
@@ -107,6 +111,11 @@ export function BillingPage() {
 						<Webhook className='size-3.5' />
 						Webhook events
 					</TabsTrigger>
+
+					<TabsTrigger value='commission'>
+						<Percent className='size-3.5' />
+						Commission
+					</TabsTrigger>
 				</TabsList>
 			</Tabs>
 
@@ -122,6 +131,14 @@ export function BillingPage() {
 
 			{activeTab === "webhook-events" ? (
 				<BillingWebhookEventsTable />
+			) : null}
+
+			{activeTab === "commission" ? (
+				<div className='space-y-6'>
+					<BillingMarketplaceSalesCards />
+					<BillingCommissionPanel />
+					<BillingMarketplaceSalesTable />
+				</div>
 			) : null}
 		</div>
 	);

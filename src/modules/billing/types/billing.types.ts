@@ -217,3 +217,58 @@ export interface AdminBillingWebhookEventListParams extends PaginationParams {
 
 export type AdminBillingWebhookEventList =
   PaginatedResult<AdminBillingWebhookEvent>;
+
+export interface AdminMarketplaceCommissionRate {
+  id: string;
+  rateBps: number;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface AdminMarketplaceCommissionSettings {
+  rateBps: number;
+  history: AdminMarketplaceCommissionRate[];
+}
+
+export interface UpdateAdminMarketplaceCommissionRateInput {
+  rateBps: number;
+}
+
+export interface AdminMarketplaceSalesTotals {
+  grossSales: number;
+  platformRevenue: number;
+  creatorEarnings: number;
+  paidPurchases: number;
+}
+
+export interface AdminMarketplaceSalesOverview {
+  thisMonth: AdminMarketplaceSalesTotals;
+  allTime: AdminMarketplaceSalesTotals;
+  timeZone: string;
+  currency: string;
+}
+
+export interface AdminMarketplaceSaleUser {
+  id: string;
+  email: string;
+  username: string;
+}
+
+export interface AdminMarketplaceSale {
+  id: string;
+  orderCode: string;
+  provider: BillingProvider | null;
+  template: { id: string; name: string };
+  buyer: AdminMarketplaceSaleUser;
+  creator: AdminMarketplaceSaleUser;
+  amount: number;
+  commissionRateBps: number;
+  platformFeeAmount: number;
+  creatorEarnings: number;
+  currency: string;
+  paidAt: string;
+}
+
+export type AdminMarketplaceSaleListParams = PaginationParams;
+
+export type AdminMarketplaceSaleList = PaginatedResult<AdminMarketplaceSale>;
