@@ -23,3 +23,15 @@ export interface AdminUserDetail extends AdminUserSummary {
   avatarUrl: string | null;
   updatedAt: string;
 }
+
+export interface AdminUserStatusResult {
+  id: string;
+  isActive: boolean;
+  updatedAt: string;
+}
+
+export interface AdminUserRoleResult {
+  id: string;
+  systemRole: SystemRole;
+  updatedAt: string;
+}

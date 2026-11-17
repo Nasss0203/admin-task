@@ -13,6 +13,7 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
+	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
@@ -24,13 +25,18 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { TablePagination } from "@/shared/components/TablePagination";
+import { useAdminAccess } from "@/modules/auth/hooks";
 import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
 import { StatusBadge } from "@/shared/components/StatusBadge";
+import { TablePagination } from "@/shared/components/TablePagination";
+import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
 import { useAdminUsers } from "../hooks";
+import type { AdminUserSummary } from "../types";
 import { ROLE_LABELS } from "../utils/user-labels";
 import { UserDetailDialog } from "./UserDetailDialog";
+import { UserRoleDialog } from "./UserRoleDialog";
+import { UserStatusDialog } from "./UserStatusDialog";
 
 const PAGE_SIZE = 10;
 
@@ -39,6 +45,19 @@ const COLUMN_COUNT = 6;
 export function UsersTable() {
 	const [page, setPage] = useState(1);
 	const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+	const [statusTarget, setStatusTarget] = useState<AdminUserSummary | null>(
+		null,
+	);
+	const [roleTarget, setRoleTarget] = useState<AdminUserSummary | null>(null);
+
+	const { data: access } = useAdminAccess();
+	const permissions = access?.permissions ?? [];
+	const canUpdateStatus = permissions.includes(
+		ADMIN_PERMISSIONS.USERS_STATUS_UPDATE,
+	);
+	const canUpdateRole = permissions.includes(
+		ADMIN_PERMISSIONS.USERS_ROLE_UPDATE,
+	);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
 
@@ -211,6 +230,40 @@ export function UsersTable() {
 												>
 													View details
 												</DropdownMenuItem>
+
+												{user.id !== access?.userId &&
+												(canUpdateStatus || canUpdateRole) ? (
+													<>
+														<DropdownMenuSeparator />
+
+														{canUpdateRole ? (
+															<DropdownMenuItem
+																onSelect={() =>
+																	setRoleTarget(user)
+																}
+															>
+																Change role
+															</DropdownMenuItem>
+														) : null}
+
+														{canUpdateStatus ? (
+															<DropdownMenuItem
+																variant={
+																	user.isActive
+																		? "destructive"
+																		: "default"
+																}
+																onSelect={() =>
+																	setStatusTarget(user)
+																}
+															>
+																{user.isActive
+																	? "Lock account"
+																	: "Unlock account"}
+															</DropdownMenuItem>
+														) : null}
+													</>
+												) : null}
 											</DropdownMenuContent>
 										</DropdownMenu>
 									</TableCell>
@@ -234,6 +287,20 @@ export function UsersTable() {
 				userId={selectedUserId}
 				onOpenChange={(open) => {
 					if (!open) setSelectedUserId(null);
+				}}
+			/>
+
+			<UserStatusDialog
+				user={statusTarget}
+				onOpenChange={(open) => {
+					if (!open) setStatusTarget(null);
+				}}
+			/>
+
+			<UserRoleDialog
+				user={roleTarget}
+				onOpenChange={(open) => {
+					if (!open) setRoleTarget(null);
 				}}
 			/>
 		</Card>
