@@ -1,0 +1,206 @@
+import { useState, type FormEvent } from "react";
+import { Search } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+	Card,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
+import { TablePagination } from "@/shared/components/TablePagination";
+import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { StatusBadge } from "@/shared/components/StatusBadge";
+
+import { useAdminUsers } from "../hooks";
+import type { SystemRole } from "../types";
+
+const PAGE_SIZE = 10;
+
+const COLUMN_COUNT = 5;
+
+const ROLE_LABELS: Record<SystemRole, string> = {
+	USER: "User",
+	SYSTEM_ADMIN: "System admin",
+	SUPER_ADMIN: "Super admin",
+};
+
+export function UsersTable() {
+	const [page, setPage] = useState(1);
+	const [draftSearch, setDraftSearch] = useState("");
+	const [search, setSearch] = useState("");
+
+	const query = useAdminUsers({
+		page,
+		limit: PAGE_SIZE,
+		search: search || undefined,
+	});
+
+	function handleSearch(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		setPage(1);
+		setSearch(draftSearch.trim());
+	}
+
+	const items = query.data?.items ?? [];
+
+	return (
+		<Card className='gap-0 overflow-hidden py-0 shadow-none'>
+			<CardHeader className='border-b py-4'>
+				<div className='flex items-start justify-between gap-4'>
+					<div>
+						<CardTitle>All users</CardTitle>
+
+						<CardDescription>
+							Accounts, system roles and status.
+						</CardDescription>
+					</div>
+
+					{query.isFetching ? (
+						<span className='text-xs text-muted-foreground'>
+							Updating…
+						</span>
+					) : null}
+				</div>
+			</CardHeader>
+
+			<div className='border-b p-4'>
+				<form
+					onSubmit={handleSearch}
+					className='flex max-w-md min-w-64 gap-2'
+				>
+					<div className='relative flex-1'>
+						<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
+
+						<Input
+							value={draftSearch}
+							onChange={(event) =>
+								setDraftSearch(event.target.value)
+							}
+							maxLength={100}
+							className='pl-9'
+							placeholder='Search email or username...'
+						/>
+					</div>
+
+					<Button type='submit' variant='outline'>
+						Search
+					</Button>
+				</form>
+			</div>
+
+			<div className='overflow-x-auto'>
+				<Table>
+					<TableHeader>
+						<TableRow>
+							<TableHead className='min-w-64 pl-6'>User</TableHead>
+							<TableHead>Role</TableHead>
+							<TableHead>Status</TableHead>
+							<TableHead>Email</TableHead>
+							<TableHead className='min-w-40'>Joined</TableHead>
+						</TableRow>
+					</TableHeader>
+
+					<TableBody>
+						{query.isPending ? (
+							<TableRow>
+								<TableCell
+									colSpan={COLUMN_COUNT}
+									className='h-32 text-center text-muted-foreground'
+								>
+									Loading users…
+								</TableCell>
+							</TableRow>
+						) : query.isError ? (
+							<TableRow>
+								<TableCell
+									colSpan={COLUMN_COUNT}
+									className='h-32 text-center text-rose-600'
+								>
+									{query.error instanceof Error
+										? query.error.message
+										: "Unable to load users"}
+								</TableCell>
+							</TableRow>
+						) : items.length === 0 ? (
+							<TableRow>
+								<TableCell
+									colSpan={COLUMN_COUNT}
+									className='h-32 text-center text-muted-foreground'
+								>
+									No users found.
+								</TableCell>
+							</TableRow>
+						) : (
+							items.map((user) => (
+								<TableRow key={user.id}>
+									<TableCell className='pl-6'>
+										<p className='font-medium'>
+											{user.username}
+										</p>
+										<p className='mt-0.5 font-mono text-[11px] text-muted-foreground'>
+											{user.email}
+										</p>
+									</TableCell>
+
+									<TableCell>
+										<Badge
+											variant='secondary'
+											className='font-normal'
+										>
+											{ROLE_LABELS[user.systemRole]}
+										</Badge>
+									</TableCell>
+
+									<TableCell>
+										<StatusBadge
+											status={
+												user.isActive
+													? "active"
+													: "suspended"
+											}
+											label={
+												user.isActive
+													? "Active"
+													: "Locked"
+											}
+										/>
+									</TableCell>
+
+									<TableCell className='text-xs'>
+										{user.isEmailVerified
+											? "Verified"
+											: "Not verified"}
+									</TableCell>
+
+									<TableCell className='text-xs text-muted-foreground'>
+										{formatDateTime(user.createdAt)}
+									</TableCell>
+								</TableRow>
+							))
+						)}
+					</TableBody>
+				</Table>
+			</div>
+
+			<TablePagination
+				page={query.data?.page ?? page}
+				limit={query.data?.limit ?? PAGE_SIZE}
+				total={query.data?.total ?? 0}
+				totalPages={query.data?.totalPages ?? 0}
+				isFetching={query.isFetching}
+				onPageChange={setPage}
+			/>
+		</Card>
+	);
+}

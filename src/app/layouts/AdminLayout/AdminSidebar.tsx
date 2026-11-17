@@ -55,15 +55,6 @@ export function AdminSidebar({ className, onNavigate }: AdminSidebarProps) {
           ))}
         </div>
       </nav>
-      <div className="shrink-0 border-t border-sidebar-border p-3">
-        <div className="rounded-xl bg-sidebar-accent/75 p-3">
-          <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-medium text-white">System status</span>
-            <span className="flex items-center gap-1.5 text-emerald-300"><span className="size-1.5 rounded-full bg-emerald-400" /> Operational</span>
-          </div>
-          <p className="text-[11px] leading-4 text-sidebar-foreground/50">Last health check 24 seconds ago</p>
-        </div>
-      </div>
     </aside>
   )
 }

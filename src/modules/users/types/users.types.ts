@@ -1,0 +1,20 @@
+import type {
+  PaginatedResult,
+  PaginationParams,
+} from "@/shared/types/pagination.types";
+
+export type SystemRole = "USER" | "SYSTEM_ADMIN" | "SUPER_ADMIN";
+
+export interface AdminUserSummary {
+  id: string;
+  email: string;
+  username: string;
+  systemRole: SystemRole;
+  isActive: boolean;
+  isEmailVerified: boolean;
+  createdAt: string;
+}
+
+export type AdminUserListParams = PaginationParams;
+
+export type AdminUserList = PaginatedResult<AdminUserSummary>;

@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react"
 import {
-  Activity, BellRing, Blocks, Bot, Building2, Command, CreditCard,
+  BellRing, Blocks, Bot, Building2, Command, CreditCard,
   FileStack, Flag, FolderKanban, Gauge, LifeBuoy, LockKeyhole,
-  Search, Settings2, ShieldCheck, Sparkles, Users, Workflow,
+  Search, ShieldCheck, Sparkles, Users, Workflow,
 } from "lucide-react"
 
 export type NavigationItem = { label: string; href: string; icon: LucideIcon }
@@ -33,9 +33,7 @@ export const adminNavigation: NavigationGroup[] = [
   { label: "Trust & system", items: [
     { label: "Audit & security", href: "/security", icon: ShieldCheck },
     { label: "Support", href: "/support", icon: LifeBuoy },
-    { label: "Monitoring", href: "/monitoring", icon: Activity },
     { label: "Access control", href: "/access-control", icon: LockKeyhole },
-    { label: "System settings", href: "/system", icon: Settings2 },
   ] },
 ]
 

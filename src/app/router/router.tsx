@@ -213,18 +213,6 @@ export const router = createBrowserRouter([
 					},
 
 					{
-						path: "monitoring",
-						lazy: async () => {
-							const module =
-								await import("@/modules/monitoring/pages/MonitoringPage");
-
-							return {
-								Component: module.MonitoringPage,
-							};
-						},
-					},
-
-					{
 						path: "access-control",
 						lazy: async () => {
 							const module =
@@ -232,18 +220,6 @@ export const router = createBrowserRouter([
 
 							return {
 								Component: module.AccessControlPage,
-							};
-						},
-					},
-
-					{
-						path: "system",
-						lazy: async () => {
-							const module =
-								await import("@/modules/system/pages/SystemSettingsPage");
-
-							return {
-								Component: module.SystemSettingsPage,
 							};
 						},
 					},

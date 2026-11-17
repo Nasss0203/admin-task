@@ -33,7 +33,7 @@ import type {
 	BillingWebhookStatus,
 } from "../types/billing.types";
 import { formatDateTime } from "../utils/billing-formatters";
-import { BillingPagination } from "./BillingPagination";
+import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingStatusBadge } from "./BillingStatusBadge";
 
 const PAGE_SIZE = 20;
@@ -446,7 +446,7 @@ export function BillingWebhookEventsTable() {
 				</Table>
 			</div>
 
-			<BillingPagination
+			<TablePagination
 				page={query.data?.page ?? page}
 				limit={query.data?.limit ?? PAGE_SIZE}
 				total={query.data?.total ?? 0}
