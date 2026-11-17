@@ -15,7 +15,10 @@ export interface AdminUserSummary {
   createdAt: string;
 }
 
-export type AdminUserListParams = PaginationParams;
+export interface AdminUserListParams extends PaginationParams {
+  isActive?: boolean;
+  systemRole?: SystemRole;
+}
 
 export type AdminUserList = PaginatedResult<AdminUserSummary>;
 

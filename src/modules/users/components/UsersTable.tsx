@@ -18,6 +18,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import {
 	Table,
 	TableBody,
 	TableCell,
@@ -32,7 +39,7 @@ import { TablePagination } from "@/shared/components/TablePagination";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
 import { useAdminUsers } from "../hooks";
-import type { AdminUserSummary } from "../types";
+import type { AdminUserSummary, SystemRole } from "../types";
 import { ROLE_LABELS } from "../utils/user-labels";
 import { UserDetailDialog } from "./UserDetailDialog";
 import { UserRoleDialog } from "./UserRoleDialog";
@@ -41,6 +48,14 @@ import { UserStatusDialog } from "./UserStatusDialog";
 const PAGE_SIZE = 10;
 
 const COLUMN_COUNT = 6;
+
+type StatusFilter = "ALL" | "ACTIVE" | "LOCKED";
+
+const STATUS_FILTER_VALUES: Record<StatusFilter, boolean | undefined> = {
+	ALL: undefined,
+	ACTIVE: true,
+	LOCKED: false,
+};
 
 export function UsersTable() {
 	const [page, setPage] = useState(1);
@@ -60,11 +75,15 @@ export function UsersTable() {
 	);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
+	const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
+	const [roleFilter, setRoleFilter] = useState<SystemRole | "ALL">("ALL");
 
 	const query = useAdminUsers({
 		page,
 		limit: PAGE_SIZE,
 		search: search || undefined,
+		isActive: STATUS_FILTER_VALUES[statusFilter],
+		systemRole: roleFilter === "ALL" ? undefined : roleFilter,
 	});
 
 	function handleSearch(event: FormEvent<HTMLFormElement>) {
@@ -95,7 +114,7 @@ export function UsersTable() {
 				</div>
 			</CardHeader>
 
-			<div className='border-b p-4'>
+			<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center'>
 				<form
 					onSubmit={handleSearch}
 					className='flex max-w-md min-w-64 gap-2'
@@ -118,6 +137,47 @@ export function UsersTable() {
 						Search
 					</Button>
 				</form>
+
+				<div className='flex flex-wrap gap-2'>
+					<Select
+						value={statusFilter}
+						onValueChange={(value) => {
+							setStatusFilter(value as StatusFilter);
+							setPage(1);
+						}}
+					>
+						<SelectTrigger className='w-40' aria-label='Filter by status'>
+							<SelectValue />
+						</SelectTrigger>
+
+						<SelectContent>
+							<SelectItem value='ALL'>All statuses</SelectItem>
+							<SelectItem value='ACTIVE'>Active</SelectItem>
+							<SelectItem value='LOCKED'>Locked</SelectItem>
+						</SelectContent>
+					</Select>
+
+					<Select
+						value={roleFilter}
+						onValueChange={(value) => {
+							setRoleFilter(value as SystemRole | "ALL");
+							setPage(1);
+						}}
+					>
+						<SelectTrigger className='w-40' aria-label='Filter by role'>
+							<SelectValue />
+						</SelectTrigger>
+
+						<SelectContent>
+							<SelectItem value='ALL'>All roles</SelectItem>
+							{(Object.keys(ROLE_LABELS) as SystemRole[]).map((role) => (
+								<SelectItem key={role} value={role}>
+									{ROLE_LABELS[role]}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				</div>
 			</div>
 
 			<div className='overflow-x-auto'>
