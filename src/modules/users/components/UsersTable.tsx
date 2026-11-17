@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { MoreHorizontal, Search } from "lucide-react";
+import { MoreHorizontal, Search, X } from "lucide-react";
 
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,7 +48,7 @@ import { UserStatusDialog } from "./UserStatusDialog";
 
 const PAGE_SIZE = 10;
 
-const COLUMN_COUNT = 6;
+const COLUMN_COUNT = 5;
 
 type StatusFilter = "ALL" | "ACTIVE" | "LOCKED";
 
@@ -90,6 +91,17 @@ export function UsersTable() {
 		event.preventDefault();
 		setPage(1);
 		setSearch(draftSearch.trim());
+	}
+
+	const hasFilters =
+		search !== "" || statusFilter !== "ALL" || roleFilter !== "ALL";
+
+	function clearFilters() {
+		setDraftSearch("");
+		setSearch("");
+		setStatusFilter("ALL");
+		setRoleFilter("ALL");
+		setPage(1);
 	}
 
 	const items = query.data?.items ?? [];
@@ -177,7 +189,20 @@ export function UsersTable() {
 							))}
 						</SelectContent>
 					</Select>
+
+					{hasFilters ? (
+						<Button type='button' variant='ghost' onClick={clearFilters}>
+							<X className='size-4' />
+							Clear filters
+						</Button>
+					) : null}
 				</div>
+
+				{query.data ? (
+					<span className='text-sm text-muted-foreground lg:ml-auto'>
+						{query.data.total} {query.data.total === 1 ? "user" : "users"}
+					</span>
+				) : null}
 			</div>
 
 			<div className='overflow-x-auto'>
@@ -187,7 +212,6 @@ export function UsersTable() {
 							<TableHead className='min-w-64 pl-6'>User</TableHead>
 							<TableHead>Role</TableHead>
 							<TableHead>Status</TableHead>
-							<TableHead>Email</TableHead>
 							<TableHead className='min-w-40'>Joined</TableHead>
 							<TableHead className='pr-6' />
 						</TableRow>
@@ -227,12 +251,30 @@ export function UsersTable() {
 							items.map((user) => (
 								<TableRow key={user.id}>
 									<TableCell className='pl-6'>
-										<p className='font-medium'>
-											{user.username}
-										</p>
-										<p className='mt-0.5 font-mono text-[11px] text-muted-foreground'>
-											{user.email}
-										</p>
+										<div className='flex items-center gap-3'>
+											<Avatar className='size-8'>
+												<AvatarFallback className='bg-primary/10 text-xs font-semibold text-primary'>
+													{user.username.slice(0, 2).toUpperCase()}
+												</AvatarFallback>
+											</Avatar>
+
+											<div className='min-w-0'>
+												<p className='font-medium'>
+													{user.username}
+												</p>
+												<p className='mt-0.5 flex items-center gap-2 font-mono text-[11px] text-muted-foreground'>
+													{user.email}
+													{user.isEmailVerified ? null : (
+														<Badge
+															variant='outline'
+															className='font-sans font-normal text-amber-700'
+														>
+															Unverified
+														</Badge>
+													)}
+												</p>
+											</div>
+										</div>
 									</TableCell>
 
 									<TableCell>
@@ -257,12 +299,6 @@ export function UsersTable() {
 													: "Locked"
 											}
 										/>
-									</TableCell>
-
-									<TableCell className='text-xs'>
-										{user.isEmailVerified
-											? "Verified"
-											: "Not verified"}
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
