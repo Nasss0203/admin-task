@@ -129,30 +129,6 @@ export const router = createBrowserRouter([
 					},
 
 					{
-						path: "ai",
-						lazy: async () => {
-							const module =
-								await import("@/modules/ai/pages/AiOperationsPage");
-
-							return {
-								Component: module.AiOperationsPage,
-							};
-						},
-					},
-
-					{
-						path: "search",
-						lazy: async () => {
-							const module =
-								await import("@/modules/search/pages/SearchOperationsPage");
-
-							return {
-								Component: module.SearchOperationsPage,
-							};
-						},
-					},
-
-					{
 						path: "billing",
 						lazy: async () => {
 							const module =
@@ -160,18 +136,6 @@ export const router = createBrowserRouter([
 
 							return {
 								Component: module.BillingPage,
-							};
-						},
-					},
-
-					{
-						path: "feature-flags",
-						lazy: async () => {
-							const module =
-								await import("@/modules/feature-flags/pages/FeatureFlagsPage");
-
-							return {
-								Component: module.FeatureFlagsPage,
 							};
 						},
 					},
@@ -208,18 +172,6 @@ export const router = createBrowserRouter([
 
 							return {
 								Component: module.SecurityPage,
-							};
-						},
-					},
-
-					{
-						path: "support",
-						lazy: async () => {
-							const module =
-								await import("@/modules/support/pages/SupportPage");
-
-							return {
-								Component: module.SupportPage,
 							};
 						},
 					},

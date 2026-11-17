@@ -15,6 +15,7 @@ export const ADMIN_PERMISSIONS = {
 	DASHBOARD_READ: "admin.dashboard.read",
 	BILLING_READ: "admin.billing.read",
 	BILLING_UPDATE: "admin.billing.update",
+	TEMPLATES_READ: "admin.templates.read",
 	TEMPLATE_CATEGORIES_CREATE: "admin.template-categories.create",
 	TEMPLATE_CATEGORIES_READ: "admin.template-categories.read",
 	TEMPLATE_CATEGORIES_UPDATE: "admin.template-categories.update",
