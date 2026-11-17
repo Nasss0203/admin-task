@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Search } from "lucide-react";
+import { MoreHorizontal, Search } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,12 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
 	Table,
@@ -23,20 +29,16 @@ import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 
 import { useAdminUsers } from "../hooks";
-import type { SystemRole } from "../types";
+import { ROLE_LABELS } from "../utils/user-labels";
+import { UserDetailDialog } from "./UserDetailDialog";
 
 const PAGE_SIZE = 10;
 
-const COLUMN_COUNT = 5;
-
-const ROLE_LABELS: Record<SystemRole, string> = {
-	USER: "User",
-	SYSTEM_ADMIN: "System admin",
-	SUPER_ADMIN: "Super admin",
-};
+const COLUMN_COUNT = 6;
 
 export function UsersTable() {
 	const [page, setPage] = useState(1);
+	const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
 
@@ -108,6 +110,7 @@ export function UsersTable() {
 							<TableHead>Status</TableHead>
 							<TableHead>Email</TableHead>
 							<TableHead className='min-w-40'>Joined</TableHead>
+							<TableHead className='pr-6' />
 						</TableRow>
 					</TableHeader>
 
@@ -186,6 +189,31 @@ export function UsersTable() {
 									<TableCell className='text-xs text-muted-foreground'>
 										{formatDateTime(user.createdAt)}
 									</TableCell>
+
+									<TableCell className='pr-6 text-right'>
+										<DropdownMenu>
+											<DropdownMenuTrigger asChild>
+												<Button
+													type='button'
+													variant='ghost'
+													size='icon-sm'
+													aria-label={`Actions for ${user.username}`}
+												>
+													<MoreHorizontal className='size-4' />
+												</Button>
+											</DropdownMenuTrigger>
+
+											<DropdownMenuContent align='end'>
+												<DropdownMenuItem
+													onSelect={() =>
+														setSelectedUserId(user.id)
+													}
+												>
+													View details
+												</DropdownMenuItem>
+											</DropdownMenuContent>
+										</DropdownMenu>
+									</TableCell>
 								</TableRow>
 							))
 						)}
@@ -200,6 +228,13 @@ export function UsersTable() {
 				totalPages={query.data?.totalPages ?? 0}
 				isFetching={query.isFetching}
 				onPageChange={setPage}
+			/>
+
+			<UserDetailDialog
+				userId={selectedUserId}
+				onOpenChange={(open) => {
+					if (!open) setSelectedUserId(null);
+				}}
 			/>
 		</Card>
 	);

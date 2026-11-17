@@ -18,3 +18,8 @@ export interface AdminUserSummary {
 export type AdminUserListParams = PaginationParams;
 
 export type AdminUserList = PaginatedResult<AdminUserSummary>;
+
+export interface AdminUserDetail extends AdminUserSummary {
+  avatarUrl: string | null;
+  updatedAt: string;
+}

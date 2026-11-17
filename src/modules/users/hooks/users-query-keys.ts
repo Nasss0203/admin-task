@@ -7,4 +7,7 @@ export const usersQueryKeys = {
 
   list: (params: AdminUserListParams) =>
     [...usersQueryKeys.lists(), params] as const,
+
+  detail: (userId: string) =>
+    [...usersQueryKeys.all, "detail", userId] as const,
 };
