@@ -21,7 +21,7 @@ export function formatDateTime(value: string | null | undefined): string {
 		return "—";
 	}
 
-	return new Intl.DateTimeFormat("vi-VN", {
+	return new Intl.DateTimeFormat("en-GB", {
 		dateStyle: "medium",
 		timeStyle: "short",
 	}).format(date);

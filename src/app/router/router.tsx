@@ -69,6 +69,18 @@ export const router = createBrowserRouter([
 					},
 
 					{
+						path: "workspaces/:workspaceId",
+						lazy: async () => {
+							const module =
+								await import("@/modules/workspaces/pages/WorkspaceDetailPage");
+
+							return {
+								Component: module.WorkspaceDetailPage,
+							};
+						},
+					},
+
+					{
 						path: "teamspaces",
 						lazy: async () => {
 							const module =
