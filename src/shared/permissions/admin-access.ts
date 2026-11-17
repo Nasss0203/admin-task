@@ -13,6 +13,11 @@ export const ADMIN_PERMISSIONS = {
 	USERS_ROLE_UPDATE: "admin.users.role.update",
 	WORKSPACES_READ: "admin.workspaces.read",
 	DASHBOARD_READ: "admin.dashboard.read",
+	BILLING_READ: "admin.billing.read",
+	BILLING_UPDATE: "admin.billing.update",
+	TEMPLATE_CATEGORIES_CREATE: "admin.template-categories.create",
+	TEMPLATE_CATEGORIES_READ: "admin.template-categories.read",
+	TEMPLATE_CATEGORIES_UPDATE: "admin.template-categories.update",
 } as const;
 
 export type AdminPermission =
