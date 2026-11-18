@@ -117,6 +117,18 @@ export const router = createBrowserRouter([
 					},
 
 					{
+						path: "published-sites/:siteId",
+						lazy: async () => {
+							const module =
+								await import("@/modules/published-sites/pages/PublishedSiteDetailPage");
+
+							return {
+								Component: module.PublishedSiteDetailPage,
+							};
+						},
+					},
+
+					{
 						path: "templates",
 						lazy: async () => {
 							const module =
