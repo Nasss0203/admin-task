@@ -1,21 +1,42 @@
+import { useSearchParams } from "react-router-dom";
+
 import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
 import { ActivityLogTable } from "../components/ActivityLogTable";
+import { SessionsOverviewCards } from "../components/SessionsOverviewCards";
+import { SessionsTable } from "../components/SessionsTable";
+
+const TABS = ["activity", "sessions"] as const;
+
+type SecurityTab = (typeof TABS)[number];
+
+function isSecurityTab(value: string | null): value is SecurityTab {
+	return TABS.includes(value as SecurityTab);
+}
 
 export function SecurityPage() {
 	const access = useAdminAccess();
 	const canRead =
 		access.data?.permissions.includes(ADMIN_PERMISSIONS.AUDIT_READ) ?? false;
 
+	const [searchParams, setSearchParams] = useSearchParams();
+	const requestedTab = searchParams.get("tab");
+	const tab: SecurityTab = isSecurityTab(requestedTab) ? requestedTab : "activity";
+
+	function changeTab(value: string) {
+		setSearchParams(value === "activity" ? {} : { tab: value });
+	}
+
 	return (
 		<div className='space-y-6'>
 			<PageHeader
 				eyebrow='Trust & safety'
 				title='Audit & security'
-				description='Activity users recorded in their workspaces, searchable by user, workspace and period.'
+				description='What users did in their workspaces and which devices are signed in.'
 			/>
 
 			{access.isPending || !canRead ? (
@@ -23,11 +44,25 @@ export function SecurityPage() {
 					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
 						{access.isPending
 							? "Loading…"
-							: "You don't have permission to view the activity log."}
+							: "You don't have permission to view audit and security data."}
 					</CardContent>
 				</Card>
 			) : (
-				<ActivityLogTable />
+				<Tabs value={tab} onValueChange={changeTab} className='gap-4'>
+					<TabsList>
+						<TabsTrigger value='activity'>User activity</TabsTrigger>
+						<TabsTrigger value='sessions'>Sessions</TabsTrigger>
+					</TabsList>
+
+					<TabsContent value='activity'>
+						<ActivityLogTable />
+					</TabsContent>
+
+					<TabsContent value='sessions' className='space-y-4'>
+						<SessionsOverviewCards />
+						<SessionsTable />
+					</TabsContent>
+				</Tabs>
 			)}
 		</div>
 	);

@@ -44,3 +44,34 @@ export interface AdminActivityListParams {
 	search?: string;
 	entityType?: AdminActivityEntityType;
 }
+
+export type AdminSystemRole = "USER" | "SYSTEM_ADMIN" | "SUPER_ADMIN";
+
+export interface AdminSessionsOverview {
+	activeSessions: number;
+	usersWithSessions: number;
+	adminSessions: number;
+}
+
+export interface AdminSession {
+	id: string;
+	user: {
+		id: string;
+		username: string;
+		email: string;
+		systemRole: AdminSystemRole;
+	};
+	ipAddress: string | null;
+	userAgent: string | null;
+	lastActiveAt: string;
+	expiresAt: string;
+}
+
+export type AdminSessionList = PaginatedResult<AdminSession>;
+
+export interface AdminSessionListParams {
+	page?: number;
+	limit?: number;
+	search?: string;
+	systemRole?: AdminSystemRole;
+}

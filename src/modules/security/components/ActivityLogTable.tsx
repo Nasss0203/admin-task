@@ -104,7 +104,10 @@ export function ActivityLogTable() {
 	}
 
 	function clearWorkspace() {
-		setSearchParams({});
+		setSearchParams((params) => {
+			params.delete("workspaceId");
+			return params;
+		});
 		setPage(1);
 	}
 
