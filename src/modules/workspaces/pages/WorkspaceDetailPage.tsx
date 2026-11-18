@@ -1,4 +1,4 @@
-import { ArrowLeft, Trash2 } from "lucide-react";
+import { ArrowLeft, History, Trash2 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -96,7 +96,7 @@ export function WorkspaceDetailPage() {
 				</div>
 			) : null}
 
-			<div className='flex items-center gap-4'>
+			<div className='flex flex-wrap items-center gap-4'>
 				<Avatar className='size-12 rounded-xl'>
 					<AvatarFallback className='rounded-xl bg-primary/10 font-semibold text-primary'>
 						{workspace.name.slice(0, 2).toUpperCase()}
@@ -114,6 +114,13 @@ export function WorkspaceDetailPage() {
 						{workspaceMeta(workspace).join(" · ")}
 					</p>
 				</div>
+
+				<Button asChild variant='outline' size='sm' className='ml-auto'>
+					<Link to={`/security?workspaceId=${workspace.id}`}>
+						<History className='size-4' />
+						View activity
+					</Link>
+				</Button>
 			</div>
 
 			<WorkspaceUsageCard workspaceId={workspace.id} />
