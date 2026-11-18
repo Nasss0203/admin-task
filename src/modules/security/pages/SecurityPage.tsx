@@ -7,10 +7,11 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
 import { ActivityLogTable } from "../components/ActivityLogTable";
+import { AdminActionsTable } from "../components/AdminActionsTable";
 import { SessionsOverviewCards } from "../components/SessionsOverviewCards";
 import { SessionsTable } from "../components/SessionsTable";
 
-const TABS = ["activity", "sessions"] as const;
+const TABS = ["activity", "sessions", "admin-actions"] as const;
 
 type SecurityTab = (typeof TABS)[number];
 
@@ -36,7 +37,7 @@ export function SecurityPage() {
 			<PageHeader
 				eyebrow='Trust & safety'
 				title='Audit & security'
-				description='What users did in their workspaces and which devices are signed in.'
+				description='What users did in their workspaces, which devices are signed in and what admins changed.'
 			/>
 
 			{access.isPending || !canRead ? (
@@ -52,6 +53,7 @@ export function SecurityPage() {
 					<TabsList>
 						<TabsTrigger value='activity'>User activity</TabsTrigger>
 						<TabsTrigger value='sessions'>Sessions</TabsTrigger>
+						<TabsTrigger value='admin-actions'>Admin actions</TabsTrigger>
 					</TabsList>
 
 					<TabsContent value='activity'>
@@ -61,6 +63,10 @@ export function SecurityPage() {
 					<TabsContent value='sessions' className='space-y-4'>
 						<SessionsOverviewCards />
 						<SessionsTable />
+					</TabsContent>
+
+					<TabsContent value='admin-actions'>
+						<AdminActionsTable />
 					</TabsContent>
 				</Tabs>
 			)}

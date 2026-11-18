@@ -1,7 +1,11 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-import { activityLogApi, sessionsApi } from "../api";
-import type { AdminActivityListParams, AdminSessionListParams } from "../types";
+import { activityLogApi, adminActionsApi, sessionsApi } from "../api";
+import type {
+	AdminActionListParams,
+	AdminActivityListParams,
+	AdminSessionListParams,
+} from "../types";
 
 export const activityLogQueryKeys = {
 	all: ["admin", "activities"] as const,
@@ -42,5 +46,20 @@ export function useAdminSessions(params: AdminSessionListParams) {
 		queryFn: () => sessionsApi.getSessions(params),
 		placeholderData: keepPreviousData,
 		staleTime: 30_000,
+	});
+}
+
+export const adminActionsQueryKeys = {
+	all: ["admin", "audit-actions"] as const,
+
+	list: (params: AdminActionListParams) =>
+		[...adminActionsQueryKeys.all, "list", params] as const,
+};
+
+export function useAdminActions(params: AdminActionListParams) {
+	return useQuery({
+		queryKey: adminActionsQueryKeys.list(params),
+		queryFn: () => adminActionsApi.getActions(params),
+		placeholderData: keepPreviousData,
 	});
 }

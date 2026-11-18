@@ -75,3 +75,56 @@ export interface AdminSessionListParams {
 	search?: string;
 	systemRole?: AdminSystemRole;
 }
+
+export const ADMIN_ACTIONS = [
+	"USER_STATUS_CHANGED",
+	"USER_ROLE_CHANGED",
+	"BILLING_PLAN_UPDATED",
+	"BILLING_PRICE_VERSION_CREATED",
+	"TEMPLATE_CATEGORY_CREATED",
+	"TEMPLATE_CATEGORY_UPDATED",
+	"TEMPLATE_CATEGORY_STATUS_CHANGED",
+	"MARKETPLACE_COMMISSION_UPDATED",
+	"TEMPLATE_PURCHASE_RECONCILED",
+] as const;
+
+export type AdminActionType = (typeof ADMIN_ACTIONS)[number];
+
+export type AdminActionTargetType =
+	| "USER"
+	| "BILLING_PLAN"
+	| "TEMPLATE_CATEGORY"
+	| "MARKETPLACE_COMMISSION"
+	| "TEMPLATE_PURCHASE";
+
+export interface AdminActionRecord {
+	id: string;
+	action: AdminActionType;
+	targetType: AdminActionTargetType;
+	targetId: string | null;
+	targetLabel: string | null;
+	changes: Record<string, unknown>;
+	ipAddress: string | null;
+	userAgent: string | null;
+	createdAt: string;
+	actor: {
+		id: string;
+		username: string;
+		email: string;
+		systemRole: AdminSystemRole;
+	} | null;
+}
+
+export type AdminActionList = PaginatedResult<AdminActionRecord> & {
+	from: string;
+	to: string;
+};
+
+export interface AdminActionListParams {
+	page?: number;
+	limit?: number;
+	from: string;
+	to: string;
+	action?: AdminActionType;
+	search?: string;
+}

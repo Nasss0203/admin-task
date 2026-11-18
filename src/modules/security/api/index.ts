@@ -1,6 +1,8 @@
 import { apiClient } from "@/shared/api";
 
 import type {
+	AdminActionList,
+	AdminActionListParams,
 	AdminActivityList,
 	AdminActivityListParams,
 	AdminSessionList,
@@ -21,5 +23,11 @@ export const sessionsApi = {
 
 	getSessions(params: AdminSessionListParams): Promise<AdminSessionList> {
 		return apiClient.get<AdminSessionList>("/admin/sessions", { params });
+	},
+};
+
+export const adminActionsApi = {
+	getActions(params: AdminActionListParams): Promise<AdminActionList> {
+		return apiClient.get<AdminActionList>("/admin/audit/actions", { params });
 	},
 };
