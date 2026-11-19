@@ -272,3 +272,34 @@ export interface AdminMarketplaceSale {
 export type AdminMarketplaceSaleListParams = PaginationParams;
 
 export type AdminMarketplaceSaleList = PaginatedResult<AdminMarketplaceSale>;
+
+export type AdminReconciliationStatus = "RECONCILIATION_REQUIRED" | "REFUNDED";
+
+export type AdminReconciliationResolution = "GRANT" | "REFUND";
+
+export interface AdminReconciliationPurchase {
+  id: string;
+  orderCode: string;
+  provider: BillingProvider | null;
+  status: AdminReconciliationStatus;
+  amount: number;
+  currency: string;
+  template: { id: string; name: string };
+  buyer: AdminMarketplaceSaleUser;
+  buyerOwnsTemplate: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminReconciliationPurchaseListParams extends PaginationParams {
+  status?: AdminReconciliationStatus;
+}
+
+export type AdminReconciliationPurchaseList =
+  PaginatedResult<AdminReconciliationPurchase>;
+
+export interface ResolvedAdminReconciliation {
+  purchaseId: string;
+  status: string;
+  entitlementId: string | null;
+}

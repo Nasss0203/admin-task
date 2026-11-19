@@ -14,9 +14,14 @@ import { BillingMarketplaceSalesTable } from "../components/BillingMarketplaceSa
 import { BillingOverviewCards } from "../components/BillingOverviewCards";
 import { BillingPaymentOrdersTable } from "../components/BillingPaymentOrdersTable";
 import { BillingPlansTable } from "../components/BillingPlansTable";
+import { BillingReconciliationTable } from "../components/BillingReconciliationTable";
 import { BillingSubscriptionsTable } from "../components/BillingSubscriptionsTable";
 import { BillingWebhookEventsTable } from "../components/BillingWebhookEventsTable";
-import { billingQueryKeys, useAdminBillingOverview } from "../hooks";
+import {
+	billingQueryKeys,
+	useAdminBillingOverview,
+	useAdminReconciliationPurchases,
+} from "../hooks";
 
 type BillingTab =
 	| "subscriptions"
@@ -30,6 +35,8 @@ export function BillingPage() {
 
 	const queryClient = useQueryClient();
 	const overviewQuery = useAdminBillingOverview();
+	const pendingReconciliation =
+		useAdminReconciliationPurchases({ limit: 1 }).data?.total ?? 0;
 
 	const billingRequestCount = useIsFetching({
 		queryKey: billingQueryKeys.all,
@@ -115,6 +122,11 @@ export function BillingPage() {
 					<TabsTrigger value='commission'>
 						<Percent className='size-3.5' />
 						Commission
+						{pendingReconciliation > 0 ? (
+							<span className='rounded-full bg-amber-100 px-1.5 text-xs font-medium text-amber-700'>
+								{pendingReconciliation}
+							</span>
+						) : null}
 					</TabsTrigger>
 				</TabsList>
 			</Tabs>
@@ -137,6 +149,7 @@ export function BillingPage() {
 				<div className='space-y-6'>
 					<BillingMarketplaceSalesCards />
 					<BillingCommissionPanel />
+					<BillingReconciliationTable />
 					<BillingMarketplaceSalesTable />
 				</div>
 			) : null}

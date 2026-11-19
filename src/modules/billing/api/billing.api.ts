@@ -16,6 +16,10 @@ import type {
   AdminMarketplaceSaleList,
   AdminMarketplaceSaleListParams,
   AdminMarketplaceSalesOverview,
+  AdminReconciliationPurchaseList,
+  AdminReconciliationPurchaseListParams,
+  AdminReconciliationResolution,
+  ResolvedAdminReconciliation,
   CreateAdminBillingPlanPriceVersionInput,
   UpdateAdminBillingPlanInput,
   UpdateAdminMarketplaceCommissionRateInput,
@@ -99,6 +103,25 @@ export const billingApi = {
   getMarketplaceSalesOverview(): Promise<AdminMarketplaceSalesOverview> {
     return apiClient.get<AdminMarketplaceSalesOverview>(
       "/admin/marketplace/sales/overview",
+    );
+  },
+
+  getReconciliationPurchases(
+    params: AdminReconciliationPurchaseListParams = {},
+  ): Promise<AdminReconciliationPurchaseList> {
+    return apiClient.get<AdminReconciliationPurchaseList>(
+      "/admin/marketplace/purchases",
+      { params },
+    );
+  },
+
+  resolveReconciliation(
+    purchaseId: string,
+    resolution: AdminReconciliationResolution,
+  ): Promise<ResolvedAdminReconciliation> {
+    return apiClient.post<ResolvedAdminReconciliation>(
+      `/admin/marketplace/purchases/${purchaseId}/reconciliation`,
+      { resolution },
     );
   },
 

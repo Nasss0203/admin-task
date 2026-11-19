@@ -4,6 +4,7 @@ import type {
   AdminBillingSubscriptionListParams,
   AdminBillingWebhookEventListParams,
   AdminMarketplaceSaleListParams,
+  AdminReconciliationPurchaseListParams,
 } from "../types";
 
 export const billingQueryKeys = {
@@ -37,4 +38,7 @@ export const billingQueryKeys = {
 
   marketplaceSales: (params: AdminMarketplaceSaleListParams) =>
     [...billingQueryKeys.all, "marketplace-sales", "list", params] as const,
+
+  reconciliationPurchases: (params: AdminReconciliationPurchaseListParams) =>
+    [...billingQueryKeys.all, "reconciliation-purchases", params] as const,
 };
