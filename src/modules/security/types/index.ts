@@ -69,11 +69,38 @@ export interface AdminSession {
 
 export type AdminSessionList = PaginatedResult<AdminSession>;
 
+export interface AdminUserIpHistoryItem {
+	ipAddress: string | null;
+	userAgent: string | null;
+	firstSeenAt: string;
+	lastSeenAt: string;
+	tokensIssued: number;
+	hasOpenSession: boolean;
+}
+
+export interface AdminUserIpHistory {
+	userId: string;
+	since: string;
+	items: AdminUserIpHistoryItem[];
+}
+
+export interface RevokedAdminSession {
+	id: string;
+	userId: string;
+	revokedAt: string;
+}
+
+export interface RevokedAdminUserSessions {
+	userId: string;
+	revoked: number;
+}
+
 export interface AdminSessionListParams {
 	page?: number;
 	limit?: number;
 	search?: string;
 	systemRole?: AdminSystemRole;
+	userId?: string;
 }
 
 export const ADMIN_ACTIONS = [
@@ -88,6 +115,8 @@ export const ADMIN_ACTIONS = [
 	"TEMPLATE_PURCHASE_RECONCILED",
 	"PUBLISHED_SITE_DISABLED",
 	"PUBLISHED_SITE_RESTORED",
+	"SESSION_REVOKED",
+	"USER_SESSIONS_REVOKED",
 ] as const;
 
 export type AdminActionType = (typeof ADMIN_ACTIONS)[number];

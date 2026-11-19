@@ -8,6 +8,9 @@ import type {
 	AdminSessionList,
 	AdminSessionListParams,
 	AdminSessionsOverview,
+	AdminUserIpHistory,
+	RevokedAdminSession,
+	RevokedAdminUserSessions,
 } from "../types";
 
 export const activityLogApi = {
@@ -23,6 +26,22 @@ export const sessionsApi = {
 
 	getSessions(params: AdminSessionListParams): Promise<AdminSessionList> {
 		return apiClient.get<AdminSessionList>("/admin/sessions", { params });
+	},
+
+	getUserIpHistory(userId: string): Promise<AdminUserIpHistory> {
+		return apiClient.get<AdminUserIpHistory>(`/admin/users/${userId}/ip-history`);
+	},
+
+	revokeSession(sessionId: string): Promise<RevokedAdminSession> {
+		return apiClient.post<RevokedAdminSession>(
+			`/admin/sessions/${sessionId}/revoke`,
+		);
+	},
+
+	revokeUserSessions(userId: string): Promise<RevokedAdminUserSessions> {
+		return apiClient.post<RevokedAdminUserSessions>(
+			`/admin/users/${userId}/sessions/revoke`,
+		);
 	},
 };
 

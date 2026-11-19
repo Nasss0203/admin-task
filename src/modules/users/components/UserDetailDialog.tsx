@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -120,6 +121,13 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 								<span className='font-mono text-xs'>{user.id}</span>
 							</DetailRow>
 						</dl>
+
+						<Button asChild variant='outline' size='sm' className='w-full'>
+							<Link to={`/security/users/${user.id}`}>
+								<ShieldCheck className='size-4' />
+								Security
+							</Link>
+						</Button>
 					</div>
 				)}
 			</DialogContent>

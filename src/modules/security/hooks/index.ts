@@ -1,4 +1,9 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import { activityLogApi, adminActionsApi, sessionsApi } from "../api";
 import type {
@@ -21,6 +26,9 @@ export const sessionsQueryKeys = {
 
 	list: (params: AdminSessionListParams) =>
 		[...sessionsQueryKeys.all, "list", params] as const,
+
+	ipHistory: (userId: string) =>
+		[...sessionsQueryKeys.all, "ip-history", userId] as const,
 };
 
 export function useAdminActivities(params: AdminActivityListParams) {
@@ -46,6 +54,43 @@ export function useAdminSessions(params: AdminSessionListParams) {
 		queryFn: () => sessionsApi.getSessions(params),
 		placeholderData: keepPreviousData,
 		staleTime: 30_000,
+	});
+}
+
+export function useAdminUserIpHistory(userId: string | null) {
+	return useQuery({
+		queryKey: sessionsQueryKeys.ipHistory(userId ?? ""),
+		queryFn: () => sessionsApi.getUserIpHistory(userId ?? ""),
+		enabled: userId !== null,
+		staleTime: 30_000,
+	});
+}
+
+function useRefreshSessionsAfterRevoke() {
+	const queryClient = useQueryClient();
+
+	return () =>
+		Promise.all([
+			queryClient.invalidateQueries({ queryKey: sessionsQueryKeys.all }),
+			queryClient.invalidateQueries({ queryKey: adminActionsQueryKeys.all }),
+		]);
+}
+
+export function useRevokeAdminSession() {
+	const refresh = useRefreshSessionsAfterRevoke();
+
+	return useMutation({
+		mutationFn: (sessionId: string) => sessionsApi.revokeSession(sessionId),
+		onSuccess: refresh,
+	});
+}
+
+export function useRevokeAdminUserSessions() {
+	const refresh = useRefreshSessionsAfterRevoke();
+
+	return useMutation({
+		mutationFn: (userId: string) => sessionsApi.revokeUserSessions(userId),
+		onSuccess: refresh,
 	});
 }
 

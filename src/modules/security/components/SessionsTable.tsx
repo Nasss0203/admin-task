@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Search, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,16 +25,18 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { useAdminAccess } from "@/modules/auth/hooks";
 import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { ADMIN_PERMISSIONS } from "@/shared/permissions/admin-access";
 import { TablePagination } from "@/shared/components/TablePagination";
 
 import { useAdminSessions } from "../hooks";
+import { RevokeSessionDialog, type RevokeTarget } from "./RevokeSessionDialog";
 import type { AdminSystemRole } from "../types";
 import { describeUserAgent } from "../utils/describe-user-agent";
 
 const PAGE_SIZE = 20;
 
-const COLUMN_COUNT = 6;
 
 const ROLE_LABELS: Record<AdminSystemRole, string> = {
 	USER: "User",
@@ -46,6 +49,11 @@ export function SessionsTable() {
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
 	const [systemRole, setSystemRole] = useState<AdminSystemRole | "ALL">("ALL");
+	const [revokeTarget, setRevokeTarget] = useState<RevokeTarget | null>(null);
+	const { data: access } = useAdminAccess();
+	const canRevoke =
+		access?.permissions.includes(ADMIN_PERMISSIONS.SESSIONS_REVOKE) ?? false;
+	const columnCount = canRevoke ? 7 : 6;
 
 	const query = useAdminSessions({
 		page,
@@ -153,20 +161,25 @@ export function SessionsTable() {
 							<TableHead className='min-w-40'>Device</TableHead>
 							<TableHead className='min-w-32'>IP address</TableHead>
 							<TableHead className='min-w-40'>Last active</TableHead>
-							<TableHead className='min-w-40 pr-6'>Expires</TableHead>
+							<TableHead className={canRevoke ? "min-w-40" : "min-w-40 pr-6"}>
+								Expires
+							</TableHead>
+							{canRevoke ? (
+								<TableHead className='pr-6 text-right'>Actions</TableHead>
+							) : null}
 						</TableRow>
 					</TableHeader>
 
 					<TableBody>
 						{query.isPending ? (
 							<TableRow>
-								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
+								<TableCell colSpan={columnCount} className='h-32 text-center text-muted-foreground'>
 									Loading sessions…
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
 							<TableRow>
-								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-rose-600'>
+								<TableCell colSpan={columnCount} className='h-32 text-center text-rose-600'>
 									{query.error instanceof Error
 										? query.error.message
 										: "Unable to load sessions"}
@@ -174,7 +187,7 @@ export function SessionsTable() {
 							</TableRow>
 						) : items.length === 0 ? (
 							<TableRow>
-								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
+								<TableCell colSpan={columnCount} className='h-32 text-center text-muted-foreground'>
 									No open sessions.
 								</TableCell>
 							</TableRow>
@@ -182,7 +195,12 @@ export function SessionsTable() {
 							items.map((session) => (
 								<TableRow key={session.id}>
 									<TableCell className='pl-6'>
-										<p className='text-sm'>{session.user.username}</p>
+										<Link
+											to={`/security/users/${session.user.id}`}
+											className='text-sm underline-offset-4 hover:underline'
+										>
+											{session.user.username}
+										</Link>
 										<p className='mt-0.5 font-mono text-[11px] text-muted-foreground'>
 											{session.user.email}
 										</p>
@@ -206,9 +224,40 @@ export function SessionsTable() {
 										{formatDateTime(session.lastActiveAt)}
 									</TableCell>
 
-									<TableCell className='pr-6 text-xs text-muted-foreground'>
+									<TableCell
+										className={
+											canRevoke
+												? "text-xs text-muted-foreground"
+												: "pr-6 text-xs text-muted-foreground"
+										}
+									>
 										{formatDateTime(session.expiresAt)}
 									</TableCell>
+
+									{canRevoke ? (
+										<TableCell className='pr-6 text-right'>
+											<div className='flex justify-end gap-2'>
+												<Button
+													type='button'
+													size='sm'
+													variant='outline'
+													onClick={() => setRevokeTarget({ kind: "session", session })}
+												>
+													Revoke
+												</Button>
+
+												<Button
+													type='button'
+													size='sm'
+													variant='ghost'
+													className='text-rose-600'
+													onClick={() => setRevokeTarget({ kind: "user", user: session.user })}
+												>
+													Sign out all
+												</Button>
+											</div>
+										</TableCell>
+									) : null}
 								</TableRow>
 							))
 						)}
@@ -223,6 +272,15 @@ export function SessionsTable() {
 				totalPages={query.data?.totalPages ?? 0}
 				isFetching={query.isFetching}
 				onPageChange={setPage}
+			/>
+
+			<RevokeSessionDialog
+				target={revokeTarget}
+				onOpenChange={(open) => {
+					if (!open) {
+						setRevokeTarget(null);
+					}
+				}}
 			/>
 		</Card>
 	);

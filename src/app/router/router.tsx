@@ -189,6 +189,18 @@ export const router = createBrowserRouter([
 					},
 
 					{
+						path: "security/users/:userId",
+						lazy: async () => {
+							const module =
+								await import("@/modules/security/pages/UserSecurityPage");
+
+							return {
+								Component: module.UserSecurityPage,
+							};
+						},
+					},
+
+					{
 						path: "access-control",
 						lazy: async () => {
 							const module =
