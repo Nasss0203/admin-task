@@ -153,6 +153,18 @@ export const router = createBrowserRouter([
 					},
 
 					{
+						path: "marketplace",
+						lazy: async () => {
+							const module =
+								await import("@/modules/billing/pages/MarketplacePage");
+
+							return {
+								Component: module.MarketplacePage,
+							};
+						},
+					},
+
+					{
 						path: "notifications",
 						lazy: async () => {
 							const module =
