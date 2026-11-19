@@ -95,6 +95,32 @@ export interface RevokedAdminUserSessions {
 	revoked: number;
 }
 
+export type LoginAttemptResult = "SUCCESS" | "FAILED";
+
+export interface AdminLoginAttempt {
+	id: string;
+	method: string;
+	result: LoginAttemptResult;
+	reason: string | null;
+	attemptedEmail: string | null;
+	ipAddress: string | null;
+	userAgent: string | null;
+	createdAt: string;
+	user: { id: string; username: string; email: string } | null;
+}
+
+export type AdminLoginAttemptList = PaginatedResult<AdminLoginAttempt> & {
+	since: string;
+};
+
+export interface AdminLoginAttemptListParams {
+	userId?: string;
+	page?: number;
+	limit?: number;
+	result?: LoginAttemptResult;
+	search?: string;
+}
+
 export interface AdminSessionListParams {
 	page?: number;
 	limit?: number;

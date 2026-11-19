@@ -11,6 +11,7 @@ import { ApiError } from "@/shared/api";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
+import { LoginAttemptsTable } from "../components/LoginAttemptsTable";
 import { UserIpHistoryCard } from "../components/UserIpHistoryCard";
 import { UserSessionsCard } from "../components/UserSessionsCard";
 
@@ -119,6 +120,8 @@ export function UserSecurityPage() {
 				user={{ id: user.id, username: user.username }}
 				canRevoke={canRevoke}
 			/>
+
+			<LoginAttemptsTable userId={user.id} />
 
 			<UserIpHistoryCard userId={user.id} />
 		</div>

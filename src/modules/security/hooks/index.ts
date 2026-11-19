@@ -9,6 +9,7 @@ import { activityLogApi, adminActionsApi, sessionsApi } from "../api";
 import type {
 	AdminActionListParams,
 	AdminActivityListParams,
+	AdminLoginAttemptListParams,
 	AdminSessionListParams,
 } from "../types";
 
@@ -29,6 +30,9 @@ export const sessionsQueryKeys = {
 
 	ipHistory: (userId: string) =>
 		[...sessionsQueryKeys.all, "ip-history", userId] as const,
+
+	loginAttempts: (params: AdminLoginAttemptListParams) =>
+		[...sessionsQueryKeys.all, "login-attempts", params] as const,
 };
 
 export function useAdminActivities(params: AdminActivityListParams) {
@@ -62,6 +66,15 @@ export function useAdminUserIpHistory(userId: string | null) {
 		queryKey: sessionsQueryKeys.ipHistory(userId ?? ""),
 		queryFn: () => sessionsApi.getUserIpHistory(userId ?? ""),
 		enabled: userId !== null,
+		staleTime: 30_000,
+	});
+}
+
+export function useAdminLoginAttempts(params: AdminLoginAttemptListParams) {
+	return useQuery({
+		queryKey: sessionsQueryKeys.loginAttempts(params),
+		queryFn: () => sessionsApi.getLoginAttempts(params),
+		placeholderData: keepPreviousData,
 		staleTime: 30_000,
 	});
 }

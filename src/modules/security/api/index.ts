@@ -5,6 +5,8 @@ import type {
 	AdminActionListParams,
 	AdminActivityList,
 	AdminActivityListParams,
+	AdminLoginAttemptList,
+	AdminLoginAttemptListParams,
 	AdminSessionList,
 	AdminSessionListParams,
 	AdminSessionsOverview,
@@ -30,6 +32,16 @@ export const sessionsApi = {
 
 	getUserIpHistory(userId: string): Promise<AdminUserIpHistory> {
 		return apiClient.get<AdminUserIpHistory>(`/admin/users/${userId}/ip-history`);
+	},
+
+	getLoginAttempts({
+		userId,
+		...params
+	}: AdminLoginAttemptListParams): Promise<AdminLoginAttemptList> {
+		return apiClient.get<AdminLoginAttemptList>(
+			userId ? `/admin/users/${userId}/login-attempts` : "/admin/login-attempts",
+			{ params },
+		);
 	},
 
 	revokeSession(sessionId: string): Promise<RevokedAdminSession> {
