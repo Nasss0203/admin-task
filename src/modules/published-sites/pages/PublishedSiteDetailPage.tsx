@@ -18,9 +18,12 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useAdminAccess } from "@/modules/auth/hooks";
 import { ApiError } from "@/shared/api";
 import { StatusBadge } from "@/shared/components/StatusBadge";
+import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
+import { SiteModerationPanel } from "../components/SiteModerationPanel";
 import { useAdminPublishedSite } from "../hooks";
 import type { AdminPublishedPageNotLiveReason } from "../types";
 
@@ -56,6 +59,9 @@ function MessageCard({ title, description }: { title: string; description: strin
 export function PublishedSiteDetailPage() {
 	const { siteId = "" } = useParams();
 	const query = useAdminPublishedSite(siteId);
+	const { data: access } = useAdminAccess();
+	const canModerate =
+		access?.permissions.includes(ADMIN_PERMISSIONS.SITES_MODERATE) ?? false;
 
 	if (query.isPending) {
 		return (
@@ -134,7 +140,9 @@ export function PublishedSiteDetailPage() {
 							</p>
 						</div>
 
-						{site.disabledAt ? (
+						{site.moderation ? (
+							<StatusBadge status='failed' label='Removed by admin' />
+						) : site.disabledAt ? (
 							<StatusBadge status='suspended' label='Disabled' />
 						) : (
 							<StatusBadge status='active' label='Active' />
@@ -151,6 +159,8 @@ export function PublishedSiteDetailPage() {
 					</dl>
 				</CardContent>
 			</Card>
+
+			<SiteModerationPanel site={site} canModerate={canModerate} />
 
 			<Card className='gap-0 overflow-hidden py-0 shadow-none'>
 				<CardHeader className='border-b py-4'>

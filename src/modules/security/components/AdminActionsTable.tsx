@@ -104,7 +104,7 @@ export function AdminActionsTable() {
 
 						<CardDescription>
 							Changes made by admins: account status, roles, plans, prices,
-							template categories, commission and purchase reconciliation.
+							template categories, commission, purchase reconciliation and site removals.
 						</CardDescription>
 					</div>
 

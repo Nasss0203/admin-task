@@ -122,6 +122,7 @@ export function PublishedSitesTable() {
 						<SelectItem value='ALL'>All statuses</SelectItem>
 						<SelectItem value='ACTIVE'>Active</SelectItem>
 						<SelectItem value='DISABLED'>Disabled</SelectItem>
+						<SelectItem value='MODERATED'>Removed by admin</SelectItem>
 					</SelectContent>
 				</Select>
 
@@ -229,7 +230,9 @@ export function PublishedSitesTable() {
 									</TableCell>
 
 									<TableCell className='pr-6'>
-										{site.disabledAt ? (
+										{site.moderation ? (
+											<StatusBadge status='failed' label='Removed by admin' />
+										) : site.disabledAt ? (
 											<StatusBadge status='suspended' label='Disabled' />
 										) : (
 											<StatusBadge status='active' label='Active' />

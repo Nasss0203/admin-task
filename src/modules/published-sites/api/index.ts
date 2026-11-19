@@ -4,6 +4,7 @@ import type {
 	AdminPublishedSiteDetail,
 	AdminPublishedSiteList,
 	AdminPublishedSiteListParams,
+	AdminPublishedSiteModerationResult,
 	AdminPublishedSitesOverview,
 } from "../types";
 
@@ -23,6 +24,22 @@ export const publishedSitesApi = {
 	getSite(siteId: string): Promise<AdminPublishedSiteDetail> {
 		return apiClient.get<AdminPublishedSiteDetail>(
 			`/admin/published-sites/${encodeURIComponent(siteId)}`,
+		);
+	},
+
+	disableSite(
+		siteId: string,
+		reason: string,
+	): Promise<AdminPublishedSiteModerationResult> {
+		return apiClient.post<AdminPublishedSiteModerationResult>(
+			`/admin/published-sites/${encodeURIComponent(siteId)}/disable`,
+			{ reason },
+		);
+	},
+
+	restoreSite(siteId: string): Promise<AdminPublishedSiteModerationResult> {
+		return apiClient.post<AdminPublishedSiteModerationResult>(
+			`/admin/published-sites/${encodeURIComponent(siteId)}/restore`,
 		);
 	},
 };

@@ -1,4 +1,9 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import { publishedSitesApi } from "../api";
 import type { AdminPublishedSiteListParams } from "../types";
@@ -38,5 +43,31 @@ export function useAdminPublishedSites(params: AdminPublishedSiteListParams) {
 		queryFn: () => publishedSitesApi.getSites(params),
 		placeholderData: keepPreviousData,
 		staleTime: 30_000,
+	});
+}
+
+function useRefreshPublishedSites() {
+	const queryClient = useQueryClient();
+
+	return () =>
+		queryClient.invalidateQueries({ queryKey: publishedSitesQueryKeys.all });
+}
+
+export function useDisablePublishedSite() {
+	const refresh = useRefreshPublishedSites();
+
+	return useMutation({
+		mutationFn: ({ siteId, reason }: { siteId: string; reason: string }) =>
+			publishedSitesApi.disableSite(siteId, reason),
+		onSuccess: refresh,
+	});
+}
+
+export function useRestorePublishedSite() {
+	const refresh = useRefreshPublishedSites();
+
+	return useMutation({
+		mutationFn: (siteId: string) => publishedSitesApi.restoreSite(siteId),
+		onSuccess: refresh,
 	});
 }

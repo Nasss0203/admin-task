@@ -86,6 +86,8 @@ export const ADMIN_ACTIONS = [
 	"TEMPLATE_CATEGORY_STATUS_CHANGED",
 	"MARKETPLACE_COMMISSION_UPDATED",
 	"TEMPLATE_PURCHASE_RECONCILED",
+	"PUBLISHED_SITE_DISABLED",
+	"PUBLISHED_SITE_RESTORED",
 ] as const;
 
 export type AdminActionType = (typeof ADMIN_ACTIONS)[number];
@@ -95,7 +97,8 @@ export type AdminActionTargetType =
 	| "BILLING_PLAN"
 	| "TEMPLATE_CATEGORY"
 	| "MARKETPLACE_COMMISSION"
-	| "TEMPLATE_PURCHASE";
+	| "TEMPLATE_PURCHASE"
+	| "PUBLISHED_SITE";
 
 export interface AdminActionRecord {
 	id: string;

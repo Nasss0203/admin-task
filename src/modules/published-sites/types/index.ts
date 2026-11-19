@@ -1,6 +1,10 @@
 import type { PaginatedResult } from "@/shared/types/pagination.types";
 
-export type AdminPublishedSiteStatusFilter = "ACTIVE" | "DISABLED" | "ALL";
+export type AdminPublishedSiteStatusFilter =
+	| "ACTIVE"
+	| "DISABLED"
+	| "MODERATED"
+	| "ALL";
 
 export interface AdminPublishedSitesOverview {
 	sites: number;
@@ -21,6 +25,23 @@ export interface AdminPublishedSite {
 	lastPublishedAt: string | null;
 	createdAt: string;
 	disabledAt: string | null;
+	moderation: AdminPublishedSiteModeration | null;
+}
+
+export interface AdminPublishedSiteModeration {
+	disabledAt: string;
+	disabledBy: { id: string; email: string; username: string } | null;
+	reason: string | null;
+}
+
+export interface AdminPublishedSiteModerationResult {
+	id: string;
+	disabledAt: string | null;
+	moderation: {
+		disabledAt: string;
+		disabledBy: string | null;
+		reason: string | null;
+	} | null;
 }
 
 export type AdminPublishedPageNotLiveReason =
