@@ -303,3 +303,24 @@ export interface ResolvedAdminReconciliation {
   status: string;
   entitlementId: string | null;
 }
+
+export type AdminLimitRequestStatus =
+  "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+
+export interface AdminLimitRequest {
+  id: string;
+  workspace: { id: string; name: string | null };
+  featureCode: string;
+  requestedAmount: number;
+  reason: string;
+  status: AdminLimitRequestStatus;
+  requester: { id: string; email: string | null } | null;
+  grantedAmount: number | null;
+  rejectionReason: string | null;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  revokedBy: string | null;
+  revokedAt: string | null;
+  revocationReason: string | null;
+  createdAt: string;
+}

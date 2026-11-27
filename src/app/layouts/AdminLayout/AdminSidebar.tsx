@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
+import { PendingLimitRequestCount } from "@/modules/billing/components/PendingLimitRequestCount"
 
 type AdminSidebarProps = { className?: string; onNavigate?: () => void }
 
@@ -46,6 +47,7 @@ export function AdminSidebar({ className, onNavigate }: AdminSidebarProps) {
                       {({ isActive }) => <>
                         <Icon className={cn("size-4 shrink-0", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/45 group-hover:text-sidebar-foreground/80")} />
                         <span className="truncate">{item.label}</span>
+                        {item.href === "/requests" ? <PendingLimitRequestCount /> : null}
                       </>}
                     </NavLink>
                   )

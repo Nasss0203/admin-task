@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react"
 import {
   BellRing, Blocks, Building2, Command, CreditCard,
-  FileStack, FolderKanban, Gauge, LockKeyhole,
+  FileStack, FolderKanban, Gauge, Inbox, LockKeyhole,
   ShieldCheck, Sparkles, Store, Users, Workflow,
 } from "lucide-react"
 
@@ -22,6 +22,7 @@ export const adminNavigation: NavigationGroup[] = [
   ] },
   { label: "SaaS & operations", items: [
     { label: "Plans & billing", href: "/billing", icon: CreditCard },
+    { label: "Requests", href: "/requests", icon: Inbox },
     { label: "Marketplace", href: "/marketplace", icon: Store },
     { label: "Notifications", href: "/notifications", icon: BellRing },
     { label: "Background jobs", href: "/jobs", icon: Workflow },

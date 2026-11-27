@@ -11,6 +11,8 @@ import type {
   AdminBillingSubscriptionListParams,
   AdminBillingWebhookEventList,
   AdminBillingWebhookEventListParams,
+  AdminLimitRequest,
+  AdminLimitRequestStatus,
   AdminMarketplaceCommissionRate,
   AdminMarketplaceCommissionSettings,
   AdminMarketplaceSaleList,
@@ -122,6 +124,44 @@ export const billingApi = {
     return apiClient.post<ResolvedAdminReconciliation>(
       `/admin/marketplace/purchases/${purchaseId}/reconciliation`,
       { resolution },
+    );
+  },
+
+  getLimitRequests(
+    status?: AdminLimitRequestStatus,
+  ): Promise<AdminLimitRequest[]> {
+    return apiClient.get<AdminLimitRequest[]>("/admin/limit-requests", {
+      params: status ? { status } : undefined,
+    });
+  },
+
+  approveLimitRequest(
+    requestId: string,
+    grantedAmount: number,
+  ): Promise<AdminLimitRequest> {
+    return apiClient.post<AdminLimitRequest>(
+      `/admin/limit-requests/${requestId}/approve`,
+      { grantedAmount },
+    );
+  },
+
+  rejectLimitRequest(
+    requestId: string,
+    reason: string,
+  ): Promise<AdminLimitRequest> {
+    return apiClient.post<AdminLimitRequest>(
+      `/admin/limit-requests/${requestId}/reject`,
+      { reason },
+    );
+  },
+
+  revokeLimitRequest(
+    requestId: string,
+    reason: string,
+  ): Promise<AdminLimitRequest> {
+    return apiClient.post<AdminLimitRequest>(
+      `/admin/limit-requests/${requestId}/revoke`,
+      { reason },
     );
   },
 

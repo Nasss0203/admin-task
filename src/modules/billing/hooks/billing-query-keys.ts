@@ -3,6 +3,7 @@ import type {
   AdminBillingPlanListParams,
   AdminBillingSubscriptionListParams,
   AdminBillingWebhookEventListParams,
+  AdminLimitRequestStatus,
   AdminMarketplaceSaleListParams,
   AdminReconciliationPurchaseListParams,
 } from "../types";
@@ -41,4 +42,7 @@ export const billingQueryKeys = {
 
   reconciliationPurchases: (params: AdminReconciliationPurchaseListParams) =>
     [...billingQueryKeys.all, "reconciliation-purchases", params] as const,
+
+  limitRequests: (status?: AdminLimitRequestStatus) =>
+    [...billingQueryKeys.all, "limit-requests", status ?? "ALL"] as const,
 };
