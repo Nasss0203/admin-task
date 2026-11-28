@@ -1,49 +1,125 @@
-import { BellRing, CircleCheck, MailWarning, Send } from "lucide-react"
+import { useSearchParams } from "react-router-dom";
 
-import { AdminModulePage, type ModulePageConfig } from "@/shared/components/AdminModulePage"
+import { Card, CardContent } from "@/components/ui/card";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import { useAdminAccess } from "@/modules/auth/hooks";
+import { PageHeader } from "@/shared/components/PageHeader";
+import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
-const config: ModulePageConfig = {
-  eyebrow: "Communication operations",
-  title: "Notifications",
-  description: "Manage platform announcements and inspect notification and email delivery health across all channels.",
-  primaryAction: "Create announcement",
-  secondaryAction: "Refresh delivery logs",
-  metrics: [
-    { label: "Delivered today", value: "1.86M", detail: "99.42% delivery rate", icon: CircleCheck, tone: "success" },
-    { label: "Queued", value: "8,204", detail: "Oldest message 42 seconds", icon: Send, tone: "info" },
-    { label: "Failed", value: "10,842", detail: "0.58% of attempted deliveries", icon: MailWarning, tone: "danger" },
-    { label: "Active announcements", value: "3", detail: "1 scheduled for tomorrow", icon: BellRing, tone: "violet" },
-  ],
-  tabs: [{ value: "delivery", label: "Delivery logs" }, { value: "announcements", label: "Announcements", count: "3" }, { value: "email", label: "Email operations" }, { value: "templates", label: "Templates" }],
-  table: {
-    title: "Recent deliveries",
-    description: "Masked recipients, template version, provider, attempts, and final delivery state.",
-    searchPlaceholder: "Search message ID, template or recipient...",
-    filterLabel: "All delivery states",
-    filterOptions: ["Queued", "Delivered", "Read", "Failed", "Expired"],
-    columns: [{ key: "message", label: "Message", className: "min-w-56" }, { key: "recipient", label: "Recipient" }, { key: "type", label: "Type" }, { key: "channel", label: "Channel" }, { key: "attempts", label: "Attempts" }, { key: "status", label: "Status" }, { key: "time", label: "Queued" }],
-    rows: [
-      { id: "msg_840c", cells: { message: { primary: "msg_840c2e", secondary: "SECURITY_ALERT v3", mono: true }, recipient: "a***@acme.design", type: "Security", channel: "Email", attempts: "1", status: { badge: "DELIVERED", tone: "success" }, time: "1 min ago" } },
-      { id: "msg_29ab", cells: { message: { primary: "msg_29ab17", secondary: "MENTION v8", mono: true }, recipient: "usr_72f…", type: "Mention", channel: "In-app", attempts: "1", status: { badge: "READ", tone: "info" }, time: "3 min ago" } },
-      { id: "msg_61df", cells: { message: { primary: "msg_61df80", secondary: "WORKSPACE_INVITE v5", mono: true }, recipient: "m***@northstar.io", type: "Invite", channel: "Email", attempts: "3", status: { badge: "FAILED", tone: "danger" }, time: "8 min ago" } },
-      { id: "msg_b129", cells: { message: { primary: "msg_b129ac", secondary: "SYSTEM_ANNOUNCEMENT", mono: true }, recipient: "plan:BUSINESS", type: "System", channel: "In-app", attempts: "0", status: { badge: "QUEUED", tone: "warning" }, time: "12 min ago" } },
-    ],
-    totalLabel: "Showing latest 4 of 1,879,046 delivery attempts today",
-    rowActions: ["View delivery detail", "Inspect provider response", "Retry delivery", "View template version"],
-  },
-  insight: {
-    title: "Channel health",
-    description: "Delivery success and engagement over the last 24 hours.",
-    items: [
-      { label: "In-app delivery", value: "99.9%", progress: 99.9, tone: "success" },
-      { label: "Email delivery", value: "98.7%", progress: 98.7, tone: "success" },
-      { label: "Email bounce rate", value: "0.42%", progress: 4.2, tone: "warning" },
-      { label: "Provider status", value: "Operational", status: "HEALTHY", tone: "success" },
-    ],
-    note: { title: "Credentials never enter delivery logs", description: "Password-reset URLs, tokens, and provider secrets are redacted before persistence.", tone: "violet" },
-  },
+import { NotificationBreakdowns } from "../components/NotificationBreakdowns";
+import { NotificationDailyChart } from "../components/NotificationDailyChart";
+import { NotificationOverviewCards } from "../components/NotificationOverviewCards";
+import { useAdminNotificationOverview } from "../hooks";
+import { NOTIFICATION_PERIOD_DAYS, type NotificationPeriodDays } from "../types";
+
+const DEFAULT_DAYS: NotificationPeriodDays = 30;
+
+function toPeriodDays(value: string | null): NotificationPeriodDays {
+	const days = Number(value);
+	return NOTIFICATION_PERIOD_DAYS.includes(days as NotificationPeriodDays)
+		? (days as NotificationPeriodDays)
+		: DEFAULT_DAYS;
+}
+
+function NotificationsContent() {
+	const [searchParams, setSearchParams] = useSearchParams();
+	const days = toPeriodDays(searchParams.get("days"));
+	const overview = useAdminNotificationOverview(days);
+
+	function changeDays(value: string) {
+		setSearchParams(Number(value) === DEFAULT_DAYS ? {} : { days: value });
+	}
+
+	return (
+		<div className='space-y-4'>
+			<div className='flex flex-wrap items-center gap-3'>
+				<Select value={String(days)} onValueChange={changeDays}>
+					<SelectTrigger className='w-40' aria-label='Period'>
+						<SelectValue />
+					</SelectTrigger>
+
+					<SelectContent>
+						{NOTIFICATION_PERIOD_DAYS.map((value) => (
+							<SelectItem key={value} value={String(value)}>
+								Last {value} days
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+
+				{overview.data ? (
+					<span className='text-sm text-muted-foreground'>
+						Since{" "}
+						{new Date(overview.data.since).toLocaleDateString("en-GB", {
+							day: "numeric",
+							month: "short",
+							year: "numeric",
+							timeZone: "UTC",
+						})}{" "}
+						(UTC)
+					</span>
+				) : null}
+
+				{overview.isFetching ? (
+					<span className='text-xs text-muted-foreground'>Updating…</span>
+				) : null}
+			</div>
+
+			{overview.isError ? (
+				<Card className='py-0 shadow-none'>
+					<CardContent className='p-10 text-center text-sm text-rose-600'>
+						{overview.error instanceof Error
+							? overview.error.message
+							: "Unable to load notification statistics"}
+					</CardContent>
+				</Card>
+			) : (
+				<>
+					<NotificationOverviewCards data={overview.data} />
+
+					{overview.data ? (
+						<>
+							<NotificationDailyChart days={overview.data.byDay} />
+							<NotificationBreakdowns data={overview.data} />
+						</>
+					) : null}
+				</>
+			)}
+		</div>
+	);
 }
 
 export function NotificationsPage() {
-  return <AdminModulePage config={config} />
+	const access = useAdminAccess();
+	const canRead =
+		access.data?.permissions.includes(ADMIN_PERMISSIONS.NOTIFICATIONS_READ) ??
+		false;
+
+	return (
+		<div className='space-y-6'>
+			<PageHeader
+				eyebrow='Communication'
+				title='Notifications'
+				description='How many in-app notifications users received, how many they read and whether Slack delivery worked. Notification content is never shown.'
+			/>
+
+			{access.isPending || !canRead ? (
+				<Card className='py-0 shadow-none'>
+					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
+						{access.isPending
+							? "Loading…"
+							: "You don't have permission to view notification statistics."}
+					</CardContent>
+				</Card>
+			) : (
+				<NotificationsContent />
+			)}
+		</div>
+	);
 }

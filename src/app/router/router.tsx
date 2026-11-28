@@ -165,6 +165,18 @@ export const router = createBrowserRouter([
 					},
 
 					{
+						path: "notifications",
+						lazy: async () => {
+							const module =
+								await import("@/modules/notifications/pages/NotificationsPage");
+
+							return {
+								Component: module.NotificationsPage,
+							};
+						},
+					},
+
+					{
 						path: "security",
 						lazy: async () => {
 							const module =

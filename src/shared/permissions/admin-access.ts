@@ -20,6 +20,7 @@ export const ADMIN_PERMISSIONS = {
 	SITES_MODERATE: "admin.sites.moderate",
 	AUDIT_READ: "admin.audit.read",
 	AI_READ: "admin.ai.read",
+	NOTIFICATIONS_READ: "admin.notifications.read",
 	SESSIONS_REVOKE: "admin.sessions.revoke",
 	TEMPLATE_CATEGORIES_CREATE: "admin.template-categories.create",
 	TEMPLATE_CATEGORIES_READ: "admin.template-categories.read",
