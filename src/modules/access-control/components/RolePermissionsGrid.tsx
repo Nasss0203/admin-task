@@ -17,6 +17,8 @@ import { useAdminAccessRoles } from "../hooks";
 function permissionArea(permission: AdminPermission): string {
 	const area = permission.split(".")[1] ?? permission;
 
+	if (area === "ai") return "AI";
+
 	return area.charAt(0).toUpperCase() + area.slice(1).replace(/-/g, " ");
 }
 

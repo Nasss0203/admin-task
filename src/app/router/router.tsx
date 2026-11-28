@@ -201,6 +201,18 @@ export const router = createBrowserRouter([
 					},
 
 					{
+						path: "ai",
+						lazy: async () => {
+							const module =
+								await import("@/modules/ai/pages/AiOperationsPage");
+
+							return {
+								Component: module.AiOperationsPage,
+							};
+						},
+					},
+
+					{
 						path: "security",
 						lazy: async () => {
 							const module =

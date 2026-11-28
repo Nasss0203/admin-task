@@ -1,49 +1,131 @@
-import { Bot, BrainCircuit, Gauge, TriangleAlert } from "lucide-react"
+import { useSearchParams } from "react-router-dom";
 
-import { AdminModulePage, type ModulePageConfig } from "@/shared/components/AdminModulePage"
+import { Card, CardContent } from "@/components/ui/card";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import { useAdminAccess } from "@/modules/auth/hooks";
+import { PageHeader } from "@/shared/components/PageHeader";
+import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
-const config: ModulePageConfig = {
-  eyebrow: "AI & RAG",
-  title: "AI operations",
-  description: "Observe generation quality, model health, token usage, RAG indexing, and evaluation signals without exposing prompt bodies.",
-  primaryAction: "Run evaluation",
-  secondaryAction: "Refresh model health",
-  metrics: [
-    { label: "Requests today", value: "284,621", detail: "38.4M total tokens", icon: Bot, tone: "info" },
-    { label: "Success rate", value: "98.72%", detail: "+0.31% over 7 days", icon: Gauge, tone: "success" },
-    { label: "P95 latency", value: "2.84s", detail: "Target below 3.2s", icon: BrainCircuit, tone: "violet" },
-    { label: "Failed requests", value: "3,642", detail: "812 retryable failures", icon: TriangleAlert, tone: "warning" },
-  ],
-  tabs: [{ value: "overview", label: "Overview" }, { value: "generations", label: "Generations" }, { value: "rag", label: "RAG index", count: "184" }, { value: "models", label: "Models" }, { value: "evaluations", label: "Evaluations" }],
-  table: {
-    title: "AI service activity",
-    description: "Privacy-safe request metadata across generation, embedding, and retrieval workloads.",
-    searchPlaceholder: "Search request, workspace or model...",
-    filterLabel: "All AI features",
-    filterOptions: ["Page generation", "Chat", "Embedding", "Semantic search"],
-    columns: [{ key: "request", label: "Request", className: "min-w-56" }, { key: "workspace", label: "Workspace" }, { key: "feature", label: "Feature" }, { key: "model", label: "Model" }, { key: "tokens", label: "Tokens" }, { key: "latency", label: "Latency" }, { key: "status", label: "Status" }],
-    rows: [
-      { id: "req_91ab", cells: { request: { primary: "req_91ab7c", secondary: "2 min ago", mono: true }, workspace: "Acme Design", feature: "Page generation", model: "Qwen 2.5 32B", tokens: "8,420", latency: "2.18s", status: { badge: "SUCCEEDED", tone: "success" } } },
-      { id: "req_62fe", cells: { request: { primary: "req_62fe11", secondary: "4 min ago", mono: true }, workspace: "Northstar Labs", feature: "Semantic search", model: "Qwen Embed v2", tokens: "1,284", latency: "486ms", status: { badge: "SUCCEEDED", tone: "success" } } },
-      { id: "req_20dd", cells: { request: { primary: "req_20dd84", secondary: "7 min ago", mono: true }, workspace: "Paper Street", feature: "AI chat", model: "Qwen 2.5 32B", tokens: "12,604", latency: "8.42s", status: { badge: "TIMEOUT", tone: "danger" } } },
-      { id: "req_b403", cells: { request: { primary: "req_b4030a", secondary: "9 min ago", mono: true }, workspace: "Mori Studio", feature: "Embedding", model: "Qwen Embed v2", tokens: "3,140", latency: "612ms", status: { badge: "RETRYING", tone: "warning" } } },
-    ],
-    totalLabel: "Showing latest 4 of 284,621 AI requests today",
-    rowActions: ["View request metadata", "Inspect trace", "View model metrics", "Open workspace usage"],
-  },
-  insight: {
-    title: "Inference & RAG health",
-    description: "Serving capacity and indexing readiness.",
-    items: [
-      { label: "Qwen 2.5 32B", value: "71% VRAM", progress: 71, tone: "violet" },
-      { label: "Embedding service", value: "Healthy", status: "HEALTHY", tone: "success" },
-      { label: "RAG index coverage", value: "99.2%", progress: 99.2, tone: "success" },
-      { label: "Stale index backlog", value: "184 resources", status: "DEGRADED", tone: "warning" },
-    ],
-    note: { title: "Prompt content stays protected", description: "Overview and operations pages use request metadata; sensitive messages require separate permission and audit.", tone: "violet" },
-  },
+import { AiBreakdowns } from "../components/AiBreakdowns";
+import { AiDailyChart } from "../components/AiDailyChart";
+import { AiGenerationsTable } from "../components/AiGenerationsTable";
+import { AiOverviewCards } from "../components/AiOverviewCards";
+import { useAdminAiOverview } from "../hooks";
+import { AI_PERIOD_DAYS, type AiPeriodDays } from "../types";
+
+const DEFAULT_DAYS: AiPeriodDays = 30;
+
+function toPeriodDays(value: string | null): AiPeriodDays {
+	const days = Number(value);
+	return AI_PERIOD_DAYS.includes(days as AiPeriodDays)
+		? (days as AiPeriodDays)
+		: DEFAULT_DAYS;
+}
+
+function AiOperationsContent() {
+	const [searchParams, setSearchParams] = useSearchParams();
+	const days = toPeriodDays(searchParams.get("days"));
+	const overview = useAdminAiOverview(days);
+
+	function changeDays(value: string) {
+		setSearchParams(Number(value) === DEFAULT_DAYS ? {} : { days: value });
+	}
+
+	return (
+		<div className='space-y-4'>
+			<div className='flex flex-wrap items-center gap-3'>
+				<Select value={String(days)} onValueChange={changeDays}>
+					<SelectTrigger className='w-40' aria-label='Period'>
+						<SelectValue />
+					</SelectTrigger>
+
+					<SelectContent>
+						{AI_PERIOD_DAYS.map((value) => (
+							<SelectItem key={value} value={String(value)}>
+								Last {value} days
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+
+				{overview.data ? (
+					<span className='text-sm text-muted-foreground'>
+						Since{" "}
+						{new Date(overview.data.since).toLocaleDateString("en-GB", {
+							day: "numeric",
+							month: "short",
+							year: "numeric",
+							timeZone: "UTC",
+						})}{" "}
+						(UTC)
+					</span>
+				) : null}
+
+				{overview.isFetching ? (
+					<span className='text-xs text-muted-foreground'>Updating…</span>
+				) : null}
+			</div>
+
+			{overview.isError ? (
+				<Card className='py-0 shadow-none'>
+					<CardContent className='p-10 text-center text-sm text-rose-600'>
+						{overview.error instanceof Error
+							? overview.error.message
+							: "Unable to load AI statistics"}
+					</CardContent>
+				</Card>
+			) : (
+				<>
+					<AiOverviewCards data={overview.data} />
+
+					{overview.data ? (
+						<>
+							<AiDailyChart days={overview.data.byDay} />
+							<AiBreakdowns data={overview.data} />
+						</>
+					) : null}
+				</>
+			)}
+
+			<AiGenerationsTable
+				key={days}
+				days={days}
+				capabilities={overview.data?.byCapability.map((row) => row.capability) ?? []}
+			/>
+		</div>
+	);
 }
 
 export function AiOperationsPage() {
-  return <AdminModulePage config={config} />
+	const access = useAdminAccess();
+	const canRead =
+		access.data?.permissions.includes(ADMIN_PERMISSIONS.AI_READ) ?? false;
+
+	return (
+		<div className='space-y-6'>
+			<PageHeader
+				eyebrow='AI'
+				title='AI operations'
+				description='How often AI features ran, how many tokens they used and why they failed. Prompt and answer content is never shown.'
+			/>
+
+			{access.isPending || !canRead ? (
+				<Card className='py-0 shadow-none'>
+					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
+						{access.isPending
+							? "Loading…"
+							: "You don't have permission to view AI statistics."}
+					</CardContent>
+				</Card>
+			) : (
+				<AiOperationsContent />
+			)}
+		</div>
+	);
 }
