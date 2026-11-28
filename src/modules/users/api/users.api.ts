@@ -6,6 +6,7 @@ import type {
   AdminUserListParams,
   AdminUserRoleResult,
   AdminUserStatusResult,
+  AdminUserWorkspaceList,
   SystemRole,
 } from "../types";
 
@@ -17,6 +18,16 @@ export const usersApi = {
   getUser(userId: string): Promise<AdminUserDetail> {
     return apiClient.get<AdminUserDetail>(
       `/admin/users/${encodeURIComponent(userId)}`,
+    );
+  },
+
+  getUserWorkspaces(
+    userId: string,
+    params: { page?: number; limit?: number } = {},
+  ): Promise<AdminUserWorkspaceList> {
+    return apiClient.get<AdminUserWorkspaceList>(
+      `/admin/users/${encodeURIComponent(userId)}/workspaces`,
+      { params },
     );
   },
 

@@ -27,6 +27,19 @@ export interface AdminUserDetail extends AdminUserSummary {
   updatedAt: string;
 }
 
+export interface AdminUserWorkspace {
+  workspaceId: string;
+  name: string;
+  icon: string | null;
+  membershipType: "MEMBER" | "GUEST";
+  roleName: "OWNER" | "MEMBER" | null;
+  joinedAt: string;
+  lastOpenedAt: string | null;
+  workspaceDeletedAt: string | null;
+}
+
+export type AdminUserWorkspaceList = PaginatedResult<AdminUserWorkspace>;
+
 export interface AdminUserStatusResult {
   id: string;
   isActive: boolean;

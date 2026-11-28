@@ -10,4 +10,7 @@ export const usersQueryKeys = {
 
   detail: (userId: string) =>
     [...usersQueryKeys.all, "detail", userId] as const,
+
+  workspaces: (userId: string) =>
+    [...usersQueryKeys.detail(userId), "workspaces"] as const,
 };

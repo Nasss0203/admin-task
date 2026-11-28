@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react"
 import {
-  BellRing, Blocks, Bot, Building2, Command, CreditCard,
-  FileStack, FolderKanban, Gauge, Inbox, LockKeyhole,
-  ShieldCheck, Sparkles, Store, Users, Workflow,
+  Blocks, Bot, Building2, Command, CreditCard,
+  Gauge, Inbox, LockKeyhole,
+  ShieldCheck, Sparkles, Store, Users,
 } from "lucide-react"
 
 export type NavigationItem = { label: string; href: string; icon: LucideIcon }
@@ -13,10 +13,8 @@ export const adminNavigation: NavigationGroup[] = [
   { label: "Platform", items: [
     { label: "Users", href: "/users", icon: Users },
     { label: "Workspaces", href: "/workspaces", icon: Building2 },
-    { label: "Teamspaces", href: "/teamspaces", icon: FolderKanban },
   ] },
   { label: "Content", items: [
-    { label: "Content", href: "/content", icon: FileStack },
     { label: "Published sites", href: "/published-sites", icon: Blocks },
     { label: "Templates", href: "/templates", icon: Sparkles },
   ] },
@@ -24,8 +22,6 @@ export const adminNavigation: NavigationGroup[] = [
     { label: "Plans & billing", href: "/billing", icon: CreditCard },
     { label: "Requests", href: "/requests", icon: Inbox },
     { label: "Marketplace", href: "/marketplace", icon: Store },
-    { label: "Notifications", href: "/notifications", icon: BellRing },
-    { label: "Background jobs", href: "/jobs", icon: Workflow },
     { label: "AI operations", href: "/ai", icon: Bot },
   ] },
   { label: "Trust & system", items: [

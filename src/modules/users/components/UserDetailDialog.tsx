@@ -17,6 +17,7 @@ import { StatusBadge } from "@/shared/components/StatusBadge";
 
 import { useAdminUser } from "../hooks";
 import { ROLE_LABELS } from "../utils/user-labels";
+import { UserWorkspacesSection } from "./UserWorkspacesSection";
 
 interface UserDetailDialogProps {
 	userId: string | null;
@@ -39,7 +40,7 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className='sm:max-w-md'>
+			<DialogContent className='max-h-[90vh] overflow-y-auto sm:max-w-md'>
 				<DialogHeader>
 					<DialogTitle>User details</DialogTitle>
 
@@ -121,6 +122,8 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 								<span className='font-mono text-xs'>{user.id}</span>
 							</DetailRow>
 						</dl>
+
+						<UserWorkspacesSection userId={user.id} />
 
 						<Button asChild variant='outline' size='sm' className='w-full'>
 							<Link to={`/security/users/${user.id}`}>

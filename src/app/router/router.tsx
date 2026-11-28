@@ -81,30 +81,6 @@ export const router = createBrowserRouter([
 					},
 
 					{
-						path: "teamspaces",
-						lazy: async () => {
-							const module =
-								await import("@/modules/teamspaces/pages/TeamspacesPage");
-
-							return {
-								Component: module.TeamspacesPage,
-							};
-						},
-					},
-
-					{
-						path: "content",
-						lazy: async () => {
-							const module =
-								await import("@/modules/content/pages/ContentPage");
-
-							return {
-								Component: module.ContentPage,
-							};
-						},
-					},
-
-					{
 						path: "published-sites",
 						lazy: async () => {
 							const module =
@@ -172,30 +148,6 @@ export const router = createBrowserRouter([
 
 							return {
 								Component: module.MarketplacePage,
-							};
-						},
-					},
-
-					{
-						path: "notifications",
-						lazy: async () => {
-							const module =
-								await import("@/modules/notifications/pages/NotificationsPage");
-
-							return {
-								Component: module.NotificationsPage,
-							};
-						},
-					},
-
-					{
-						path: "jobs",
-						lazy: async () => {
-							const module =
-								await import("@/modules/jobs/pages/JobsPage");
-
-							return {
-								Component: module.JobsPage,
 							};
 						},
 					},
