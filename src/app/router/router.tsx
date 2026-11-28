@@ -177,6 +177,18 @@ export const router = createBrowserRouter([
 					},
 
 					{
+						path: "jobs",
+						lazy: async () => {
+							const module =
+								await import("@/modules/jobs/pages/JobsPage");
+
+							return {
+								Component: module.JobsPage,
+							};
+						},
+					},
+
+					{
 						path: "security",
 						lazy: async () => {
 							const module =
