@@ -324,3 +324,33 @@ export interface AdminLimitRequest {
   revocationReason: string | null;
   createdAt: string;
 }
+
+export interface AdminBillingRevenueTrendDay {
+  date: string;
+  paidRevenue: number;
+  paidOrders: number;
+  failedOrders: number;
+}
+
+export interface AdminBillingRevenueTrend {
+  days: number;
+  since: string;
+  currency: string;
+  totals: Omit<AdminBillingRevenueTrendDay, "date">;
+  byDay: AdminBillingRevenueTrendDay[];
+}
+
+export interface AdminMarketplaceSalesTrendDay {
+  date: string;
+  grossSales: number;
+  platformFees: number;
+  orders: number;
+}
+
+export interface AdminMarketplaceSalesTrend {
+  days: number;
+  since: string;
+  currency: string;
+  totals: Omit<AdminMarketplaceSalesTrendDay, "date">;
+  byDay: AdminMarketplaceSalesTrendDay[];
+}

@@ -11,6 +11,7 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { BillingOverviewCards } from "../components/BillingOverviewCards";
 import { BillingPaymentOrdersTable } from "../components/BillingPaymentOrdersTable";
 import { BillingPlansTable } from "../components/BillingPlansTable";
+import { BillingRevenueTrendCard } from "../components/BillingRevenueTrendCard";
 import { BillingSubscriptionsTable } from "../components/BillingSubscriptionsTable";
 import { BillingWebhookEventsTable } from "../components/BillingWebhookEventsTable";
 import { billingQueryKeys, useAdminBillingOverview } from "../hooks";
@@ -51,13 +52,21 @@ export function BillingPage() {
 	}
 
 	function changeTab(value: string) {
-		setSearchParams(value === "subscriptions" ? {} : { tab: value });
+		setSearchParams((current) => {
+			const next = new URLSearchParams(current);
+			if (value === "subscriptions") {
+				next.delete("tab");
+			} else {
+				next.set("tab", value);
+			}
+			return next;
+		});
 	}
 
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='SaaS operations'
+				eyebrow='SaaS & operations'
 				title='Plans & billing'
 				description='Monitor billing revenue, workspace subscriptions, payment orders, plan prices and provider webhook events.'
 				actions={
@@ -102,6 +111,8 @@ export function BillingPage() {
 				data={overviewQuery.data}
 				isLoading={overviewQuery.isPending}
 			/>
+
+			<BillingRevenueTrendCard />
 
 			<Tabs value={activeTab} onValueChange={changeTab}>
 				<TabsList className='max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>

@@ -9,3 +9,17 @@ export interface AdminDashboardOverview {
 	totalAttachments: number;
 	storageBytes: number;
 }
+
+export interface AdminDashboardTrendDay {
+	date: string;
+	newUsers: number;
+	newWorkspaces: number;
+	newPages: number;
+}
+
+export interface AdminDashboardTrend {
+	days: number;
+	since: string;
+	totals: Omit<AdminDashboardTrendDay, "date">;
+	byDay: AdminDashboardTrendDay[];
+}

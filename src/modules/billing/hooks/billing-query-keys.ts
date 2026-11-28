@@ -13,6 +13,9 @@ export const billingQueryKeys = {
 
   overview: () => [...billingQueryKeys.all, "overview"] as const,
 
+  revenueTrend: (days: number) =>
+    [...billingQueryKeys.all, "revenue-trend", days] as const,
+
   subscriptions: (params: AdminBillingSubscriptionListParams) =>
     [...billingQueryKeys.all, "subscriptions", params] as const,
 
@@ -36,6 +39,9 @@ export const billingQueryKeys = {
 
   marketplaceSalesOverview: () =>
     [...billingQueryKeys.all, "marketplace-sales", "overview"] as const,
+
+  marketplaceSalesTrend: (days: number) =>
+    [...billingQueryKeys.all, "marketplace-sales", "trend", days] as const,
 
   marketplaceSales: (params: AdminMarketplaceSaleListParams) =>
     [...billingQueryKeys.all, "marketplace-sales", "list", params] as const,

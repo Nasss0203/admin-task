@@ -9,7 +9,7 @@ export function AccessControlPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Privileged access'
+				eyebrow='Trust & system'
 				title='Access control'
 				description='Admin accounts and the permissions each system role grants.'
 			/>

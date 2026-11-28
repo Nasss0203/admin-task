@@ -12,32 +12,42 @@ import { JobQueuesTable } from "../components/JobQueuesTable";
 import { JobSummaryCards } from "../components/JobSummaryCards";
 import { useAdminJobQueues } from "../hooks";
 
+const PAGE_HEADER = {
+	eyebrow: "SaaS & operations",
+	title: "Background jobs",
+	description:
+		"How many jobs wait, run or failed in each BullMQ queue. Failed jobs can be retried one at a time; nothing can be removed from here.",
+};
+
 function JobsContent() {
 	const queues = useAdminJobQueues();
 
 	return (
-		<div className='space-y-4'>
-			<div className='flex flex-wrap items-center gap-3'>
-				<Button
-					variant='outline'
-					size='sm'
-					onClick={() => void queues.refetch()}
-					disabled={queues.isFetching}
-				>
-					{queues.isFetching ? (
-						<LoaderCircle className='size-4 animate-spin' />
-					) : (
-						<RefreshCw className='size-4' />
-					)}
-					Refresh
-				</Button>
-
-				{queues.data ? (
-					<span className='text-sm text-muted-foreground'>
-						Checked {formatDateTime(queues.data.checkedAt)}
-					</span>
-				) : null}
-			</div>
+		<div className='space-y-6'>
+			<PageHeader
+				{...PAGE_HEADER}
+				actions={
+					<>
+						{queues.data ? (
+							<span className='text-xs text-muted-foreground'>
+								Checked {formatDateTime(queues.data.checkedAt)}
+							</span>
+						) : null}
+						<Button
+							variant='outline'
+							onClick={() => void queues.refetch()}
+							disabled={queues.isFetching}
+						>
+							{queues.isFetching ? (
+								<LoaderCircle className='size-4 animate-spin' />
+							) : (
+								<RefreshCw className='size-4' />
+							)}
+							Refresh
+						</Button>
+					</>
+				}
+			/>
 
 			{queues.isError ? (
 				<Card className='py-0 shadow-none'>
@@ -68,15 +78,11 @@ export function JobsPage() {
 	const canRead =
 		access.data?.permissions.includes(ADMIN_PERMISSIONS.JOBS_READ) ?? false;
 
-	return (
-		<div className='space-y-6'>
-			<PageHeader
-				eyebrow='Background operations'
-				title='Background jobs'
-				description='How many jobs wait, run or failed in each BullMQ queue. Read only: jobs cannot be retried or removed from here.'
-			/>
+	if (access.isPending || !canRead) {
+		return (
+			<div className='space-y-6'>
+				<PageHeader {...PAGE_HEADER} />
 
-			{access.isPending || !canRead ? (
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
 						{access.isPending
@@ -84,9 +90,9 @@ export function JobsPage() {
 							: "You don't have permission to view background jobs."}
 					</CardContent>
 				</Card>
-			) : (
-				<JobsContent />
-			)}
-		</div>
-	);
+			</div>
+		);
+	}
+
+	return <JobsContent />;
 }

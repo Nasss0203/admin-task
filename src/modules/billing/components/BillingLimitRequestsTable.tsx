@@ -482,8 +482,8 @@ export function BillingLimitRequestsTable() {
               <TableHead className="min-w-44 pl-6">Workspace</TableHead>
               <TableHead className="min-w-32">Limit</TableHead>
               <TableHead className="min-w-24 text-right">Requested</TableHead>
-              <TableHead className="min-w-56">Reason</TableHead>
-              <TableHead className="min-w-40">Requested by</TableHead>
+              <TableHead className="min-w-40">Reason</TableHead>
+              <TableHead className="min-w-32">Requested by</TableHead>
               <TableHead className={showActions ? "min-w-36" : "min-w-36 pr-6"}>
                 Created
               </TableHead>

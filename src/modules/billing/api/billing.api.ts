@@ -1,8 +1,10 @@
 import { apiClient } from "@/shared/api";
+import type { TrendPeriodDays } from "@/shared/hooks/use-trend-period";
 
 import type {
   AdminBillingOverview,
   AdminBillingPaymentOrderList,
+  AdminBillingRevenueTrend,
   AdminBillingPaymentOrderListParams,
   AdminBillingPlanDetail,
   AdminBillingPlanList,
@@ -18,6 +20,7 @@ import type {
   AdminMarketplaceSaleList,
   AdminMarketplaceSaleListParams,
   AdminMarketplaceSalesOverview,
+  AdminMarketplaceSalesTrend,
   AdminReconciliationPurchaseList,
   AdminReconciliationPurchaseListParams,
   AdminReconciliationResolution,
@@ -30,6 +33,13 @@ import type {
 export const billingApi = {
   getOverview(): Promise<AdminBillingOverview> {
     return apiClient.get<AdminBillingOverview>("/admin/billing/overview");
+  },
+
+  getRevenueTrend(days: TrendPeriodDays): Promise<AdminBillingRevenueTrend> {
+    return apiClient.get<AdminBillingRevenueTrend>(
+      "/admin/billing/revenue-trend",
+      { params: { days } },
+    );
   },
 
   getSubscriptions(
@@ -105,6 +115,15 @@ export const billingApi = {
   getMarketplaceSalesOverview(): Promise<AdminMarketplaceSalesOverview> {
     return apiClient.get<AdminMarketplaceSalesOverview>(
       "/admin/marketplace/sales/overview",
+    );
+  },
+
+  getMarketplaceSalesTrend(
+    days: TrendPeriodDays,
+  ): Promise<AdminMarketplaceSalesTrend> {
+    return apiClient.get<AdminMarketplaceSalesTrend>(
+      "/admin/marketplace/sales/trend",
+      { params: { days } },
     );
   },
 

@@ -37,3 +37,21 @@ export function formatDateRange(
 
 	return `${formatDateTime(start)} – ${formatDateTime(end)}`;
 }
+
+export function formatCompactCurrency(amount: number, currency: string): string {
+	const symbol =
+		new Intl.NumberFormat("vi-VN", {
+			style: "currency",
+			currency: currency.toUpperCase(),
+		})
+			.formatToParts(0)
+			.find((part) => part.type === "currency")?.value ?? currency;
+
+	const compact = new Intl.NumberFormat("vi-VN", {
+		notation: "compact",
+		compactDisplay: "long",
+		maximumFractionDigits: 2,
+	}).format(amount);
+
+	return `${compact} ${symbol}`;
+}

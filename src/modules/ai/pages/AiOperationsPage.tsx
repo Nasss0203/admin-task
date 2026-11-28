@@ -110,7 +110,7 @@ export function AiOperationsPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='AI'
+				eyebrow='SaaS & operations'
 				title='AI operations'
 				description='How often AI features ran, how many tokens they used and why they failed. Prompt and answer content is never shown.'
 			/>

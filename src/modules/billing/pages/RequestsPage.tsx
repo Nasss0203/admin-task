@@ -6,7 +6,7 @@ export function RequestsPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='SaaS operations'
+				eyebrow='SaaS & operations'
 				title='Requests'
 				description='Review requests from workspaces that need more than their plan allows.'
 			/>

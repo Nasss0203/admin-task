@@ -34,7 +34,7 @@ export function TemplatesPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Content catalog'
+				eyebrow='Content'
 				title='Templates'
 				description='Templates creators publish on the marketplace and the categories that group them.'
 			/>

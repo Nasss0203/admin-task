@@ -9,6 +9,7 @@ import { PageHeader } from "@/shared/components/PageHeader";
 
 import { BillingCommissionPanel } from "../components/BillingCommissionPanel";
 import { BillingMarketplaceSalesCards } from "../components/BillingMarketplaceSalesCards";
+import { MarketplaceSalesTrendCard } from "../components/MarketplaceSalesTrendCard";
 import { BillingMarketplaceSalesTable } from "../components/BillingMarketplaceSalesTable";
 import { BillingReconciliationTable } from "../components/BillingReconciliationTable";
 import { billingQueryKeys, useAdminReconciliationPurchases } from "../hooks";
@@ -47,13 +48,17 @@ export function MarketplacePage() {
 	}
 
 	function changeTab(value: string) {
-		setSearchParams({ tab: value });
+		setSearchParams((current) => {
+			const next = new URLSearchParams(current);
+			next.set("tab", value);
+			return next;
+		});
 	}
 
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='SaaS operations'
+				eyebrow='SaaS & operations'
 				title='Marketplace'
 				description='Monitor template sales, reconcile purchases that need review and manage the marketplace commission rate.'
 				actions={
@@ -75,6 +80,8 @@ export function MarketplacePage() {
 			/>
 
 			<BillingMarketplaceSalesCards />
+
+			<MarketplaceSalesTrendCard />
 
 			{activeTab ? (
 				<Tabs

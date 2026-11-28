@@ -104,7 +104,7 @@ export function NotificationsPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Communication'
+				eyebrow='SaaS & operations'
 				title='Notifications'
 				description='How many in-app notifications users received, how many they read and whether Slack delivery worked. Notification content is never shown.'
 			/>

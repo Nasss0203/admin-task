@@ -14,7 +14,7 @@ export function PublishedSitesPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Public surface'
+				eyebrow='Content'
 				title='Published sites'
 				description='Sites users published from their workspaces, with their pages and owners.'
 			/>

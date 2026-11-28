@@ -36,7 +36,7 @@ export function SecurityPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Trust & safety'
+				eyebrow='Trust & system'
 				title='Audit & security'
 				description='What users did in their workspaces, which devices are signed in, who tried to sign in and what admins changed.'
 			/>

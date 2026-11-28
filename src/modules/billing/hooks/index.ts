@@ -1,6 +1,7 @@
 export * from "./billing-query-keys";
 export * from "./useAdminBillingOverview";
 export * from "./useAdminBillingPaymentOrders";
+export * from "./useAdminBillingRevenueTrend";
 export * from "./useAdminBillingPlan";
 export * from "./useAdminBillingPlans";
 export * from "./useAdminBillingSubscriptions";
@@ -8,6 +9,7 @@ export * from "./useAdminBillingWebhookEvents";
 export * from "./useAdminCommissionRate";
 export * from "./useAdminLimitRequests";
 export * from "./useAdminMarketplaceSales";
+export * from "./useAdminMarketplaceSalesTrend";
 export * from "./useAdminReconciliationPurchases";
 export * from "./useAdminMarketplaceSalesOverview";
 export * from "./useCreateAdminBillingPlanPriceVersion";

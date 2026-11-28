@@ -143,6 +143,7 @@ export const ADMIN_ACTIONS = [
 	"PUBLISHED_SITE_RESTORED",
 	"SESSION_REVOKED",
 	"USER_SESSIONS_REVOKED",
+	"JOB_RETRIED",
 ] as const;
 
 export type AdminActionType = (typeof ADMIN_ACTIONS)[number];
@@ -153,7 +154,8 @@ export type AdminActionTargetType =
 	| "TEMPLATE_CATEGORY"
 	| "MARKETPLACE_COMMISSION"
 	| "TEMPLATE_PURCHASE"
-	| "PUBLISHED_SITE";
+	| "PUBLISHED_SITE"
+	| "JOB";
 
 export interface AdminActionRecord {
 	id: string;

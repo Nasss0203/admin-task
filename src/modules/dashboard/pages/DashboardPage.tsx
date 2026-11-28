@@ -18,6 +18,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useAdminDashboardOverview } from "@/modules/dashboard/hooks";
 import { PageHeader } from "@/shared/components/PageHeader";
+import { StatCard } from "@/shared/components/StatCard";
+
+import { DashboardTrendCard } from "../components/DashboardTrendCard";
 
 const numberFormatter = new Intl.NumberFormat("en-US");
 
@@ -72,30 +75,6 @@ function IconBadge({ icon: Icon, tone, className }: { icon: LucideIcon; tone: To
 		>
 			<Icon className='size-5' />
 		</div>
-	);
-}
-
-type KpiTileProps = {
-	label: string;
-	value: string;
-	hint: string;
-	icon: LucideIcon;
-	tone: Tone;
-};
-
-function KpiTile({ label, value, hint, icon, tone }: KpiTileProps) {
-	return (
-		<Card className='relative gap-0 py-0 shadow-xs transition-shadow hover:shadow-md'>
-			<div className={cn("absolute inset-x-0 top-0 h-0.5", toneClassNames[tone].bar)} />
-			<CardContent className='flex items-start justify-between gap-4 p-5'>
-				<div className='min-w-0'>
-					<p className='text-[13px] font-medium text-muted-foreground'>{label}</p>
-					<p className='mt-1.5 text-3xl font-semibold tracking-tight tabular-nums'>{value}</p>
-					<p className='mt-1 truncate text-xs text-muted-foreground'>{hint}</p>
-				</div>
-				<IconBadge icon={icon} tone={tone} />
-			</CardContent>
-		</Card>
 	);
 }
 
@@ -329,33 +308,33 @@ export function DashboardPage() {
 				className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'
 				aria-label='Key metrics'
 			>
-				<KpiTile
+				<StatCard
 					label='Total users'
 					value={formatNumber(data.totalUsers)}
-					hint={`${activeUserRate.toFixed(0)}% active accounts`}
+					detail={`${activeUserRate.toFixed(0)}% active accounts`}
 					icon={Users}
-					tone='blue'
+					iconClassName='bg-blue-50 text-blue-600'
 				/>
-				<KpiTile
+				<StatCard
 					label='Workspaces'
 					value={formatNumber(data.totalWorkspaces)}
-					hint={`${formatNumber(data.totalTeamspaces)} teamspaces inside`}
+					detail={`${formatNumber(data.totalTeamspaces)} teamspaces inside`}
 					icon={Building2}
-					tone='violet'
+					iconClassName='bg-violet-50 text-violet-600'
 				/>
-				<KpiTile
+				<StatCard
 					label='Pages'
 					value={formatNumber(data.totalPages)}
-					hint={`~${pagesPerWorkspace.toFixed(1)} per workspace`}
+					detail={`~${pagesPerWorkspace.toFixed(1)} per workspace`}
 					icon={FileText}
-					tone='indigo'
+					iconClassName='bg-indigo-50 text-indigo-600'
 				/>
-				<KpiTile
+				<StatCard
 					label='Storage used'
 					value={formatBytes(data.storageBytes)}
-					hint={`${formatNumber(data.totalAttachments)} files uploaded`}
+					detail={`${formatNumber(data.totalAttachments)} files uploaded`}
 					icon={HardDrive}
-					tone='orange'
+					iconClassName='bg-orange-50 text-orange-600'
 				/>
 			</section>
 
@@ -425,6 +404,8 @@ export function DashboardPage() {
 					</CardContent>
 				</Card>
 			</section>
+
+			<DashboardTrendCard />
 		</div>
 	);
 }

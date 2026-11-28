@@ -5,11 +5,14 @@ import {
 	TriangleAlert,
 } from "lucide-react";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { StatCard } from "@/shared/components/StatCard";
 
 import type { AdminBillingOverview } from "../types";
-import { formatCurrency, formatNumber } from "../utils/billing-formatters";
+import {
+	formatCompactCurrency,
+	formatCurrency,
+	formatNumber,
+} from "../utils/billing-formatters";
 
 interface BillingOverviewCardsProps {
 	data?: AdminBillingOverview;
@@ -24,8 +27,11 @@ export function BillingOverviewCards({
 		{
 			label: "Paid revenue this month",
 			value: data
-				? formatCurrency(data.paidRevenueThisMonth, data.currency)
+				? formatCompactCurrency(data.paidRevenueThisMonth, data.currency)
 				: "—",
+			valueTitle: data
+				? formatCurrency(data.paidRevenueThisMonth, data.currency)
+				: undefined,
 			detail: "Revenue from paid payment orders",
 			icon: CircleDollarSign,
 			iconClassName: "bg-emerald-50 text-emerald-600",
@@ -57,42 +63,9 @@ export function BillingOverviewCards({
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{metrics.map(
-				({ label, value, detail, icon: Icon, iconClassName }) => (
-					<Card key={label} className='py-0 shadow-none'>
-						<CardContent className='flex items-start justify-between gap-4 p-5'>
-							<div className='min-w-0'>
-								<p className='text-xs text-muted-foreground'>
-									{label}
-								</p>
-
-								<p
-									className={cn(
-										"mt-1 text-xl font-semibold tracking-tight",
-										isLoading &&
-											"animate-pulse text-muted-foreground",
-									)}
-								>
-									{isLoading ? "—" : value}
-								</p>
-
-								<p className='mt-2 truncate text-[11px] text-muted-foreground'>
-									{detail}
-								</p>
-							</div>
-
-							<div
-								className={cn(
-									"grid size-10 shrink-0 place-items-center rounded-xl",
-									iconClassName,
-								)}
-							>
-								<Icon className='size-4.5' />
-							</div>
-						</CardContent>
-					</Card>
-				),
-			)}
+			{metrics.map((metric) => (
+				<StatCard key={metric.label} {...metric} isLoading={isLoading} />
+			))}
 		</div>
 	);
 }

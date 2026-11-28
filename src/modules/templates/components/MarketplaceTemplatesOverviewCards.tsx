@@ -1,10 +1,11 @@
 import { BadgeDollarSign, LayoutTemplate, Send, ShoppingBag } from "lucide-react";
 
-import { Card, CardContent } from "@/components/ui/card";
 import {
+	formatCompactCurrency,
 	formatCurrency,
 	formatNumber,
 } from "@/modules/billing/utils/billing-formatters";
+import { StatCard } from "@/shared/components/StatCard";
 
 import { useAdminTemplatesOverview } from "../hooks";
 
@@ -20,47 +21,36 @@ export function MarketplaceTemplatesOverviewCards() {
 			value: count(data?.listings),
 			detail: data ? `${formatNumber(data.draft)} draft` : "",
 			icon: LayoutTemplate,
-			color: "bg-blue-50 text-blue-600",
+			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
 			label: "Published",
 			value: count(data?.published),
 			detail: "Visible on the marketplace",
 			icon: Send,
-			color: "bg-emerald-50 text-emerald-600",
+			iconClassName: "bg-emerald-50 text-emerald-600",
 		},
 		{
 			label: "Paid",
 			value: count(data?.paid),
 			detail: data ? `${formatNumber(data.free)} free` : "",
 			icon: BadgeDollarSign,
-			color: "bg-amber-50 text-amber-600",
+			iconClassName: "bg-amber-50 text-amber-600",
 		},
 		{
 			label: "Total sales",
-			value: data ? formatCurrency(data.grossSales, data.currency) : "—",
+			value: data ? formatCompactCurrency(data.grossSales, data.currency) : "—",
+			valueTitle: data ? formatCurrency(data.grossSales, data.currency) : undefined,
 			detail: "Paid purchases, all time",
 			icon: ShoppingBag,
-			color: "bg-violet-50 text-violet-600",
+			iconClassName: "bg-violet-50 text-violet-600",
 		},
 	];
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{metrics.map(({ label, value, detail, icon: Icon, color }) => (
-				<Card key={label} className='py-0 shadow-none'>
-					<CardContent className='flex items-center gap-4 p-5'>
-						<div className={`grid size-10 place-items-center rounded-xl ${color}`}>
-							<Icon className='size-[18px]' />
-						</div>
-
-						<div className='min-w-0'>
-							<p className='text-xs text-muted-foreground'>{label}</p>
-							<p className='mt-1 truncate text-xl font-semibold'>{value}</p>
-							<p className='mt-0.5 text-xs text-muted-foreground'>{detail}</p>
-						</div>
-					</CardContent>
-				</Card>
+			{metrics.map((metric) => (
+				<StatCard key={metric.label} {...metric} />
 			))}
 		</div>
 	);

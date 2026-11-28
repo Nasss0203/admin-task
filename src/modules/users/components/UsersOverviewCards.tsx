@@ -1,58 +1,66 @@
-import { UserCheck, UserRoundX, Users } from "lucide-react";
+import { UserCheck, UserPlus, UserRoundX, Users } from "lucide-react";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { useAdminDashboardOverview } from "@/modules/dashboard/hooks";
+import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import {
+	useAdminDashboardOverview,
+	useAdminDashboardTrends,
+} from "@/modules/dashboard/hooks";
+import { StatCard } from "@/shared/components/StatCard";
 
 export function UsersOverviewCards() {
 	const { data, isPending, isError } = useAdminDashboardOverview();
+	const trends = useAdminDashboardTrends(30);
+	const newUsersLastWeek = trends.data?.byDay
+		.slice(-7)
+		.reduce((sum, day) => sum + day.newUsers, 0);
 
 	const cards = [
 		{
 			label: "Total users",
 			value: data?.totalUsers,
 			icon: Users,
-			color: "bg-blue-50 text-blue-600",
+			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
 			label: "Active",
 			value: data?.activeUsers,
 			icon: UserCheck,
-			color: "bg-emerald-50 text-emerald-600",
+			iconClassName: "bg-emerald-50 text-emerald-600",
 		},
 		{
 			label: "Locked",
 			value: data?.inactiveUsers,
 			icon: UserRoundX,
-			color: "bg-rose-50 text-rose-600",
+			iconClassName: "bg-rose-50 text-rose-600",
 		},
 	];
 
 	return (
-		<div className='grid gap-4 sm:grid-cols-3'>
-			{cards.map(({ label, value, icon: Icon, color }) => (
-				<Card key={label} className='py-0 shadow-none'>
-					<CardContent className='flex items-center gap-4 p-5'>
-						<div
-							className={`grid size-10 place-items-center rounded-xl ${color}`}
-						>
-							<Icon className='size-[18px]' />
-						</div>
-
-						<div>
-							<p className='text-xs text-muted-foreground'>
-								{label}
-							</p>
-							<p className='mt-1 text-xl font-semibold'>
-								{isPending
-									? "…"
-									: isError || value === undefined
-										? "—"
-										: value.toLocaleString()}
-							</p>
-						</div>
-					</CardContent>
-				</Card>
+		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
+			{cards.map(({ value, ...card }) => (
+				<StatCard
+					key={card.label}
+					{...card}
+					value={isError || value === undefined ? "—" : formatNumber(value)}
+					isLoading={isPending}
+				/>
 			))}
+			<StatCard
+				label='New in 30 days'
+				value={
+					trends.isError || !trends.data
+						? "—"
+						: formatNumber(trends.data.totals.newUsers)
+				}
+				detail={
+					newUsersLastWeek === undefined
+						? undefined
+						: `${formatNumber(newUsersLastWeek)} in the last 7 days`
+				}
+				icon={UserPlus}
+				iconClassName='bg-violet-50 text-violet-600'
+				isLoading={trends.isPending}
+			/>
 		</div>
 	);
 }

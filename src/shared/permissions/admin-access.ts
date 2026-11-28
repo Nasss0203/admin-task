@@ -22,6 +22,7 @@ export const ADMIN_PERMISSIONS = {
 	AI_READ: "admin.ai.read",
 	NOTIFICATIONS_READ: "admin.notifications.read",
 	JOBS_READ: "admin.jobs.read",
+	JOBS_RETRY: "admin.jobs.retry",
 	SESSIONS_REVOKE: "admin.sessions.revoke",
 	TEMPLATE_CATEGORIES_CREATE: "admin.template-categories.create",
 	TEMPLATE_CATEGORIES_READ: "admin.template-categories.read",

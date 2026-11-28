@@ -1,7 +1,7 @@
 import { Bot, CircleCheck, Coins, TriangleAlert } from "lucide-react";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { StatCard } from "@/shared/components/StatCard";
 
 import type { AdminAiOverview } from "../types";
 
@@ -27,7 +27,7 @@ export function AiOverviewCards({ data }: { data: AdminAiOverview | undefined })
 				? `${formatNumber(generations.processing)} still processing`
 				: "Generations started in this period",
 			icon: Bot,
-			color: "bg-blue-50 text-blue-600",
+			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
 			label: "Success rate",
@@ -37,7 +37,7 @@ export function AiOverviewCards({ data }: { data: AdminAiOverview | undefined })
 					? ""
 					: `${count(generations?.succeeded)} of ${formatNumber(finished)} finished`,
 			icon: CircleCheck,
-			color: "bg-emerald-50 text-emerald-600",
+			iconClassName: "bg-emerald-50 text-emerald-600",
 		},
 		{
 			label: "Tokens used",
@@ -46,7 +46,7 @@ export function AiOverviewCards({ data }: { data: AdminAiOverview | undefined })
 				? `${formatNumber(data.tokens.prompt)} prompt · ${formatNumber(data.tokens.completion)} completion`
 				: "",
 			icon: Coins,
-			color: "bg-violet-50 text-violet-600",
+			iconClassName: "bg-violet-50 text-violet-600",
 		},
 		{
 			label: "Failed requests",
@@ -55,30 +55,14 @@ export function AiOverviewCards({ data }: { data: AdminAiOverview | undefined })
 				? `Most common: ${data.topErrors[0].errorCode}`
 				: "No errors",
 			icon: TriangleAlert,
-			color: "bg-rose-50 text-rose-600",
+			iconClassName: "bg-rose-50 text-rose-600",
 		},
 	];
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{metrics.map(({ label, value, detail, icon: Icon, color }) => (
-				<Card key={label} className='py-0 shadow-none'>
-					<CardContent className='flex items-start gap-4 p-5'>
-						<div className={`grid size-10 shrink-0 place-items-center rounded-xl ${color}`}>
-							<Icon className='size-[18px]' />
-						</div>
-
-						<div className='min-w-0'>
-							<p className='text-xs text-muted-foreground'>{label}</p>
-							<p className='mt-1 text-xl font-semibold'>{value}</p>
-							{detail ? (
-								<p className='mt-1 truncate text-xs text-muted-foreground' title={detail}>
-									{detail}
-								</p>
-							) : null}
-						</div>
-					</CardContent>
-				</Card>
+			{metrics.map((metric) => (
+				<StatCard key={metric.label} {...metric} />
 			))}
 		</div>
 	);

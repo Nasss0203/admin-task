@@ -24,6 +24,22 @@ export interface AdminQueueSnapshot {
 	recentFailures: AdminQueueFailedJob[];
 }
 
+export interface AdminFailedJobList {
+	queue: string;
+	items: AdminQueueFailedJob[];
+	total: number;
+	page: number;
+	limit: number;
+	totalPages: number;
+}
+
+export interface AdminRetriedJob {
+	queue: string;
+	jobId: string;
+	jobName: string;
+	retriedAt: string;
+}
+
 export interface AdminJobQueues {
 	checkedAt: string;
 	queues: AdminQueueSnapshot[];
