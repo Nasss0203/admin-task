@@ -3,7 +3,7 @@ import type {
   PaginationParams,
 } from "@/shared/types/pagination.types";
 
-export type BillingProvider = "STRIPE" | "SEPAY";
+export type BillingProvider = "STRIPE";
 
 export type BillingInterval = "MONTHLY" | "YEARLY";
 

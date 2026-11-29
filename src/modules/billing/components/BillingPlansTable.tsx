@@ -73,11 +73,7 @@ function PriceList({ prices, interval }: PriceListProps) {
 
             <Badge
               variant="outline"
-              className={
-                price.provider === "STRIPE"
-                  ? "rounded-md border-violet-200 bg-violet-50 text-[10px] text-violet-700"
-                  : "rounded-md border-blue-200 bg-blue-50 text-[10px] text-blue-700"
-              }
+              className="rounded-md border-violet-200 bg-violet-50 text-[10px] text-violet-700"
             >
               {price.provider}
             </Badge>
@@ -188,7 +184,6 @@ export function BillingPlansTable() {
               <SelectContent>
                 <SelectItem value="ALL">All providers</SelectItem>
                 <SelectItem value="STRIPE">Stripe</SelectItem>
-                <SelectItem value="SEPAY">SePay</SelectItem>
               </SelectContent>
             </Select>
 

@@ -29,6 +29,7 @@ import type {
   UpdateAdminBillingPlanInput,
   UpdateAdminMarketplaceCommissionRateInput,
 } from "../types";
+import { keepStripePrices } from "../utils/billing-formatters";
 
 export const billingApi = {
   getOverview(): Promise<AdminBillingOverview> {
@@ -51,40 +52,48 @@ export const billingApi = {
     );
   },
 
-  getPlans(
+  async getPlans(
     params: AdminBillingPlanListParams = {},
   ): Promise<AdminBillingPlanList> {
-    return apiClient.get<AdminBillingPlanList>("/admin/billing/plans", {
-      params,
-    });
+    const plans = await apiClient.get<AdminBillingPlanList>(
+      "/admin/billing/plans",
+      { params },
+    );
+    return { ...plans, items: plans.items.map(keepStripePrices) };
   },
 
-  getPlan(planId: string): Promise<AdminBillingPlanDetail> {
-    return apiClient.get<AdminBillingPlanDetail>(
-      `/admin/billing/plans/${encodeURIComponent(planId)}`,
+  async getPlan(planId: string): Promise<AdminBillingPlanDetail> {
+    return keepStripePrices(
+      await apiClient.get<AdminBillingPlanDetail>(
+        `/admin/billing/plans/${encodeURIComponent(planId)}`,
+      ),
     );
   },
 
-  updatePlan(
+  async updatePlan(
     planId: string,
     input: UpdateAdminBillingPlanInput,
   ): Promise<AdminBillingPlanDetail> {
-    return apiClient.patch<AdminBillingPlanDetail>(
-      `/admin/billing/plans/${encodeURIComponent(planId)}`,
-      input,
+    return keepStripePrices(
+      await apiClient.patch<AdminBillingPlanDetail>(
+        `/admin/billing/plans/${encodeURIComponent(planId)}`,
+        input,
+      ),
     );
   },
 
-  createPlanPriceVersion(
+  async createPlanPriceVersion(
     planId: string,
     priceId: string,
     input: CreateAdminBillingPlanPriceVersionInput,
   ): Promise<AdminBillingPlanDetail> {
-    return apiClient.post<AdminBillingPlanDetail>(
-      `/admin/billing/plans/${encodeURIComponent(
-        planId,
-      )}/prices/${encodeURIComponent(priceId)}/versions`,
-      input,
+    return keepStripePrices(
+      await apiClient.post<AdminBillingPlanDetail>(
+        `/admin/billing/plans/${encodeURIComponent(
+          planId,
+        )}/prices/${encodeURIComponent(priceId)}/versions`,
+        input,
+      ),
     );
   },
 

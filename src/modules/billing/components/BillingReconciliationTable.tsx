@@ -52,7 +52,6 @@ const PAGE_SIZE = 10;
 
 const PROVIDER_LABELS: Record<string, string> = {
   STRIPE: "Stripe",
-  SEPAY: "SePay",
 };
 
 type ResolveTarget = {

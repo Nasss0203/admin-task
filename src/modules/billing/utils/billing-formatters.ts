@@ -1,3 +1,17 @@
+export function keepStripePrices<
+	Price extends { provider: string },
+	Plan extends { prices: Price[] },
+>(plan: Plan): Plan {
+	return {
+		...plan,
+		prices: plan.prices.filter((price) => price.provider === "STRIPE"),
+	};
+}
+
+export function formatProvider(provider: string | null): string {
+	return provider === "STRIPE" ? provider : "—";
+}
+
 export function formatCurrency(amount: number, currency: string): string {
 	return new Intl.NumberFormat("vi-VN", {
 		style: "currency",

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/table";
 import { useAdminMarketplaceSales } from "../hooks";
 import type { AdminMarketplaceSaleUser } from "../types";
-import { formatCurrency, formatDateTime } from "../utils/billing-formatters";
+import { formatCurrency, formatDateTime, formatProvider } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 
 const PAGE_SIZE = 10;
@@ -151,7 +151,7 @@ export function BillingMarketplaceSalesTable() {
                   <TableCell>
                     <p className="font-medium">{sale.template.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {sale.provider ?? "—"}
+                      {formatProvider(sale.provider)}
                     </p>
                   </TableCell>
 

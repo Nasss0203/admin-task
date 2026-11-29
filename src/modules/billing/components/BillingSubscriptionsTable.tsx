@@ -31,6 +31,7 @@ import {
 	formatCurrency,
 	formatDateRange,
 	formatDateTime,
+	formatProvider,
 } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingStatusBadge } from "./BillingStatusBadge";
@@ -140,7 +141,6 @@ export function BillingSubscriptionsTable() {
 						<SelectContent>
 							<SelectItem value='ALL'>All providers</SelectItem>
 							<SelectItem value='STRIPE'>Stripe</SelectItem>
-							<SelectItem value='SEPAY'>SePay</SelectItem>
 						</SelectContent>
 					</Select>
 				</div>
@@ -240,7 +240,7 @@ export function BillingSubscriptionsTable() {
 									</TableCell>
 
 									<TableCell>
-										{subscription.provider ?? "—"}
+										{formatProvider(subscription.provider)}
 									</TableCell>
 
 									<TableCell className='text-xs'>

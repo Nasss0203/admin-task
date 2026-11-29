@@ -4,7 +4,6 @@ import { LoaderCircle, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 
 import { useCreateAdminBillingPlanPriceVersion } from "../hooks";
 import type { AdminBillingPlanPrice } from "../types";
@@ -74,12 +73,7 @@ function BillingPlanPriceRow({ planId, price }: BillingPlanPriceRowProps) {
           <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant="outline"
-              className={cn(
-                "rounded-md",
-                price.provider === "STRIPE"
-                  ? "border-violet-200 bg-violet-50 text-violet-700"
-                  : "border-blue-200 bg-blue-50 text-blue-700",
-              )}
+              className="rounded-md border-violet-200 bg-violet-50 text-violet-700"
             >
               {price.provider}
             </Badge>
@@ -162,20 +156,10 @@ export function BillingPlanPricesEditor({
         YEARLY: 2,
       };
 
-      const providerOrder = {
-        STRIPE: 1,
-        SEPAY: 2,
-      };
-
-      const intervalDifference =
+      return (
         intervalOrder[left.billingInterval] -
-        intervalOrder[right.billingInterval];
-
-      if (intervalDifference !== 0) {
-        return intervalDifference;
-      }
-
-      return providerOrder[left.provider] - providerOrder[right.provider];
+        intervalOrder[right.billingInterval]
+      );
     });
 
   return (

@@ -30,7 +30,7 @@ import type {
 	BillingProvider,
 	PaymentOrderStatus,
 } from "../types/billing.types";
-import { formatCurrency, formatDateTime } from "../utils/billing-formatters";
+import { formatCurrency, formatDateTime, formatProvider } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingStatusBadge } from "./BillingStatusBadge";
 
@@ -66,7 +66,7 @@ export function BillingPaymentOrdersTable() {
 					<div>
 						<CardTitle>Payment orders</CardTitle>
 						<CardDescription>
-							Review Stripe and SePay payment attempts, amounts
+							Review Stripe payment attempts, amounts
 							and effective processing status.
 						</CardDescription>
 					</div>
@@ -138,7 +138,6 @@ export function BillingPaymentOrdersTable() {
 						<SelectContent>
 							<SelectItem value='ALL'>All providers</SelectItem>
 							<SelectItem value='STRIPE'>Stripe</SelectItem>
-							<SelectItem value='SEPAY'>SePay</SelectItem>
 						</SelectContent>
 					</Select>
 				</div>
@@ -253,7 +252,7 @@ export function BillingPaymentOrdersTable() {
 
 									<TableCell>
 										<span className='text-sm'>
-											{order.provider}
+											{formatProvider(order.provider)}
 										</span>
 									</TableCell>
 

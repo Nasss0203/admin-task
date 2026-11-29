@@ -32,7 +32,7 @@ import type {
 	BillingProvider,
 	BillingWebhookStatus,
 } from "../types/billing.types";
-import { formatDateTime } from "../utils/billing-formatters";
+import { formatDateTime, formatProvider } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingStatusBadge } from "./BillingStatusBadge";
 
@@ -41,10 +41,7 @@ const PAGE_SIZE = 20;
 type EventTypeFilter =
 	| "ALL"
 	| "checkout.session.completed"
-	| "checkout.session.expired"
-	| "PAYMENT_GATEWAY_ORDER_PAID"
-	| "PAYMENT_GATEWAY_PAYMENT_SUCCESS"
-	| "BANK_TRANSACTION";
+	| "checkout.session.expired";
 
 function getEventTypeLabel(eventType: string): string {
 	switch (eventType) {
@@ -53,15 +50,6 @@ function getEventTypeLabel(eventType: string): string {
 
 		case "checkout.session.expired":
 			return "Stripe checkout expired";
-
-		case "PAYMENT_GATEWAY_ORDER_PAID":
-			return "SePay order paid";
-
-		case "PAYMENT_GATEWAY_PAYMENT_SUCCESS":
-			return "SePay payment success";
-
-		case "BANK_TRANSACTION":
-			return "SePay bank transaction";
 
 		default:
 			return eventType;
@@ -116,7 +104,7 @@ export function BillingWebhookEventsTable() {
 						<CardTitle>Webhook events</CardTitle>
 
 						<CardDescription>
-							Review Stripe and SePay webhook processing, matching
+							Review Stripe webhook processing, matching
 							and delivery results.
 						</CardDescription>
 					</div>
@@ -187,7 +175,6 @@ export function BillingWebhookEventsTable() {
 						<SelectContent>
 							<SelectItem value='ALL'>All providers</SelectItem>
 							<SelectItem value='STRIPE'>Stripe</SelectItem>
-							<SelectItem value='SEPAY'>SePay</SelectItem>
 						</SelectContent>
 					</Select>
 
@@ -211,18 +198,6 @@ export function BillingWebhookEventsTable() {
 
 							<SelectItem value='checkout.session.expired'>
 								Stripe checkout expired
-							</SelectItem>
-
-							<SelectItem value='PAYMENT_GATEWAY_ORDER_PAID'>
-								SePay order paid
-							</SelectItem>
-
-							<SelectItem value='PAYMENT_GATEWAY_PAYMENT_SUCCESS'>
-								SePay payment success
-							</SelectItem>
-
-							<SelectItem value='BANK_TRANSACTION'>
-								SePay bank transaction
 							</SelectItem>
 						</SelectContent>
 					</Select>
@@ -320,7 +295,7 @@ export function BillingWebhookEventsTable() {
 													: "border-blue-200 bg-blue-50 text-blue-700",
 											)}
 										>
-											{webhookEvent.provider}
+											{formatProvider(webhookEvent.provider)}
 										</Badge>
 									</TableCell>
 
