@@ -91,8 +91,6 @@ export interface AdminBillingPlanPrice {
   billingInterval: BillingInterval;
   currency: string;
   amount: number;
-  provider: BillingProvider;
-  providerPriceId: string | null;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
@@ -105,6 +103,7 @@ export interface AdminBillingPlan {
   description: string | null;
   isActive: boolean;
   isPublic: boolean;
+  yearlyDiscountBps?: number;
   prices: AdminBillingPlanPrice[];
   createdAt: string;
   updatedAt: string;
@@ -138,14 +137,16 @@ export interface UpdateAdminBillingPlanInput {
   features?: UpdateAdminBillingPlanFeatureInput[];
 }
 
-export interface CreateAdminBillingPlanPriceVersionInput {
-  amount: number;
+export interface UpdateAdminBillingPlanPricingInput {
+  monthlyPriceId: string;
+  yearlyPriceId: string;
+  monthlyAmount: number;
+  yearlyDiscountBps: number;
 }
 
 export interface AdminBillingPlanListParams extends PaginationParams {
   isActive?: boolean;
   isPublic?: boolean;
-  provider?: BillingProvider;
   billingInterval?: BillingInterval;
 }
 

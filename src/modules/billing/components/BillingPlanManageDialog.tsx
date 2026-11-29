@@ -270,7 +270,7 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
 
       <Separator />
 
-      <BillingPlanPricesEditor planId={plan.id} prices={plan.prices} />
+      <BillingPlanPricesEditor plan={plan} />
 
       <Separator />
 

@@ -25,8 +25,8 @@ import type {
   AdminReconciliationPurchaseListParams,
   AdminReconciliationResolution,
   ResolvedAdminReconciliation,
-  CreateAdminBillingPlanPriceVersionInput,
   UpdateAdminBillingPlanInput,
+  UpdateAdminBillingPlanPricingInput,
   UpdateAdminMarketplaceCommissionRateInput,
 } from "../types";
 import { keepStripePrices } from "../utils/billing-formatters";
@@ -82,16 +82,13 @@ export const billingApi = {
     );
   },
 
-  async createPlanPriceVersion(
+  async updatePlanPricing(
     planId: string,
-    priceId: string,
-    input: CreateAdminBillingPlanPriceVersionInput,
+    input: UpdateAdminBillingPlanPricingInput,
   ): Promise<AdminBillingPlanDetail> {
     return keepStripePrices(
-      await apiClient.post<AdminBillingPlanDetail>(
-        `/admin/billing/plans/${encodeURIComponent(
-          planId,
-        )}/prices/${encodeURIComponent(priceId)}/versions`,
+      await apiClient.put<AdminBillingPlanDetail>(
+        `/admin/billing/plans/${encodeURIComponent(planId)}/pricing`,
         input,
       ),
     );

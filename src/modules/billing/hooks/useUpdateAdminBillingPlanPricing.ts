@@ -1,25 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { billingApi } from "../api";
-import type { CreateAdminBillingPlanPriceVersionInput } from "../types";
+import type { UpdateAdminBillingPlanPricingInput } from "../types";
 import { billingQueryKeys } from "./billing-query-keys";
 
-export interface CreateAdminBillingPlanPriceVersionVariables {
-  planId: string;
-  priceId: string;
-  input: CreateAdminBillingPlanPriceVersionInput;
-}
-
-export function useCreateAdminBillingPlanPriceVersion() {
+export function useUpdateAdminBillingPlanPricing(planId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({
-      planId,
-      priceId,
-      input,
-    }: CreateAdminBillingPlanPriceVersionVariables) =>
-      billingApi.createPlanPriceVersion(planId, priceId, input),
+    mutationFn: (input: UpdateAdminBillingPlanPricingInput) =>
+      billingApi.updatePlanPricing(planId, input),
 
     onSuccess: (updatedPlan) => {
       queryClient.setQueryData(
@@ -29,6 +19,12 @@ export function useCreateAdminBillingPlanPriceVersion() {
 
       void queryClient.invalidateQueries({
         queryKey: billingQueryKeys.planLists(),
+      });
+    },
+
+    onError: () => {
+      void queryClient.invalidateQueries({
+        queryKey: billingQueryKeys.plan(planId),
       });
     },
   });

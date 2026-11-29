@@ -26,12 +26,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useAdminBillingPlans } from "../hooks/useAdminBillingPlans";
-import type {
-  AdminBillingPlan,
-  BillingInterval,
-  BillingProvider,
-} from "../types/billing.types";
+import type { AdminBillingPlan, BillingInterval } from "../types/billing.types";
 import { formatCurrency, formatDateTime } from "../utils/billing-formatters";
+import { formatDiscount } from "../utils/plan-pricing";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingPlanManageDialog } from "./BillingPlanManageDialog";
 
@@ -39,15 +36,16 @@ const PAGE_SIZE = 10;
 
 type ActivityFilter = "ALL" | "ACTIVE" | "INACTIVE";
 type VisibilityFilter = "ALL" | "PUBLIC" | "PRIVATE";
-type PlanPrice = AdminBillingPlan["prices"][number];
 
 interface PriceListProps {
-  prices: PlanPrice[];
+  plan: AdminBillingPlan;
   interval: BillingInterval;
 }
 
-function PriceList({ prices, interval }: PriceListProps) {
-  const intervalPrices = prices.filter(
+function PriceList({ plan, interval }: PriceListProps) {
+  const discountBps =
+    interval === "YEARLY" ? (plan.yearlyDiscountBps ?? 0) : 0;
+  const intervalPrices = plan.prices.filter(
     (price) => price.isActive && price.billingInterval === interval,
   );
 
@@ -71,12 +69,14 @@ function PriceList({ prices, interval }: PriceListProps) {
               {formatCurrency(price.amount, price.currency)}
             </span>
 
-            <Badge
-              variant="outline"
-              className="rounded-md border-violet-200 bg-violet-50 text-[10px] text-violet-700"
-            >
-              {price.provider}
-            </Badge>
+            {discountBps > 0 && price.currency === "VND" ? (
+              <Badge
+                variant="outline"
+                className="rounded-md border-emerald-200 bg-emerald-50 text-[10px] text-emerald-700"
+              >
+                {formatDiscount(discountBps)}% off
+              </Badge>
+            ) : null}
           </div>
         </div>
       ))}
@@ -88,7 +88,6 @@ export function BillingPlansTable() {
   const [page, setPage] = useState(1);
   const [draftSearch, setDraftSearch] = useState("");
   const [search, setSearch] = useState("");
-  const [provider, setProvider] = useState<BillingProvider | "ALL">("ALL");
   const [billingInterval, setBillingInterval] = useState<
     BillingInterval | "ALL"
   >("ALL");
@@ -100,7 +99,6 @@ export function BillingPlansTable() {
     page,
     limit: PAGE_SIZE,
     search: search || undefined,
-    provider: provider === "ALL" ? undefined : provider,
     billingInterval: billingInterval === "ALL" ? undefined : billingInterval,
     isActive: activity === "ALL" ? undefined : activity === "ACTIVE",
     isPublic: visibility === "ALL" ? undefined : visibility === "PUBLIC",
@@ -108,7 +106,6 @@ export function BillingPlansTable() {
 
   const hasFilters =
     search.length > 0 ||
-    provider !== "ALL" ||
     billingInterval !== "ALL" ||
     activity !== "ALL" ||
     visibility !== "ALL";
@@ -123,7 +120,6 @@ export function BillingPlansTable() {
     setPage(1);
     setDraftSearch("");
     setSearch("");
-    setProvider("ALL");
     setBillingInterval("ALL");
     setActivity("ALL");
     setVisibility("ALL");
@@ -140,8 +136,8 @@ export function BillingPlansTable() {
               <CardTitle>Plans &amp; prices</CardTitle>
 
               <CardDescription>
-                Review plan visibility, feature limits and provider-specific
-                monthly or yearly prices.
+                Review plan visibility, feature limits, and the monthly and
+                yearly prices used for every payment method.
               </CardDescription>
             </div>
 
@@ -170,23 +166,6 @@ export function BillingPlansTable() {
           </form>
 
           <div className="flex flex-wrap gap-2">
-            <Select
-              value={provider}
-              onValueChange={(value) => {
-                setProvider(value as BillingProvider | "ALL");
-                setPage(1);
-              }}
-            >
-              <SelectTrigger className="w-40">
-                <SelectValue placeholder="Provider" />
-              </SelectTrigger>
-
-              <SelectContent>
-                <SelectItem value="ALL">All providers</SelectItem>
-                <SelectItem value="STRIPE">Stripe</SelectItem>
-              </SelectContent>
-            </Select>
-
             <Select
               value={billingInterval}
               onValueChange={(value) => {
@@ -261,9 +240,9 @@ export function BillingPlansTable() {
 
                 <TableHead className="min-w-44">Availability</TableHead>
 
-                <TableHead className="min-w-52">Monthly prices</TableHead>
+                <TableHead className="min-w-52">Monthly price</TableHead>
 
-                <TableHead className="min-w-52">Yearly prices</TableHead>
+                <TableHead className="min-w-52">Yearly price</TableHead>
 
                 <TableHead className="min-w-44">Updated</TableHead>
 
@@ -360,11 +339,11 @@ export function BillingPlansTable() {
                     </TableCell>
 
                     <TableCell className="align-top">
-                      <PriceList prices={plan.prices} interval="MONTHLY" />
+                      <PriceList plan={plan} interval="MONTHLY" />
                     </TableCell>
 
                     <TableCell className="align-top">
-                      <PriceList prices={plan.prices} interval="YEARLY" />
+                      <PriceList plan={plan} interval="YEARLY" />
                     </TableCell>
 
                     <TableCell className="text-xs">

@@ -22,9 +22,15 @@ test("keeps only Stripe prices and the rest of the plan", () => {
 	assert.equal(plan.prices.length, 2);
 });
 
+test("keeps prices that are not tied to a payment provider", () => {
+	const plan = { prices: [{ id: "month" }, { id: "year" }] };
+
+	assert.deepEqual(keepStripePrices(plan), plan);
+});
+
 test("returns no prices when none are Stripe", () => {
 	assert.deepEqual(
-		keepStripePrices({ prices: [{ provider: "SEPAY" }] }).prices,
+		keepStripePrices({ prices: [{ id: "old", provider: "SEPAY" }] }).prices,
 		[],
 	);
 });

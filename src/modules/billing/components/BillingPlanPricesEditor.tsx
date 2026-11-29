@@ -1,189 +1,221 @@
 import { useState } from "react";
 import { LoaderCircle, RefreshCw } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
-import { useCreateAdminBillingPlanPriceVersion } from "../hooks";
-import type { AdminBillingPlanPrice } from "../types";
+import { useUpdateAdminBillingPlanPricing } from "../hooks";
+import type {
+  AdminBillingPlan,
+  AdminBillingPlanPrice,
+  UpdateAdminBillingPlanPricingInput,
+} from "../types";
 import { formatCurrency } from "../utils/billing-formatters";
+import {
+  calculateYearlyAmount,
+  formatDiscount,
+  getPlanPricing,
+  parseDiscountBps,
+  parseMonthlyAmount,
+} from "../utils/plan-pricing";
 
 interface BillingPlanPricesEditorProps {
-  planId: string;
-  prices: AdminBillingPlanPrice[];
+  plan: AdminBillingPlan;
 }
 
-interface BillingPlanPriceRowProps {
-  planId: string;
-  price: AdminBillingPlanPrice;
+interface PricingFieldsProps {
+  monthly: AdminBillingPlanPrice;
+  yearly: AdminBillingPlanPrice;
+  yearlyDiscountBps: number;
+  isSaving: boolean;
+  onEdit: () => void;
+  onSave: (input: UpdateAdminBillingPlanPricingInput) => void;
 }
 
-function getErrorMessage(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return "Unable to update billing plan price";
-}
-
-function BillingPlanPriceRow({ planId, price }: BillingPlanPriceRowProps) {
-  const createPriceVersionMutation = useCreateAdminBillingPlanPriceVersion();
-
-  const [amount, setAmount] = useState(String(price.amount));
+function PricingFields({
+  monthly,
+  yearly,
+  yearlyDiscountBps,
+  isSaving,
+  onEdit,
+  onSave,
+}: PricingFieldsProps) {
+  const [amountText, setAmountText] = useState(String(monthly.amount));
+  const [discountText, setDiscountText] = useState(
+    formatDiscount(yearlyDiscountBps),
+  );
   const [formError, setFormError] = useState<string | null>(null);
 
-  async function handleUpdatePrice() {
+  const newAmount = parseMonthlyAmount(amountText);
+  const newDiscount = parseDiscountBps(discountText);
+
+  function handleChange(update: () => void) {
+    update();
     setFormError(null);
-
-    const normalizedAmount = amount.trim();
-    const numericAmount = Number(normalizedAmount);
-
-    if (
-      normalizedAmount.length === 0 ||
-      !Number.isSafeInteger(numericAmount) ||
-      numericAmount <= 0
-    ) {
-      setFormError("Price must be a positive whole number.");
-      return;
-    }
-
-    if (numericAmount === price.amount) {
-      setFormError("Enter an amount different from the current price.");
-      return;
-    }
-
-    try {
-      await createPriceVersionMutation.mutateAsync({
-        planId,
-        priceId: price.id,
-        input: {
-          amount: numericAmount,
-        },
-      });
-    } catch (error) {
-      setFormError(getErrorMessage(error));
-    }
+    onEdit();
   }
 
+  function handleSave() {
+    if (newAmount === null) {
+      setFormError(
+        "Monthly price must be from 1,000 to 1,000,000,000 ₫, in steps of 1,000 ₫.",
+      );
+      return;
+    }
+
+    if (newDiscount === null) {
+      setFormError(
+        "Discount must be from 0% to 90%, with up to 2 decimal places.",
+      );
+      return;
+    }
+
+    if (newAmount === monthly.amount && newDiscount === yearlyDiscountBps) {
+      setFormError("Change the price or discount before saving.");
+      return;
+    }
+
+    onSave({
+      monthlyPriceId: monthly.id,
+      yearlyPriceId: yearly.id,
+      monthlyAmount: newAmount,
+      yearlyDiscountBps: newDiscount,
+    });
+  }
+
+  const inputProps = {
+    disabled: isSaving,
+    onKeyDown: (event: React.KeyboardEvent) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        handleSave();
+      }
+    },
+  };
+
   return (
-    <div className="rounded-lg border p-4">
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge
-              variant="outline"
-              className="rounded-md border-violet-200 bg-violet-50 text-violet-700"
-            >
-              {price.provider}
-            </Badge>
+    <div className="space-y-4 rounded-lg border p-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="billing-plan-monthly-price">Monthly price (₫)</Label>
 
-            <Badge variant="secondary" className="rounded-md">
-              {price.billingInterval}
-            </Badge>
-
-            <Badge variant="outline" className="rounded-md">
-              {price.currency}
-            </Badge>
-          </div>
-
-          <p className="mt-2 text-sm">
-            Current price:{" "}
-            <span className="font-semibold">
-              {formatCurrency(price.amount, price.currency)}
-            </span>
-          </p>
-
-          <p className="mt-1 font-mono text-[11px] text-muted-foreground">
-            {price.id}
-          </p>
+          <Input
+            {...inputProps}
+            id="billing-plan-monthly-price"
+            inputMode="numeric"
+            value={amountText}
+            onChange={(event) =>
+              handleChange(() => setAmountText(event.target.value))
+            }
+          />
         </div>
 
-        <div className="w-full space-y-2 lg:w-72">
-          <div className="flex gap-2">
-            <Input
-              type="number"
-              min={1}
-              step={1}
-              value={amount}
-              disabled={createPriceVersionMutation.isPending}
-              aria-label={`New ${price.provider} ${price.billingInterval} price`}
-              onChange={(event) => {
-                setAmount(event.target.value);
-                setFormError(null);
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  void handleUpdatePrice();
-                }
-              }}
-            />
+        <div className="space-y-2">
+          <Label htmlFor="billing-plan-yearly-discount">
+            12-month discount (%)
+          </Label>
 
-            <Button
-              type="button"
-              variant="outline"
-              disabled={createPriceVersionMutation.isPending}
-              onClick={() => void handleUpdatePrice()}
-            >
-              {createPriceVersionMutation.isPending ? (
-                <LoaderCircle className="size-4 animate-spin" />
-              ) : (
-                <RefreshCw className="size-4" />
-              )}
-              Update
-            </Button>
-          </div>
-
-          {formError ? (
-            <p className="text-xs text-rose-600">{formError}</p>
-          ) : null}
+          <Input
+            {...inputProps}
+            id="billing-plan-yearly-discount"
+            inputMode="decimal"
+            value={discountText}
+            onChange={(event) =>
+              handleChange(() => setDiscountText(event.target.value))
+            }
+          />
         </div>
       </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm">
+          Yearly price:{" "}
+          <output
+            htmlFor="billing-plan-monthly-price billing-plan-yearly-discount"
+            className="font-semibold"
+          >
+            {newAmount === null || newDiscount === null
+              ? "—"
+              : formatCurrency(
+                  calculateYearlyAmount(newAmount, newDiscount),
+                  monthly.currency,
+                )}
+          </output>
+        </p>
+
+        <Button
+          type="button"
+          variant="outline"
+          disabled={isSaving}
+          onClick={handleSave}
+        >
+          {isSaving ? (
+            <LoaderCircle className="size-4 animate-spin" />
+          ) : (
+            <RefreshCw className="size-4" />
+          )}
+          Update prices
+        </Button>
+      </div>
+
+      {formError ? (
+        <p role="alert" className="text-xs text-rose-600">
+          {formError}
+        </p>
+      ) : null}
     </div>
   );
 }
 
 export function BillingPlanPricesEditor({
-  planId,
-  prices,
+  plan,
 }: BillingPlanPricesEditorProps) {
-  const activePrices = prices
-    .filter((price) => price.isActive)
-    .sort((left, right) => {
-      const intervalOrder = {
-        MONTHLY: 1,
-        YEARLY: 2,
-      };
-
-      return (
-        intervalOrder[left.billingInterval] -
-        intervalOrder[right.billingInterval]
-      );
-    });
+  const mutation = useUpdateAdminBillingPlanPricing(plan.id);
+  const pricing = getPlanPricing(plan);
 
   return (
     <div>
       <div className="mb-4">
-        <h3 className="text-sm font-semibold">Current prices</h3>
+        <h3 className="text-sm font-semibold">Prices</h3>
 
         <p className="mt-1 text-xs text-muted-foreground">
-          Updating a price creates a new active version. The previous price is
-          retained for billing history.
+          These prices apply to every payment method. The yearly price is 12
+          months minus the discount, rounded to the nearest 1,000 ₫. Old prices
+          are kept for billing history.
         </p>
       </div>
 
-      {activePrices.length === 0 ? (
-        <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-          This plan has no active prices.
-        </div>
+      {pricing.monthly ? (
+        <PricingFields
+          key={`${pricing.monthly.id}:${pricing.yearly.id}:${pricing.yearlyDiscountBps}`}
+          {...pricing}
+          isSaving={mutation.isPending}
+          onEdit={mutation.reset}
+          onSave={mutation.mutate}
+        />
       ) : (
-        <div className="space-y-3">
-          {activePrices.map((price) => (
-            <BillingPlanPriceRow key={price.id} planId={planId} price={price} />
-          ))}
+        <div className="space-y-2 rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+          {plan.prices
+            .filter((price) => price.isActive)
+            .map((price) => (
+              <p key={price.id}>
+                {price.billingInterval === "MONTHLY" ? "Monthly" : "Yearly"}:{" "}
+                <span className="font-semibold text-foreground">
+                  {formatCurrency(price.amount, price.currency)}
+                </span>
+              </p>
+            ))}
+
+          <p>{pricing.lockedReason}</p>
         </div>
       )}
+
+      {mutation.error ? (
+        <p role="alert" className="mt-2 text-xs text-rose-600">
+          {mutation.error.message}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -12,6 +12,6 @@ export * from "./useAdminMarketplaceSales";
 export * from "./useAdminMarketplaceSalesTrend";
 export * from "./useAdminReconciliationPurchases";
 export * from "./useAdminMarketplaceSalesOverview";
-export * from "./useCreateAdminBillingPlanPriceVersion";
 export * from "./useUpdateAdminBillingPlan";
+export * from "./useUpdateAdminBillingPlanPricing";
 export * from "./useUpdateAdminCommissionRate";

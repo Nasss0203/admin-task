@@ -1,10 +1,12 @@
 export function keepStripePrices<
-	Price extends { provider: string },
+	Price extends { id: string; provider?: string },
 	Plan extends { prices: Price[] },
 >(plan: Plan): Plan {
 	return {
 		...plan,
-		prices: plan.prices.filter((price) => price.provider === "STRIPE"),
+		prices: plan.prices.filter(
+			(price) => (price.provider ?? "STRIPE") === "STRIPE",
+		),
 	};
 }
 
