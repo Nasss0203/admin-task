@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 
@@ -45,6 +46,7 @@ export function TablePagination({
 	isFetching = false,
 	onPageChange,
 }: TablePaginationProps) {
+	const t = useTranslations("pagination");
 	const firstItem = total === 0 ? 0 : (page - 1) * limit + 1;
 
 	const lastItem = Math.min(page * limit, total);
@@ -52,10 +54,10 @@ export function TablePagination({
 	return (
 		<div className='flex flex-col gap-3 border-t px-4 py-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
 			<span>
-				Showing {firstItem}–{lastItem} of {total} records
+				{t("summary", { first: firstItem, last: lastItem, total })}
 			</span>
 
-			<nav aria-label='Pagination' className='flex items-center gap-1'>
+			<nav aria-label={t("label")} className='flex items-center gap-1'>
 				<Button
 					variant='outline'
 					size='sm'
@@ -63,7 +65,7 @@ export function TablePagination({
 					onClick={() => onPageChange(page - 1)}
 				>
 					<ChevronLeft />
-					Previous
+					{t("previous")}
 				</Button>
 
 				{getPageItems(page, totalPages).map((item) =>
@@ -72,7 +74,7 @@ export function TablePagination({
 							key={item}
 							variant={item === page ? "default" : "ghost"}
 							size='icon-sm'
-							aria-label={`Page ${item}`}
+							aria-label={t("page", { page: item })}
 							aria-current={item === page ? "page" : undefined}
 							disabled={isFetching && item !== page}
 							onClick={() => {
@@ -96,7 +98,7 @@ export function TablePagination({
 					}
 					onClick={() => onPageChange(page + 1)}
 				>
-					Next
+					{t("next")}
 					<ChevronRight />
 				</Button>
 			</nav>

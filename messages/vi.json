@@ -1,0 +1,90 @@
+{
+	"common": {
+		"close": "Đóng",
+		"tryAgain": "Thử lại"
+	},
+	"localeSwitcher": {
+		"label": "Ngôn ngữ"
+	},
+	"errors": {
+		"api": {
+			"AUTH_INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng",
+			"USER_INACTIVE": "Tài khoản đã bị vô hiệu hoá",
+			"NETWORK_ERROR": "Không kết nối được máy chủ",
+			"UNKNOWN_ERROR": "Đã xảy ra lỗi không mong muốn",
+			"INVALID_RESPONSE": "Máy chủ trả về dữ liệu không hợp lệ"
+		},
+		"fallback": "Đã có lỗi. Vui lòng thử lại."
+	},
+	"layout": {
+		"tagline": "Trung tâm quản trị nền tảng",
+		"navigationLabel": "Điều hướng quản trị",
+		"openNavigation": "Mở menu điều hướng",
+		"administrator": "Quản trị viên",
+		"adminAccount": "Tài khoản quản trị",
+		"adminFallbackName": "Admin",
+		"signOut": "Đăng xuất",
+		"signingOut": "Đang đăng xuất..."
+	},
+	"navigation": {
+		"groups": {
+			"overview": "Tổng quan",
+			"platform": "Nền tảng",
+			"content": "Nội dung",
+			"operations": "SaaS & vận hành",
+			"trust": "Bảo mật & hệ thống"
+		},
+		"items": {
+			"dashboard": "Bảng điều khiển",
+			"users": "Người dùng",
+			"workspaces": "Workspace",
+			"publishedSites": "Trang đã xuất bản",
+			"templates": "Mẫu",
+			"billing": "Gói & thanh toán",
+			"requests": "Yêu cầu",
+			"marketplace": "Marketplace",
+			"ai": "Vận hành AI",
+			"notifications": "Thông báo",
+			"jobs": "Tác vụ nền",
+			"security": "Nhật ký & bảo mật",
+			"accessControl": "Phân quyền"
+		}
+	},
+	"access": {
+		"verifying": "Đang kiểm tra quyền quản trị...",
+		"loadingWorkspace": "Đang tải trang quản trị...",
+		"deniedTitle": "Không có quyền truy cập",
+		"deniedDescription": "Tài khoản của bạn không có quyền vào khu vực quản trị.",
+		"failedTitle": "Không kiểm tra được quyền",
+		"failedDescription": "Máy chủ chưa kiểm tra được quyền quản trị của bạn. Vui lòng thử lại."
+	},
+	"login": {
+		"badge": "Chỉ dành cho quản trị viên",
+		"title": "Đăng nhập Taskmanly",
+		"subtitle": "Dùng tài khoản tổ chức đã được cấp quyền để vào trang quản trị.",
+		"cardTitle": "Đăng nhập quản trị",
+		"email": "Email công việc",
+		"emailPlaceholder": "ten@congty.com",
+		"password": "Mật khẩu",
+		"passwordPlaceholder": "Nhập mật khẩu",
+		"submit": "Tiếp tục",
+		"submitting": "Đang đăng nhập...",
+		"failed": "Không đăng nhập được. Vui lòng thử lại.",
+		"sessionTitle": "Phiên quản trị được bảo vệ",
+		"auditNotice": "Các lần đăng nhập và thao tác quản trị được ghi vào nhật ký kiểm tra."
+	},
+	"pagination": {
+		"label": "Phân trang",
+		"summary": "Hiển thị {first, number}–{last, number} trên {total, plural, other {# bản ghi}}",
+		"previous": "Trước",
+		"next": "Sau",
+		"page": "Trang {page, number}"
+	},
+	"trendChart": {
+		"period": "Khoảng thời gian",
+		"lastDays": "{days, plural, other {# ngày gần nhất}}",
+		"chartLabel": "{title}, {days, plural, other {# ngày gần nhất}} (UTC)",
+		"utcDay": "{day} (UTC)",
+		"loadFailed": "Không tải được biểu đồ"
+	}
+}

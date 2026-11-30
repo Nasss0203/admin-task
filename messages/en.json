@@ -1,0 +1,90 @@
+{
+	"common": {
+		"close": "Close",
+		"tryAgain": "Try again"
+	},
+	"localeSwitcher": {
+		"label": "Language"
+	},
+	"errors": {
+		"api": {
+			"AUTH_INVALID_CREDENTIALS": "Invalid credentials",
+			"USER_INACTIVE": "User is inactive",
+			"NETWORK_ERROR": "Cannot connect to the server",
+			"UNKNOWN_ERROR": "An unexpected error occurred",
+			"INVALID_RESPONSE": "The server returned an invalid response"
+		},
+		"fallback": "Something went wrong. Please try again."
+	},
+	"layout": {
+		"tagline": "Platform control center",
+		"navigationLabel": "Admin navigation",
+		"openNavigation": "Open navigation",
+		"administrator": "Administrator",
+		"adminAccount": "Admin account",
+		"adminFallbackName": "Admin",
+		"signOut": "Sign out",
+		"signingOut": "Signing out..."
+	},
+	"navigation": {
+		"groups": {
+			"overview": "Overview",
+			"platform": "Platform",
+			"content": "Content",
+			"operations": "SaaS & operations",
+			"trust": "Trust & system"
+		},
+		"items": {
+			"dashboard": "Dashboard",
+			"users": "Users",
+			"workspaces": "Workspaces",
+			"publishedSites": "Published sites",
+			"templates": "Templates",
+			"billing": "Plans & billing",
+			"requests": "Requests",
+			"marketplace": "Marketplace",
+			"ai": "AI operations",
+			"notifications": "Notifications",
+			"jobs": "Background jobs",
+			"security": "Audit & security",
+			"accessControl": "Access control"
+		}
+	},
+	"access": {
+		"verifying": "Verifying administrator access...",
+		"loadingWorkspace": "Loading admin workspace...",
+		"deniedTitle": "Access denied",
+		"deniedDescription": "Your account does not have permission to access the administrator area.",
+		"failedTitle": "Unable to verify access",
+		"failedDescription": "The server could not verify your administrator access. Please try again."
+	},
+	"login": {
+		"badge": "Restricted admin access",
+		"title": "Sign in to Taskmanly",
+		"subtitle": "Use your authorized organization account to access the control center.",
+		"cardTitle": "Administrator sign in",
+		"email": "Work email",
+		"emailPlaceholder": "name@company.com",
+		"password": "Password",
+		"passwordPlaceholder": "Enter your password",
+		"submit": "Continue securely",
+		"submitting": "Signing in...",
+		"failed": "Unable to sign in. Please try again.",
+		"sessionTitle": "Protected administrator session",
+		"auditNotice": "Sign-in attempts and privileged activity are recorded in the audit log."
+	},
+	"pagination": {
+		"label": "Pagination",
+		"summary": "Showing {first, number}–{last, number} of {total, plural, one {# record} other {# records}}",
+		"previous": "Previous",
+		"next": "Next",
+		"page": "Page {page, number}"
+	},
+	"trendChart": {
+		"period": "Period",
+		"lastDays": "Last {days, plural, one {# day} other {# days}}",
+		"chartLabel": "{title}, last {days, plural, one {# day} other {# days}} (UTC)",
+		"utcDay": "{day} (UTC)",
+		"loadFailed": "Unable to load the chart"
+	}
+}

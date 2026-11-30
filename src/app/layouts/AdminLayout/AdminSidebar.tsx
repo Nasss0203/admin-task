@@ -1,9 +1,8 @@
-import { PanelLeftClose } from "lucide-react"
 import { NavLink } from "react-router-dom"
+import { useTranslations } from "use-intl"
 
 import { adminNavigation, productIcon as ProductIcon } from "@/app/config/navigation"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 import { PendingLimitRequestCount } from "@/modules/billing/components/PendingLimitRequestCount"
@@ -11,6 +10,9 @@ import { PendingLimitRequestCount } from "@/modules/billing/components/PendingLi
 type AdminSidebarProps = { className?: string; onNavigate?: () => void }
 
 export function AdminSidebar({ className, onNavigate }: AdminSidebarProps) {
+  const t = useTranslations("layout")
+  const tNav = useTranslations("navigation")
+
   return (
     <aside className={cn("flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground", className)}>
       <div className="flex h-16 shrink-0 items-center gap-3 px-4">
@@ -22,18 +24,15 @@ export function AdminSidebar({ className, onNavigate }: AdminSidebarProps) {
             <p className="truncate text-sm font-semibold tracking-tight text-white">Taskmanly</p>
             <Badge className="h-5 border-white/10 bg-white/10 px-1.5 text-[10px] text-white hover:bg-white/10">ADMIN</Badge>
           </div>
-          <p className="text-xs text-sidebar-foreground/55">Platform control center</p>
+          <p className="text-xs text-sidebar-foreground/55">{t("tagline")}</p>
         </div>
-        <Button variant="ghost" size="icon-sm" className="hidden text-sidebar-foreground/55 hover:bg-sidebar-accent hover:text-white lg:inline-flex" aria-label="Collapse sidebar">
-          <PanelLeftClose className="size-4" />
-        </Button>
       </div>
       <Separator className="bg-sidebar-border" />
-      <nav className="scrollbar-subtle flex-1 overflow-y-auto px-3 py-4" aria-label="Admin navigation">
+      <nav className="scrollbar-subtle flex-1 overflow-y-auto px-3 py-4" aria-label={t("navigationLabel")}>
         <div className="space-y-5">
           {adminNavigation.map((group) => (
-            <div key={group.label}>
-              <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/40">{group.label}</p>
+            <div key={group.id}>
+              <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/40">{tNav(`groups.${group.id}`)}</p>
               <div className="space-y-0.5">
                 {group.items.map((item) => {
                   const Icon = item.icon
@@ -46,7 +45,7 @@ export function AdminSidebar({ className, onNavigate }: AdminSidebarProps) {
                     >
                       {({ isActive }) => <>
                         <Icon className={cn("size-4 shrink-0", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/45 group-hover:text-sidebar-foreground/80")} />
-                        <span className="truncate">{item.label}</span>
+                        <span className="truncate">{tNav(`items.${item.id}`)}</span>
                         {item.href === "/requests" ? <PendingLimitRequestCount /> : null}
                       </>}
                     </NavLink>

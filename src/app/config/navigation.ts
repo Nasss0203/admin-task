@@ -5,30 +5,34 @@ import {
   ShieldCheck, Sparkles, Store, Users, Workflow,
 } from "lucide-react"
 
-export type NavigationItem = { label: string; href: string; icon: LucideIcon }
-export type NavigationGroup = { label: string; items: NavigationItem[] }
+import type { AppMessages } from "@/i18n/messages"
+
+type NavigationMessages = AppMessages["navigation"]
+
+export type NavigationItem = { id: keyof NavigationMessages["items"]; href: string; icon: LucideIcon }
+export type NavigationGroup = { id: keyof NavigationMessages["groups"]; items: NavigationItem[] }
 
 export const adminNavigation: NavigationGroup[] = [
-  { label: "Overview", items: [{ label: "Dashboard", href: "/", icon: Gauge }] },
-  { label: "Platform", items: [
-    { label: "Users", href: "/users", icon: Users },
-    { label: "Workspaces", href: "/workspaces", icon: Building2 },
+  { id: "overview", items: [{ id: "dashboard", href: "/", icon: Gauge }] },
+  { id: "platform", items: [
+    { id: "users", href: "/users", icon: Users },
+    { id: "workspaces", href: "/workspaces", icon: Building2 },
   ] },
-  { label: "Content", items: [
-    { label: "Published sites", href: "/published-sites", icon: Blocks },
-    { label: "Templates", href: "/templates", icon: Sparkles },
+  { id: "content", items: [
+    { id: "publishedSites", href: "/published-sites", icon: Blocks },
+    { id: "templates", href: "/templates", icon: Sparkles },
   ] },
-  { label: "SaaS & operations", items: [
-    { label: "Plans & billing", href: "/billing", icon: CreditCard },
-    { label: "Requests", href: "/requests", icon: Inbox },
-    { label: "Marketplace", href: "/marketplace", icon: Store },
-    { label: "AI operations", href: "/ai", icon: Bot },
-    { label: "Notifications", href: "/notifications", icon: BellRing },
-    { label: "Background jobs", href: "/jobs", icon: Workflow },
+  { id: "operations", items: [
+    { id: "billing", href: "/billing", icon: CreditCard },
+    { id: "requests", href: "/requests", icon: Inbox },
+    { id: "marketplace", href: "/marketplace", icon: Store },
+    { id: "ai", href: "/ai", icon: Bot },
+    { id: "notifications", href: "/notifications", icon: BellRing },
+    { id: "jobs", href: "/jobs", icon: Workflow },
   ] },
-  { label: "Trust & system", items: [
-    { label: "Audit & security", href: "/security", icon: ShieldCheck },
-    { label: "Access control", href: "/access-control", icon: LockKeyhole },
+  { id: "trust", items: [
+    { id: "security", href: "/security", icon: ShieldCheck },
+    { id: "accessControl", href: "/access-control", icon: LockKeyhole },
   ] },
 ]
 

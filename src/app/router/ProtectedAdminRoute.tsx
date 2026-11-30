@@ -1,5 +1,6 @@
 import { LoaderCircle, ShieldAlert } from "lucide-react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import { useAdminAccess } from "@/modules/auth/hooks";
@@ -8,6 +9,8 @@ import { useAuthStore } from "@/modules/auth/store/auth-store";
 import { ApiError } from "@/shared/api";
 
 export function ProtectedAdminRoute() {
+	const t = useTranslations("access");
+	const tCommon = useTranslations("common");
 	const location = useLocation();
 	const { accessToken, isBootstrapped } = useAuthStore();
 	const authRouteDecision = getAuthRouteDecision({
@@ -28,7 +31,7 @@ export function ProtectedAdminRoute() {
 			<div className='flex min-h-screen items-center justify-center'>
 				<div className='flex items-center gap-2 text-sm text-muted-foreground'>
 					<LoaderCircle className='size-4 animate-spin' />
-					Verifying administrator access...
+					{t("verifying")}
 				</div>
 			</div>
 		);
@@ -45,7 +48,7 @@ export function ProtectedAdminRoute() {
 			<div className='flex min-h-screen items-center justify-center'>
 				<div className='flex items-center gap-2 text-sm text-muted-foreground'>
 					<LoaderCircle className='size-4 animate-spin' />
-					Verifying administrator access...
+					{t("verifying")}
 				</div>
 			</div>
 		);
@@ -66,15 +69,13 @@ export function ProtectedAdminRoute() {
 					<ShieldAlert className='mx-auto size-10 text-destructive' />
 
 					<h1 className='mt-4 text-xl font-semibold'>
-						{isForbidden
-							? "Access denied"
-							: "Unable to verify access"}
+						{isForbidden ? t("deniedTitle") : t("failedTitle")}
 					</h1>
 
 					<p className='mt-2 text-sm text-muted-foreground'>
 						{isForbidden
-							? "Your account does not have permission to access the administrator area."
-							: "The server could not verify your administrator access. Please try again."}
+							? t("deniedDescription")
+							: t("failedDescription")}
 					</p>
 
 					{!isForbidden && (
@@ -83,7 +84,7 @@ export function ProtectedAdminRoute() {
 							className='mt-5'
 							onClick={() => void refetch()}
 						>
-							Try again
+							{tCommon("tryAgain")}
 						</Button>
 					)}
 				</div>

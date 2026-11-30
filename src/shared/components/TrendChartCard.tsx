@@ -10,6 +10,7 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+import { useTranslations } from "use-intl";
 
 import {
 	Card,
@@ -29,6 +30,8 @@ import {
 	TREND_PERIOD_DAYS,
 	type TrendPeriodDays,
 } from "@/shared/hooks/use-trend-period";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 
 export interface TrendSeries {
 	key: string;
@@ -51,18 +54,6 @@ interface TrendChartCardProps {
 	error?: unknown;
 }
 
-const DAY_LABEL = new Intl.DateTimeFormat("en-GB", {
-	day: "numeric",
-	month: "short",
-	timeZone: "UTC",
-});
-
-const AXIS_NUMBER = new Intl.NumberFormat("en-US", { notation: "compact" });
-
-function dayLabel(date: string): string {
-	return DAY_LABEL.format(new Date(`${date}T00:00:00Z`));
-}
-
 export function TrendChartCard({
 	title,
 	description,
@@ -74,6 +65,9 @@ export function TrendChartCard({
 	isLoading = false,
 	error,
 }: TrendChartCardProps) {
+	const t = useTranslations("trendChart");
+	const format = useFormat();
+	const getErrorMessage = useApiErrorMessage();
 	const hasRightAxis = series.some((item) => item.axis === "right");
 	const formatOf = new Map(series.map((item) => [item.key, item.format]));
 
@@ -91,13 +85,13 @@ export function TrendChartCard({
 					value={String(days)}
 					onValueChange={(value) => onDaysChange(Number(value) as TrendPeriodDays)}
 				>
-					<SelectTrigger className='w-36' aria-label='Period'>
+					<SelectTrigger className='w-36' aria-label={t("period")}>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
 						{TREND_PERIOD_DAYS.map((value) => (
 							<SelectItem key={value} value={String(value)}>
-								Last {value} days
+								{t("lastDays", { days: value })}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -107,7 +101,7 @@ export function TrendChartCard({
 			<CardContent className='space-y-3 p-5'>
 				{error ? (
 					<p className='py-16 text-center text-sm text-rose-600'>
-						{error instanceof Error ? error.message : "Unable to load the chart"}
+						{getErrorMessage(error, t("loadFailed"))}
 					</p>
 				) : !data ? (
 					<div className='h-64 animate-pulse rounded-lg bg-muted' />
@@ -120,7 +114,7 @@ export function TrendChartCard({
 						<div
 							className={isLoading ? "h-64 opacity-60" : "h-64"}
 							role='img'
-							aria-label={`${title}, last ${days} days (UTC)`}
+							aria-label={t("chartLabel", { title, days })}
 						>
 							<ResponsiveContainer width='100%' height='100%'>
 								<ComposedChart
@@ -130,7 +124,7 @@ export function TrendChartCard({
 									<CartesianGrid vertical={false} stroke='#e5e7eb' />
 									<XAxis
 										dataKey='date'
-										tickFormatter={dayLabel}
+										tickFormatter={format.utcDay}
 										tick={{ fontSize: 11, fill: "#6b7280" }}
 										tickLine={false}
 										axisLine={false}
@@ -138,7 +132,7 @@ export function TrendChartCard({
 									/>
 									<YAxis
 										yAxisId='left'
-										tickFormatter={(value: number) => AXIS_NUMBER.format(value)}
+										tickFormatter={format.compactNumber}
 										tick={{ fontSize: 11, fill: "#6b7280" }}
 										tickLine={false}
 										axisLine={false}
@@ -157,7 +151,7 @@ export function TrendChartCard({
 										/>
 									) : null}
 									<Tooltip
-										labelFormatter={(label) => `${dayLabel(String(label))} (UTC)`}
+										labelFormatter={(label) => t("utcDay", { day: format.utcDay(String(label)) })}
 										formatter={(value, name, item) => [
 											(formatOf.get(String(item.dataKey)) ?? String)(Number(value)),
 											name,
