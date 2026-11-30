@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,17 +17,17 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 
 import { useUpdateAdminUserRole } from "../hooks";
 import type { AdminUserSummary, SystemRole } from "../types";
-import { ROLE_LABELS } from "../utils/user-labels";
+import { useRoleLabel } from "../utils/use-role-label";
+import { SYSTEM_ROLES } from "../utils/user-labels";
 
 interface UserRoleDialogProps {
 	user: AdminUserSummary | null;
 	onOpenChange: (open: boolean) => void;
 }
-
-const ROLE_OPTIONS = Object.keys(ROLE_LABELS) as SystemRole[];
 
 function UserRoleForm({
 	user,
@@ -37,14 +38,21 @@ function UserRoleForm({
 }) {
 	const mutation = useUpdateAdminUserRole();
 	const [role, setRole] = useState<SystemRole>(user.systemRole);
+	const t = useTranslations("users.roleDialog");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
+	const roleLabel = useRoleLabel();
 
 	return (
 		<>
 			<DialogHeader>
-				<DialogTitle>Change system role</DialogTitle>
+				<DialogTitle>{t("title")}</DialogTitle>
 
 				<DialogDescription>
-					{user.username} is currently {ROLE_LABELS[user.systemRole]}.
+					{t("current", {
+						name: user.username,
+						role: roleLabel(user.systemRole),
+					})}
 				</DialogDescription>
 			</DialogHeader>
 
@@ -53,14 +61,14 @@ function UserRoleForm({
 				onValueChange={(value) => setRole(value as SystemRole)}
 				disabled={mutation.isPending}
 			>
-				<SelectTrigger className='w-full' aria-label='System role'>
+				<SelectTrigger className='w-full' aria-label={t("roleLabel")}>
 					<SelectValue />
 				</SelectTrigger>
 
 				<SelectContent>
-					{ROLE_OPTIONS.map((option) => (
+					{SYSTEM_ROLES.map((option) => (
 						<SelectItem key={option} value={option}>
-							{ROLE_LABELS[option]}
+							{roleLabel(option)}
 						</SelectItem>
 					))}
 				</SelectContent>
@@ -68,9 +76,7 @@ function UserRoleForm({
 
 			{mutation.isError ? (
 				<p className='text-sm text-rose-600'>
-					{mutation.error instanceof Error
-						? mutation.error.message
-						: "Unable to update system role"}
+					{errorText(mutation.error, t("saveError"))}
 				</p>
 			) : null}
 
@@ -81,7 +87,7 @@ function UserRoleForm({
 					disabled={mutation.isPending}
 					onClick={onClose}
 				>
-					Cancel
+					{tCommon("cancel")}
 				</Button>
 
 				<Button
@@ -94,7 +100,7 @@ function UserRoleForm({
 						)
 					}
 				>
-					{mutation.isPending ? "Saving…" : "Save role"}
+					{mutation.isPending ? tCommon("saving") : t("save")}
 				</Button>
 			</DialogFooter>
 		</>

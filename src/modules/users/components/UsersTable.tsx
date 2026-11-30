@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { MoreHorizontal, Search, X } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -33,15 +34,17 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminAccess } from "@/modules/auth/hooks";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
 import { useAdminUsers } from "../hooks";
 import type { AdminUserSummary, SystemRole } from "../types";
-import { ROLE_LABELS } from "../utils/user-labels";
+import { useRoleLabel } from "../utils/use-role-label";
+import { SYSTEM_ROLES } from "../utils/user-labels";
 import { UserDetailDialog } from "./UserDetailDialog";
 import { UserRoleDialog } from "./UserRoleDialog";
 import { UserStatusDialog } from "./UserStatusDialog";
@@ -59,6 +62,11 @@ const STATUS_FILTER_VALUES: Record<StatusFilter, boolean | undefined> = {
 };
 
 export function UsersTable() {
+	const t = useTranslations("users.table");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const roleLabel = useRoleLabel();
 	const [page, setPage] = useState(1);
 	const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 	const [statusTarget, setStatusTarget] = useState<AdminUserSummary | null>(
@@ -111,16 +119,16 @@ export function UsersTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>All users</CardTitle>
+						<CardTitle>{t("title")}</CardTitle>
 
 						<CardDescription>
-							Accounts, system roles and status.
+							{t("description")}
 						</CardDescription>
 					</div>
 
 					{query.isFetching ? (
 						<span className='text-xs text-muted-foreground'>
-							Updating…
+							{tCommon("updating")}
 						</span>
 					) : null}
 				</div>
@@ -129,7 +137,7 @@ export function UsersTable() {
 			<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center'>
 				<form
 					onSubmit={handleSearch}
-					className='flex max-w-md min-w-64 gap-2'
+					className='flex max-w-md min-w-64 gap-2 lg:min-w-80'
 				>
 					<div className='relative flex-1'>
 						<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
@@ -141,12 +149,12 @@ export function UsersTable() {
 							}
 							maxLength={100}
 							className='pl-9'
-							placeholder='Search email or username...'
+							placeholder={t("searchPlaceholder")}
 						/>
 					</div>
 
 					<Button type='submit' variant='outline'>
-						Search
+						{tCommon("search")}
 					</Button>
 				</form>
 
@@ -158,14 +166,14 @@ export function UsersTable() {
 							setPage(1);
 						}}
 					>
-						<SelectTrigger className='w-40' aria-label='Filter by status'>
+						<SelectTrigger className='w-40' aria-label={tCommon("filterByStatus")}>
 							<SelectValue />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All statuses</SelectItem>
-							<SelectItem value='ACTIVE'>Active</SelectItem>
-							<SelectItem value='LOCKED'>Locked</SelectItem>
+							<SelectItem value='ALL'>{t("allStatuses")}</SelectItem>
+							<SelectItem value='ACTIVE'>{tCommon("accountStatus.active")}</SelectItem>
+							<SelectItem value='LOCKED'>{tCommon("accountStatus.locked")}</SelectItem>
 						</SelectContent>
 					</Select>
 
@@ -176,15 +184,15 @@ export function UsersTable() {
 							setPage(1);
 						}}
 					>
-						<SelectTrigger className='w-40' aria-label='Filter by role'>
+						<SelectTrigger className='w-40' aria-label={tCommon("filterByRole")}>
 							<SelectValue />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All roles</SelectItem>
-							{(Object.keys(ROLE_LABELS) as SystemRole[]).map((role) => (
+							<SelectItem value='ALL'>{t("allRoles")}</SelectItem>
+							{SYSTEM_ROLES.map((role) => (
 								<SelectItem key={role} value={role}>
-									{ROLE_LABELS[role]}
+									{roleLabel(role)}
 								</SelectItem>
 							))}
 						</SelectContent>
@@ -193,14 +201,14 @@ export function UsersTable() {
 					{hasFilters ? (
 						<Button type='button' variant='ghost' onClick={clearFilters}>
 							<X className='size-4' />
-							Clear filters
+							{tCommon("clearFilters")}
 						</Button>
 					) : null}
 				</div>
 
 				{query.data ? (
 					<span className='text-sm text-muted-foreground lg:ml-auto'>
-						{query.data.total} {query.data.total === 1 ? "user" : "users"}
+						{t("count", { count: query.data.total })}
 					</span>
 				) : null}
 			</div>
@@ -209,10 +217,10 @@ export function UsersTable() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-64 pl-6'>User</TableHead>
-							<TableHead>Role</TableHead>
-							<TableHead>Status</TableHead>
-							<TableHead className='min-w-40'>Joined</TableHead>
+							<TableHead className='min-w-64 pl-6'>{t("user")}</TableHead>
+							<TableHead>{t("role")}</TableHead>
+							<TableHead>{t("status")}</TableHead>
+							<TableHead className='min-w-40'>{t("joined")}</TableHead>
 							<TableHead className='pr-6' />
 						</TableRow>
 					</TableHeader>
@@ -224,7 +232,7 @@ export function UsersTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-muted-foreground'
 								>
-									Loading users…
+									{t("loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
@@ -233,9 +241,7 @@ export function UsersTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-rose-600'
 								>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load users"}
+									{errorText(query.error, t("loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
@@ -244,7 +250,7 @@ export function UsersTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-muted-foreground'
 								>
-									No users found.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -269,7 +275,7 @@ export function UsersTable() {
 															variant='outline'
 															className='font-sans font-normal text-amber-700'
 														>
-															Unverified
+															{t("unverified")}
 														</Badge>
 													)}
 												</p>
@@ -282,7 +288,7 @@ export function UsersTable() {
 											variant='secondary'
 											className='font-normal'
 										>
-											{ROLE_LABELS[user.systemRole]}
+											{roleLabel(user.systemRole)}
 										</Badge>
 									</TableCell>
 
@@ -295,14 +301,14 @@ export function UsersTable() {
 											}
 											label={
 												user.isActive
-													? "Active"
-													: "Locked"
+													? tCommon("accountStatus.active")
+													: tCommon("accountStatus.locked")
 											}
 										/>
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(user.createdAt)}
+										{format.dateTime(user.createdAt)}
 									</TableCell>
 
 									<TableCell className='pr-6 text-right'>
@@ -312,7 +318,7 @@ export function UsersTable() {
 													type='button'
 													variant='ghost'
 													size='icon-sm'
-													aria-label={`Actions for ${user.username}`}
+													aria-label={tCommon("actionsFor", { name: user.username })}
 												>
 													<MoreHorizontal className='size-4' />
 												</Button>
@@ -324,7 +330,7 @@ export function UsersTable() {
 														setSelectedUserId(user.id)
 													}
 												>
-													View details
+													{t("viewDetails")}
 												</DropdownMenuItem>
 
 												{user.id !== access?.userId &&
@@ -338,7 +344,7 @@ export function UsersTable() {
 																	setRoleTarget(user)
 																}
 															>
-																Change role
+																{tCommon("changeRole")}
 															</DropdownMenuItem>
 														) : null}
 
@@ -354,8 +360,8 @@ export function UsersTable() {
 																}
 															>
 																{user.isActive
-																	? "Lock account"
-																	: "Unlock account"}
+																	? t("lockAccount")
+																	: t("unlockAccount")}
 															</DropdownMenuItem>
 														) : null}
 													</>

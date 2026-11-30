@@ -1,10 +1,13 @@
 import { ArrowLeft, History, Trash2 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
+import type { Formatters } from "@/i18n/format";
 import { ApiError } from "@/shared/api";
 
 import { WorkspaceDetailTabs } from "../components/WorkspaceDetailTabs";
@@ -13,28 +16,37 @@ import { useAdminWorkspace } from "../hooks";
 import type { AdminWorkspaceDetail } from "../types";
 
 function BackLink() {
+	const t = useTranslations("workspaces.detail");
+
 	return (
 		<Button asChild variant='ghost' size='sm' className='-ml-2'>
 			<Link to='/workspaces'>
 				<ArrowLeft className='size-4' />
-				All workspaces
+				{t("back")}
 			</Link>
 		</Button>
 	);
 }
 
-function workspaceMeta(workspace: AdminWorkspaceDetail): string[] {
+function workspaceMeta(
+	workspace: AdminWorkspaceDetail,
+	t: ReturnType<typeof useTranslations<"workspaces.detail">>,
+	format: Formatters,
+): string[] {
 	const meta = [
 		workspace.owner
-			? `Owner ${workspace.owner.username} (${workspace.owner.email})`
-			: "No owner",
+			? t("owner", {
+					name: workspace.owner.username,
+					email: workspace.owner.email,
+				})
+			: t("noOwner"),
 	];
 
 	if (workspace.createdBy && workspace.createdBy !== workspace.owner?.id) {
-		meta.push(`Created by ${workspace.createdBy}`);
+		meta.push(t("createdBy", { id: workspace.createdBy }));
 	}
 
-	meta.push(`Created ${formatDateTime(workspace.createdAt)}`);
+	meta.push(t("createdOn", { date: format.dateTime(workspace.createdAt) }));
 
 	return meta;
 }
@@ -42,12 +54,15 @@ function workspaceMeta(workspace: AdminWorkspaceDetail): string[] {
 export function WorkspaceDetailPage() {
 	const { workspaceId = "" } = useParams();
 	const query = useAdminWorkspace(workspaceId);
+	const t = useTranslations("workspaces.detail");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 
 	if (query.isPending) {
 		return (
 			<div className='space-y-4'>
 				<BackLink />
-				<p className='text-sm text-muted-foreground'>Loading workspace…</p>
+				<p className='text-sm text-muted-foreground'>{t("loading")}</p>
 			</div>
 		);
 	}
@@ -63,14 +78,12 @@ export function WorkspaceDetailPage() {
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center'>
 						<p className='font-semibold'>
-							{notFound ? "Workspace not found" : "Unable to load workspace"}
+							{notFound ? t("notFound") : t("loadError")}
 						</p>
 						<p className='mt-1 text-sm text-muted-foreground'>
 							{notFound
-								? "The link may be wrong."
-								: query.error instanceof Error
-									? query.error.message
-									: "Please try again."}
+								? t("wrongLink")
+								: errorText(query.error, t("tryAgain"))}
 						</p>
 					</CardContent>
 				</Card>
@@ -88,10 +101,15 @@ export function WorkspaceDetailPage() {
 				<div className='flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800'>
 					<Trash2 className='size-4 shrink-0' />
 					<span>
-						In trash since {formatDateTime(workspace.deletedAt)}
 						{workspace.deletedBy
-							? ` by ${workspace.deletedBy.username} (${workspace.deletedBy.email})`
-							: ""}
+							? t("inTrashSinceBy", {
+									date: format.dateTime(workspace.deletedAt),
+									name: workspace.deletedBy.username,
+									email: workspace.deletedBy.email,
+								})
+							: t("inTrashSince", {
+									date: format.dateTime(workspace.deletedAt),
+								})}
 					</span>
 				</div>
 			) : null}
@@ -111,14 +129,14 @@ export function WorkspaceDetailPage() {
 						{workspace.slug}
 					</p>
 					<p className='mt-1 text-sm text-muted-foreground'>
-						{workspaceMeta(workspace).join(" · ")}
+						{workspaceMeta(workspace, t, format).join(" · ")}
 					</p>
 				</div>
 
 				<Button asChild variant='outline' size='sm' className='ml-auto'>
 					<Link to={`/security?workspaceId=${workspace.id}`}>
 						<History className='size-4' />
-						View activity
+						{t("viewActivity")}
 					</Link>
 				</Button>
 			</div>

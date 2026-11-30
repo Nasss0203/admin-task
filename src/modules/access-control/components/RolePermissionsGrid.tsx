@@ -1,4 +1,5 @@
 import { Check, Minus } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -8,15 +9,36 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { codeLabel } from "@/i18n/code-label";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 import { useAdminAccess } from "@/modules/auth/hooks";
-import { ROLE_LABELS } from "@/modules/users/utils/user-labels";
+import { useRoleLabel } from "@/modules/users/utils/use-role-label";
 import type { AdminPermission } from "@/shared/permissions";
 
 import { useAdminAccessRoles } from "../hooks";
 
-function permissionArea(permission: AdminPermission): string {
-	const area = permission.split(".")[1] ?? permission;
+const PERMISSION_AREAS = [
+	"access",
+	"ai",
+	"audit",
+	"billing",
+	"dashboard",
+	"jobs",
+	"notifications",
+	"sessions",
+	"sites",
+	"template-categories",
+	"templates",
+	"users",
+	"workspaces",
+] as const;
 
+function permissionArea(permission: AdminPermission): string {
+	return permission.split(".")[1] ?? permission;
+}
+
+/** Old display for an area without a translation. */
+function fallbackAreaName(area: string): string {
 	if (area === "ai") return "AI";
 
 	return area.charAt(0).toUpperCase() + area.slice(1).replace(/-/g, " ");
@@ -38,11 +60,14 @@ function groupByArea(
 export function RolePermissionsGrid() {
 	const roles = useAdminAccessRoles();
 	const { data: access } = useAdminAccess();
+	const t = useTranslations("accessControl.roles");
+	const errorText = useApiErrorMessage();
+	const roleLabel = useRoleLabel();
 
 	if (roles.isPending) {
 		return (
 			<p className='py-10 text-center text-sm text-muted-foreground'>
-				Loading roles…
+				{t("loading")}
 			</p>
 		);
 	}
@@ -50,9 +75,7 @@ export function RolePermissionsGrid() {
 	if (roles.isError) {
 		return (
 			<p className='py-10 text-center text-sm text-rose-600'>
-				{roles.error instanceof Error
-					? roles.error.message
-					: "Unable to load roles"}
+				{errorText(roles.error, t("loadError"))}
 			</p>
 		);
 	}
@@ -63,16 +86,16 @@ export function RolePermissionsGrid() {
 				<Card key={role.systemRole} className='gap-0 py-0 shadow-none'>
 					<CardHeader className='border-b py-4'>
 						<CardTitle className='flex items-center gap-2'>
-							{ROLE_LABELS[role.systemRole]}
+							{roleLabel(role.systemRole)}
 							{access?.systemRole === role.systemRole ? (
 								<Badge variant='secondary' className='font-normal'>
-									Your role
+									{t("yourRole")}
 								</Badge>
 							) : null}
 						</CardTitle>
 
 						<CardDescription>
-							{role.permissions.length} permissions
+							{t("permissionCount", { count: role.permissions.length })}
 						</CardDescription>
 					</CardHeader>
 
@@ -80,7 +103,12 @@ export function RolePermissionsGrid() {
 						{groupByArea(role.permissions).map(([area, permissions]) => (
 							<div key={area}>
 								<p className='text-xs font-medium text-muted-foreground'>
-									{area}
+									{codeLabel(
+										PERMISSION_AREAS,
+										area,
+										(code) => t(`areas.${code}`),
+										fallbackAreaName(area),
+									)}
 								</p>
 
 								<ul className='mt-1.5 space-y-1'>
@@ -96,12 +124,12 @@ export function RolePermissionsGrid() {
 												{granted ? (
 													<Check
 														className='size-3.5 text-emerald-600'
-														aria-label='You have this permission'
+														aria-label={t("granted")}
 													/>
 												) : (
 													<Minus
 														className='size-3.5 text-muted-foreground'
-														aria-label='You do not have this permission'
+														aria-label={t("notGranted")}
 													/>
 												)}
 												{permission}

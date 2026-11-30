@@ -14,7 +14,7 @@ const styles: Record<Status, string> = {
 
 export function StatusBadge({ status, label }: { status: Status; label?: string }) {
   return (
-    <Badge variant="outline" className={cn("gap-1.5 rounded-md px-2 py-0.5 font-medium capitalize", styles[status])}>
+    <Badge variant="outline" className={cn("gap-1.5 rounded-md px-2 py-0.5 font-medium", label === undefined && "capitalize", styles[status])}>
       <span className="size-1.5 rounded-full bg-current opacity-75" />
       {label ?? status}
     </Badge>

@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +22,9 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { codeLabel } from "@/i18n/code-label";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { TablePagination } from "@/shared/components/TablePagination";
 
@@ -34,11 +37,13 @@ import type { AdminWorkspaceDetail, TeamspaceVisibility } from "../types";
 
 const PAGE_SIZE = 10;
 
-const VISIBILITY_LABELS: Record<TeamspaceVisibility, string> = {
-	OPEN: "Open",
-	CLOSED: "Closed",
-	PRIVATE: "Private",
-};
+const VISIBILITIES = [
+	"OPEN",
+	"CLOSED",
+	"PRIVATE",
+] as const satisfies readonly TeamspaceVisibility[];
+
+type CountKey = "memberCount" | "teamspaceCount" | "pageCount";
 
 const ALL_TEAMSPACES = "ALL";
 
@@ -78,18 +83,21 @@ function SearchBar({
 	state,
 	placeholder,
 	total,
-	noun,
+	countKey,
 	children,
 }: {
 	state: ReturnType<typeof useSearchState>;
 	placeholder: string;
 	total: number | undefined;
-	noun: string;
+	countKey: CountKey;
 	children?: ReactNode;
 }) {
+	const t = useTranslations("workspaces.tabs");
+	const tCommon = useTranslations("common");
+
 	return (
 		<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center'>
-			<form onSubmit={state.submit} className='flex max-w-md min-w-64 gap-2'>
+			<form onSubmit={state.submit} className='flex max-w-md min-w-64 gap-2 lg:min-w-80'>
 				<div className='relative flex-1'>
 					<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
 
@@ -103,7 +111,7 @@ function SearchBar({
 				</div>
 
 				<Button type='submit' variant='outline'>
-					Search
+					{tCommon("search")}
 				</Button>
 			</form>
 
@@ -112,13 +120,13 @@ function SearchBar({
 			{state.search ? (
 				<Button type='button' variant='ghost' onClick={state.clear}>
 					<X className='size-4' />
-					Clear filters
+					{tCommon("clearFilters")}
 				</Button>
 			) : null}
 
 			{total !== undefined ? (
 				<span className='text-sm text-muted-foreground lg:ml-auto'>
-					{total} {total === 1 ? noun : `${noun}s`}
+					{t(countKey, { count: total })}
 				</span>
 			) : null}
 		</div>
@@ -138,6 +146,10 @@ function ListBody({
 	emptyText: string;
 	children: ReactNode;
 }) {
+	const t = useTranslations("workspaces.tabs");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
+
 	if (query.isPending || query.isError || isEmpty) {
 		return (
 			<TableRow>
@@ -146,11 +158,9 @@ function ListBody({
 					className={`h-32 text-center ${query.isError ? "text-rose-600" : "text-muted-foreground"}`}
 				>
 					{query.isPending
-						? "Loading…"
+						? tCommon("loading")
 						: query.isError
-							? query.error instanceof Error
-								? query.error.message
-								: "Unable to load data"
+							? errorText(query.error, t("loadError"))
 							: emptyText}
 				</TableCell>
 			</TableRow>
@@ -182,6 +192,9 @@ function ListPagination({
 }
 
 function MembersTab({ workspaceId }: { workspaceId: string }) {
+	const t = useTranslations("workspaces.tabs");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
 	const state = useSearchState();
 	const query = useAdminWorkspaceMembers(workspaceId, {
 		page: state.page,
@@ -194,20 +207,20 @@ function MembersTab({ workspaceId }: { workspaceId: string }) {
 		<>
 			<SearchBar
 				state={state}
-				placeholder='Search email or username...'
+				placeholder={t("memberSearch")}
 				total={query.data?.total}
-				noun='member'
+				countKey='memberCount'
 			/>
 
 			<div className='overflow-x-auto'>
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-64 pl-6'>Member</TableHead>
-							<TableHead>Role</TableHead>
-							<TableHead>Account</TableHead>
-							<TableHead className='min-w-40'>Joined</TableHead>
-							<TableHead className='min-w-40 pr-6'>Last opened</TableHead>
+							<TableHead className='min-w-64 pl-6'>{t("member")}</TableHead>
+							<TableHead>{t("role")}</TableHead>
+							<TableHead>{t("account")}</TableHead>
+							<TableHead className='min-w-40'>{t("joined")}</TableHead>
+							<TableHead className='min-w-40 pr-6'>{t("lastOpened")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -216,7 +229,7 @@ function MembersTab({ workspaceId }: { workspaceId: string }) {
 							query={query}
 							columnCount={5}
 							isEmpty={items.length === 0}
-							emptyText='No members found.'
+							emptyText={t("membersEmpty")}
 						>
 							{items.map((member) => (
 								<TableRow key={member.userId}>
@@ -249,23 +262,27 @@ function MembersTab({ workspaceId }: { workspaceId: string }) {
 											}
 											className='font-normal'
 										>
-											{member.roleName === "OWNER" ? "Owner" : "Member"}
+											{member.roleName === "OWNER" ? t("owner") : t("memberRole")}
 										</Badge>
 									</TableCell>
 
 									<TableCell>
 										<StatusBadge
 											status={member.isActive ? "active" : "suspended"}
-											label={member.isActive ? "Active" : "Locked"}
+											label={
+												member.isActive
+													? tCommon("accountStatus.active")
+													: tCommon("accountStatus.locked")
+											}
 										/>
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(member.joinedAt)}
+										{format.dateTime(member.joinedAt)}
 									</TableCell>
 
 									<TableCell className='pr-6 text-xs text-muted-foreground'>
-										{formatDateTime(member.lastOpenedAt)}
+										{format.dateTime(member.lastOpenedAt)}
 									</TableCell>
 								</TableRow>
 							))}
@@ -284,6 +301,8 @@ function MembersTab({ workspaceId }: { workspaceId: string }) {
 }
 
 function TeamspacesTab({ workspaceId }: { workspaceId: string }) {
+	const t = useTranslations("workspaces.tabs");
+	const format = useFormat();
 	const state = useSearchState();
 	const query = useAdminWorkspaceTeamspaces(workspaceId, {
 		page: state.page,
@@ -296,20 +315,20 @@ function TeamspacesTab({ workspaceId }: { workspaceId: string }) {
 		<>
 			<SearchBar
 				state={state}
-				placeholder='Search teamspace name...'
+				placeholder={t("teamspaceSearch")}
 				total={query.data?.total}
-				noun='teamspace'
+				countKey='teamspaceCount'
 			/>
 
 			<div className='overflow-x-auto'>
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-56 pl-6'>Teamspace</TableHead>
-							<TableHead>Visibility</TableHead>
-							<TableHead>Members</TableHead>
-							<TableHead>Pages</TableHead>
-							<TableHead className='min-w-40 pr-6'>Created</TableHead>
+							<TableHead className='min-w-56 pl-6'>{t("teamspace")}</TableHead>
+							<TableHead>{t("visibility")}</TableHead>
+							<TableHead>{t("membersColumn")}</TableHead>
+							<TableHead>{t("pagesColumn")}</TableHead>
+							<TableHead className='min-w-40 pr-6'>{t("created")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -318,7 +337,7 @@ function TeamspacesTab({ workspaceId }: { workspaceId: string }) {
 							query={query}
 							columnCount={5}
 							isEmpty={items.length === 0}
-							emptyText='This workspace has no teamspaces.'
+							emptyText={t("teamspacesEmpty")}
 						>
 							{items.map((teamspace) => (
 								<TableRow key={teamspace.id}>
@@ -328,17 +347,20 @@ function TeamspacesTab({ workspaceId }: { workspaceId: string }) {
 
 									<TableCell>
 										<Badge variant='secondary' className='font-normal'>
-											{VISIBILITY_LABELS[teamspace.visibility] ??
-												teamspace.visibility}
+											{codeLabel(
+												VISIBILITIES,
+												teamspace.visibility,
+												(code) => t(`visibilities.${code}`),
+											)}
 										</Badge>
 									</TableCell>
 
-									<TableCell>{teamspace.memberCount.toLocaleString()}</TableCell>
+									<TableCell>{format.number(teamspace.memberCount)}</TableCell>
 
-									<TableCell>{teamspace.pageCount.toLocaleString()}</TableCell>
+									<TableCell>{format.number(teamspace.pageCount)}</TableCell>
 
 									<TableCell className='pr-6 text-xs text-muted-foreground'>
-										{formatDateTime(teamspace.createdAt)}
+										{format.dateTime(teamspace.createdAt)}
 									</TableCell>
 								</TableRow>
 							))}
@@ -357,6 +379,8 @@ function TeamspacesTab({ workspaceId }: { workspaceId: string }) {
 }
 
 function PagesTab({ workspaceId }: { workspaceId: string }) {
+	const t = useTranslations("workspaces.tabs");
+	const format = useFormat();
 	const state = useSearchState();
 	const [teamspaceId, setTeamspaceId] = useState(ALL_TEAMSPACES);
 	const teamspacesQuery = useAdminWorkspaceTeamspaces(workspaceId, {
@@ -379,9 +403,9 @@ function PagesTab({ workspaceId }: { workspaceId: string }) {
 		<>
 			<SearchBar
 				state={state}
-				placeholder='Search page title...'
+				placeholder={t("pageSearch")}
 				total={query.data?.total}
-				noun='page'
+				countKey='pageCount'
 			>
 				<Select
 					value={teamspaceId}
@@ -390,12 +414,12 @@ function PagesTab({ workspaceId }: { workspaceId: string }) {
 						state.setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-48' aria-label='Filter by teamspace'>
+					<SelectTrigger className='w-48' aria-label={t("filterByTeamspace")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value={ALL_TEAMSPACES}>All teamspaces</SelectItem>
+						<SelectItem value={ALL_TEAMSPACES}>{t("allTeamspaces")}</SelectItem>
 						{teamspaces.map((teamspace) => (
 							<SelectItem key={teamspace.id} value={teamspace.id}>
 								{teamspace.name}
@@ -409,10 +433,10 @@ function PagesTab({ workspaceId }: { workspaceId: string }) {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-64 pl-6'>Page</TableHead>
-							<TableHead>Teamspace</TableHead>
-							<TableHead className='min-w-40'>Created</TableHead>
-							<TableHead className='min-w-40 pr-6'>Updated</TableHead>
+							<TableHead className='min-w-64 pl-6'>{t("page")}</TableHead>
+							<TableHead>{t("teamspace")}</TableHead>
+							<TableHead className='min-w-40'>{t("created")}</TableHead>
+							<TableHead className='min-w-40 pr-6'>{t("updated")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -421,17 +445,17 @@ function PagesTab({ workspaceId }: { workspaceId: string }) {
 							query={query}
 							columnCount={4}
 							isEmpty={items.length === 0}
-							emptyText='No pages found.'
+							emptyText={t("pagesEmpty")}
 						>
 							{items.map((page) => (
 								<TableRow key={page.id}>
 									<TableCell className='pl-6'>
 										<p className='font-medium'>
-											{page.title || "Untitled"}
+											{page.title || t("untitled")}
 										</p>
 										{page.parentPageId ? (
 											<p className='mt-0.5 text-[11px] text-muted-foreground'>
-												Sub-page
+												{t("subPage")}
 											</p>
 										) : null}
 									</TableCell>
@@ -439,15 +463,15 @@ function PagesTab({ workspaceId }: { workspaceId: string }) {
 									<TableCell className='text-sm'>
 										{page.teamspaceId
 											? (teamspaceNames.get(page.teamspaceId) ?? "—")
-											: "No teamspace"}
+											: t("noTeamspace")}
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(page.createdAt)}
+										{format.dateTime(page.createdAt)}
 									</TableCell>
 
 									<TableCell className='pr-6 text-xs text-muted-foreground'>
-										{formatDateTime(page.updatedAt)}
+										{format.dateTime(page.updatedAt)}
 									</TableCell>
 								</TableRow>
 							))}
@@ -470,16 +494,18 @@ export function WorkspaceDetailTabs({
 }: {
 	workspace: AdminWorkspaceDetail;
 }) {
+	const t = useTranslations("workspaces.tabs");
+
 	return (
 		<Tabs defaultValue='members' className='gap-4'>
 			<TabsList>
 				<TabsTrigger value='members'>
-					Members ({workspace.memberCount})
+					{t("members", { count: workspace.memberCount })}
 				</TabsTrigger>
 				<TabsTrigger value='teamspaces'>
-					Teamspaces ({workspace.teamspaceCount})
+					{t("teamspaces", { count: workspace.teamspaceCount })}
 				</TabsTrigger>
-				<TabsTrigger value='pages'>Pages</TabsTrigger>
+				<TabsTrigger value='pages'>{t("pages")}</TabsTrigger>
 			</TabsList>
 
 			<div className='overflow-hidden rounded-xl border bg-card'>

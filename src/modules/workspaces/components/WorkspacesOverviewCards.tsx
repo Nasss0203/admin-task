@@ -1,15 +1,19 @@
 import { Building2, FileText, Layers, Trash2 } from "lucide-react";
+import { useTranslations } from "use-intl";
 
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminDashboardOverview } from "@/modules/dashboard/hooks";
 import { StatCard } from "@/shared/components/StatCard";
 
 export function WorkspacesOverviewCards() {
 	const { data, isPending, isError } = useAdminDashboardOverview();
+	const t = useTranslations("workspaces.overview");
+	const format = useFormat();
 
 	const cards = [
 		{
-			label: "Active workspaces",
+			id: "active",
+			label: t("active"),
 			value: data
 				? data.totalWorkspaces - data.archivedWorkspaces
 				: undefined,
@@ -17,19 +21,22 @@ export function WorkspacesOverviewCards() {
 			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
-			label: "In trash",
+			id: "trash",
+			label: t("inTrash"),
 			value: data?.archivedWorkspaces,
 			icon: Trash2,
 			iconClassName: "bg-amber-50 text-amber-600",
 		},
 		{
-			label: "Teamspaces",
+			id: "teamspaces",
+			label: t("teamspaces"),
 			value: data?.totalTeamspaces,
 			icon: Layers,
 			iconClassName: "bg-violet-50 text-violet-600",
 		},
 		{
-			label: "Pages",
+			id: "pages",
+			label: t("pages"),
 			value: data?.totalPages,
 			icon: FileText,
 			iconClassName: "bg-emerald-50 text-emerald-600",
@@ -38,11 +45,11 @@ export function WorkspacesOverviewCards() {
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{cards.map(({ value, ...card }) => (
+			{cards.map(({ id, value, ...card }) => (
 				<StatCard
-					key={card.label}
+					key={id}
 					{...card}
-					value={isError || value === undefined ? "—" : formatNumber(value)}
+					value={isError || value === undefined ? "—" : format.number(value)}
 					isLoading={isPending}
 				/>
 			))}

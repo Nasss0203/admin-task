@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -31,8 +32,9 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminAccess } from "@/modules/auth/hooks";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
 import { UserRoleDialog } from "@/modules/users/components/UserRoleDialog";
 import { useAdminUsers } from "@/modules/users/hooks";
 import type { AdminUserSummary } from "@/modules/users/types";
@@ -47,6 +49,10 @@ const PAGE_SIZE = 10;
 const COLUMN_COUNT = 4;
 
 export function AdminAccountsTable() {
+	const t = useTranslations("accessControl.admins");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 	const [role, setRole] = useState<AdminRole>("SUPER_ADMIN");
 	const [page, setPage] = useState(1);
 	const [roleTarget, setRoleTarget] = useState<AdminUserSummary | null>(null);
@@ -64,10 +70,10 @@ export function AdminAccountsTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex flex-wrap items-start justify-between gap-4'>
 					<div>
-						<CardTitle>Admin accounts</CardTitle>
+						<CardTitle>{t("title")}</CardTitle>
 
 						<CardDescription>
-							Accounts with a system admin role.
+							{t("description")}
 						</CardDescription>
 					</div>
 
@@ -78,13 +84,13 @@ export function AdminAccountsTable() {
 							setPage(1);
 						}}
 					>
-						<SelectTrigger className='w-44' aria-label='Filter by role'>
+						<SelectTrigger className='w-44' aria-label={tCommon("filterByRole")}>
 							<SelectValue />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='SUPER_ADMIN'>Super admins</SelectItem>
-							<SelectItem value='SYSTEM_ADMIN'>System admins</SelectItem>
+							<SelectItem value='SUPER_ADMIN'>{t("superAdmins")}</SelectItem>
+							<SelectItem value='SYSTEM_ADMIN'>{t("systemAdmins")}</SelectItem>
 						</SelectContent>
 					</Select>
 				</div>
@@ -94,9 +100,9 @@ export function AdminAccountsTable() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-64 pl-6'>Admin</TableHead>
-							<TableHead>Account</TableHead>
-							<TableHead className='min-w-40'>Created</TableHead>
+							<TableHead className='min-w-64 pl-6'>{t("admin")}</TableHead>
+							<TableHead>{t("account")}</TableHead>
+							<TableHead className='min-w-40'>{t("created")}</TableHead>
 							<TableHead className='pr-6' />
 						</TableRow>
 					</TableHeader>
@@ -108,7 +114,7 @@ export function AdminAccountsTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-muted-foreground'
 								>
-									Loading admins…
+									{t("loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
@@ -117,9 +123,7 @@ export function AdminAccountsTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-rose-600'
 								>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load admins"}
+									{errorText(query.error, t("loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
@@ -128,7 +132,7 @@ export function AdminAccountsTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-muted-foreground'
 								>
-									No admins with this role.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -153,7 +157,7 @@ export function AdminAccountsTable() {
 																variant='secondary'
 																className='font-normal'
 															>
-																You
+																{t("you")}
 															</Badge>
 														) : null}
 													</p>
@@ -167,12 +171,16 @@ export function AdminAccountsTable() {
 										<TableCell>
 											<StatusBadge
 												status={user.isActive ? "active" : "suspended"}
-												label={user.isActive ? "Active" : "Locked"}
+												label={
+													user.isActive
+														? tCommon("accountStatus.active")
+														: tCommon("accountStatus.locked")
+												}
 											/>
 										</TableCell>
 
 										<TableCell className='text-xs text-muted-foreground'>
-											{formatDateTime(user.createdAt)}
+											{format.dateTime(user.createdAt)}
 										</TableCell>
 
 										<TableCell className='pr-6 text-right'>
@@ -183,7 +191,7 @@ export function AdminAccountsTable() {
 															type='button'
 															variant='ghost'
 															size='icon-sm'
-															aria-label={`Actions for ${user.username}`}
+															aria-label={tCommon("actionsFor", { name: user.username })}
 														>
 															<MoreHorizontal className='size-4' />
 														</Button>
@@ -193,7 +201,7 @@ export function AdminAccountsTable() {
 														<DropdownMenuItem
 															onSelect={() => setRoleTarget(user)}
 														>
-															Change role
+															{tCommon("changeRole")}
 														</DropdownMenuItem>
 													</DropdownMenuContent>
 												</DropdownMenu>

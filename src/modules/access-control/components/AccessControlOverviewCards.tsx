@@ -1,4 +1,7 @@
 import { KeySquare, ShieldCheck, UserCog } from "lucide-react";
+import { useTranslations } from "use-intl";
+
+import { useFormat } from "@/i18n/use-format";
 
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { useAdminUsers } from "@/modules/users/hooks";
@@ -7,6 +10,8 @@ import { StatCard } from "@/shared/components/StatCard";
 import { useAdminAccessRoles } from "../hooks";
 
 export function AccessControlOverviewCards() {
+	const t = useTranslations("accessControl.overview");
+	const format = useFormat();
 	const superAdmins = useAdminUsers({ page: 1, limit: 1, systemRole: "SUPER_ADMIN" });
 	const systemAdmins = useAdminUsers({ page: 1, limit: 1, systemRole: "SYSTEM_ADMIN" });
 	const access = useAdminAccess();
@@ -18,24 +23,36 @@ export function AccessControlOverviewCards() {
 
 	const cards = [
 		{
-			label: "Super admins",
-			value: superAdmins.data?.total.toLocaleString(),
+			id: "super",
+			label: t("superAdmins"),
+			value:
+				superAdmins.data === undefined
+					? undefined
+					: format.number(superAdmins.data.total),
 			isPending: superAdmins.isPending,
 			icon: ShieldCheck,
 			iconClassName: "bg-violet-50 text-violet-600",
 		},
 		{
-			label: "System admins",
-			value: systemAdmins.data?.total.toLocaleString(),
+			id: "system",
+			label: t("systemAdmins"),
+			value:
+				systemAdmins.data === undefined
+					? undefined
+					: format.number(systemAdmins.data.total),
 			isPending: systemAdmins.isPending,
 			icon: UserCog,
 			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
-			label: "Your permissions",
+			id: "permissions",
+			label: t("yourPermissions"),
 			value:
 				access.data && totalPermissions !== undefined
-					? `${access.data.permissions.length} / ${totalPermissions}`
+					? t("permissionRatio", {
+							own: access.data.permissions.length,
+							total: totalPermissions,
+						})
 					: undefined,
 			isPending: access.isPending || roles.isPending,
 			icon: KeySquare,
@@ -45,9 +62,9 @@ export function AccessControlOverviewCards() {
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-3'>
-			{cards.map(({ value, isPending, ...card }) => (
+			{cards.map(({ id, value, isPending, ...card }) => (
 				<StatCard
-					key={card.label}
+					key={id}
 					{...card}
 					value={value ?? "—"}
 					isLoading={isPending}

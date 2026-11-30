@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -7,6 +9,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 
 import { useUpdateAdminUserStatus } from "../hooks";
 import type { AdminUserSummary } from "../types";
@@ -25,26 +28,27 @@ function UserStatusForm({
 }) {
 	const mutation = useUpdateAdminUserStatus();
 	const willLock = user.isActive;
+	const t = useTranslations("users.statusDialog");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
 
 	return (
 		<>
 			<DialogHeader>
 				<DialogTitle>
-					{willLock ? "Lock account" : "Unlock account"}
+					{willLock ? t("lockTitle") : t("unlockTitle")}
 				</DialogTitle>
 
 				<DialogDescription>
 					{willLock
-						? `${user.username} will be signed out and cannot sign in until the account is unlocked.`
-						: `${user.username} will be able to sign in again.`}
+						? t("lockDescription", { name: user.username })
+						: t("unlockDescription", { name: user.username })}
 				</DialogDescription>
 			</DialogHeader>
 
 			{mutation.isError ? (
 				<p className='text-sm text-rose-600'>
-					{mutation.error instanceof Error
-						? mutation.error.message
-						: "Unable to update account status"}
+					{errorText(mutation.error, t("saveError"))}
 				</p>
 			) : null}
 
@@ -55,7 +59,7 @@ function UserStatusForm({
 					disabled={mutation.isPending}
 					onClick={onClose}
 				>
-					Cancel
+					{tCommon("cancel")}
 				</Button>
 
 				<Button
@@ -70,10 +74,10 @@ function UserStatusForm({
 					}
 				>
 					{mutation.isPending
-						? "Saving…"
+						? tCommon("saving")
 						: willLock
-							? "Lock account"
-							: "Unlock account"}
+							? t("lockTitle")
+							: t("unlockTitle")}
 				</Button>
 			</DialogFooter>
 		</>

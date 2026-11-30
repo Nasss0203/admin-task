@@ -1,6 +1,7 @@
 import { UserCheck, UserPlus, UserRoundX, Users } from "lucide-react";
+import { useTranslations } from "use-intl";
 
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 import {
 	useAdminDashboardOverview,
 	useAdminDashboardTrends,
@@ -8,6 +9,8 @@ import {
 import { StatCard } from "@/shared/components/StatCard";
 
 export function UsersOverviewCards() {
+	const t = useTranslations("users.overview");
+	const format = useFormat();
 	const { data, isPending, isError } = useAdminDashboardOverview();
 	const trends = useAdminDashboardTrends(30);
 	const newUsersLastWeek = trends.data?.byDay
@@ -16,19 +19,22 @@ export function UsersOverviewCards() {
 
 	const cards = [
 		{
-			label: "Total users",
+			id: "total",
+			label: t("totalUsers"),
 			value: data?.totalUsers,
 			icon: Users,
 			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
-			label: "Active",
+			id: "active",
+			label: t("active"),
 			value: data?.activeUsers,
 			icon: UserCheck,
 			iconClassName: "bg-emerald-50 text-emerald-600",
 		},
 		{
-			label: "Locked",
+			id: "locked",
+			label: t("locked"),
 			value: data?.inactiveUsers,
 			icon: UserRoundX,
 			iconClassName: "bg-rose-50 text-rose-600",
@@ -37,25 +43,25 @@ export function UsersOverviewCards() {
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{cards.map(({ value, ...card }) => (
+			{cards.map(({ id, value, ...card }) => (
 				<StatCard
-					key={card.label}
+					key={id}
 					{...card}
-					value={isError || value === undefined ? "—" : formatNumber(value)}
+					value={isError || value === undefined ? "—" : format.number(value)}
 					isLoading={isPending}
 				/>
 			))}
 			<StatCard
-				label='New in 30 days'
+				label={t("newIn30Days")}
 				value={
 					trends.isError || !trends.data
 						? "—"
-						: formatNumber(trends.data.totals.newUsers)
+						: format.number(trends.data.totals.newUsers)
 				}
 				detail={
 					newUsersLastWeek === undefined
 						? undefined
-						: `${formatNumber(newUsersLastWeek)} in the last 7 days`
+						: t("inLast7Days", { count: newUsersLastWeek })
 				}
 				icon={UserPlus}
 				iconClassName='bg-violet-50 text-violet-600'

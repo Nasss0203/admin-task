@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageHeader } from "@/shared/components/PageHeader";
 
@@ -6,20 +8,22 @@ import { AdminAccountsTable } from "../components/AdminAccountsTable";
 import { RolePermissionsGrid } from "../components/RolePermissionsGrid";
 
 export function AccessControlPage() {
+	const t = useTranslations("accessControl");
+
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Trust & system'
-				title='Access control'
-				description='Admin accounts and the permissions each system role grants.'
+				eyebrow={t("eyebrow")}
+				title={t("title")}
+				description={t("description")}
 			/>
 
 			<AccessControlOverviewCards />
 
 			<Tabs defaultValue='admins' className='gap-4'>
 				<TabsList>
-					<TabsTrigger value='admins'>Admin accounts</TabsTrigger>
-					<TabsTrigger value='roles'>Roles & permissions</TabsTrigger>
+					<TabsTrigger value='admins'>{t("tabs.admins")}</TabsTrigger>
+					<TabsTrigger value='roles'>{t("tabs.roles")}</TabsTrigger>
 				</TabsList>
 
 				<TabsContent value='admins'>

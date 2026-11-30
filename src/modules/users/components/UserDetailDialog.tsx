@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { LoaderCircle, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -12,11 +13,12 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 
 import { useAdminUser } from "../hooks";
-import { ROLE_LABELS } from "../utils/user-labels";
+import { useRoleLabel } from "../utils/use-role-label";
 import { UserWorkspacesSection } from "./UserWorkspacesSection";
 
 interface UserDetailDialogProps {
@@ -37,29 +39,32 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 	const open = userId !== null;
 	const userQuery = useAdminUser(userId);
 	const user = userQuery.data;
+	const t = useTranslations("users.detail");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const roleLabel = useRoleLabel();
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent className='max-h-[90vh] overflow-y-auto sm:max-w-md'>
 				<DialogHeader>
-					<DialogTitle>User details</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 
 					<DialogDescription>
-						Account information from the platform database.
+						{t("description")}
 					</DialogDescription>
 				</DialogHeader>
 
 				{userQuery.isPending ? (
 					<div className='flex min-h-48 items-center justify-center gap-2 text-sm text-muted-foreground'>
 						<LoaderCircle className='size-4 animate-spin' />
-						Loading user…
+						{t("loading")}
 					</div>
 				) : userQuery.isError || !user ? (
 					<div className='space-y-4 py-8 text-center'>
 						<p className='text-sm text-rose-600'>
-							{userQuery.error instanceof Error
-								? userQuery.error.message
-								: "Unable to load user"}
+							{errorText(userQuery.error, t("loadError"))}
 						</p>
 
 						<Button
@@ -67,7 +72,7 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 							variant='outline'
 							onClick={() => void userQuery.refetch()}
 						>
-							Try again
+							{tCommon("tryAgain")}
 						</Button>
 					</div>
 				) : (
@@ -93,32 +98,36 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 						</div>
 
 						<dl className='divide-y border-y text-sm'>
-							<DetailRow label='Role'>
+							<DetailRow label={t("role")}>
 								<Badge variant='secondary' className='font-normal'>
-									{ROLE_LABELS[user.systemRole]}
+									{roleLabel(user.systemRole)}
 								</Badge>
 							</DetailRow>
 
-							<DetailRow label='Status'>
+							<DetailRow label={t("status")}>
 								<StatusBadge
 									status={user.isActive ? "active" : "suspended"}
-									label={user.isActive ? "Active" : "Locked"}
+									label={
+										user.isActive
+											? tCommon("accountStatus.active")
+											: tCommon("accountStatus.locked")
+									}
 								/>
 							</DetailRow>
 
-							<DetailRow label='Email'>
-								{user.isEmailVerified ? "Verified" : "Not verified"}
+							<DetailRow label={t("email")}>
+								{user.isEmailVerified ? t("verified") : t("notVerified")}
 							</DetailRow>
 
-							<DetailRow label='Joined'>
-								{formatDateTime(user.createdAt)}
+							<DetailRow label={t("joined")}>
+								{format.dateTime(user.createdAt)}
 							</DetailRow>
 
-							<DetailRow label='Last updated'>
-								{formatDateTime(user.updatedAt)}
+							<DetailRow label={t("lastUpdated")}>
+								{format.dateTime(user.updatedAt)}
 							</DetailRow>
 
-							<DetailRow label='User ID'>
+							<DetailRow label={t("userId")}>
 								<span className='font-mono text-xs'>{user.id}</span>
 							</DetailRow>
 						</dl>
@@ -128,7 +137,7 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 						<Button asChild variant='outline' size='sm' className='w-full'>
 							<Link to={`/security/users/${user.id}`}>
 								<ShieldCheck className='size-4' />
-								Security
+								{t("security")}
 							</Link>
 						</Button>
 					</div>

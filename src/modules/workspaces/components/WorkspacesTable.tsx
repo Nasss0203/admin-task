@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { MoreHorizontal, Search, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { TablePagination } from "@/shared/components/TablePagination";
 
@@ -45,6 +47,10 @@ const COLUMN_COUNT = 5;
 
 export function WorkspacesTable() {
 	const navigate = useNavigate();
+	const t = useTranslations("workspaces.table");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 	const [page, setPage] = useState(1);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
@@ -79,16 +85,16 @@ export function WorkspacesTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>All workspaces</CardTitle>
+						<CardTitle>{t("title")}</CardTitle>
 
 						<CardDescription>
-							Workspaces, owners and members.
+							{t("description")}
 						</CardDescription>
 					</div>
 
 					{query.isFetching ? (
 						<span className='text-xs text-muted-foreground'>
-							Updating…
+							{tCommon("updating")}
 						</span>
 					) : null}
 				</div>
@@ -97,7 +103,7 @@ export function WorkspacesTable() {
 			<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center'>
 				<form
 					onSubmit={handleSearch}
-					className='flex max-w-md min-w-64 gap-2'
+					className='flex max-w-md min-w-64 gap-2 lg:min-w-80'
 				>
 					<div className='relative flex-1'>
 						<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
@@ -109,12 +115,12 @@ export function WorkspacesTable() {
 							}
 							maxLength={100}
 							className='pl-9'
-							placeholder='Search name, slug or owner...'
+							placeholder={t("searchPlaceholder")}
 						/>
 					</div>
 
 					<Button type='submit' variant='outline'>
-						Search
+						{tCommon("search")}
 					</Button>
 				</form>
 
@@ -125,28 +131,27 @@ export function WorkspacesTable() {
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-40' aria-label='Filter by status'>
+					<SelectTrigger className='w-40' aria-label={tCommon("filterByStatus")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value='ACTIVE'>Active</SelectItem>
-						<SelectItem value='TRASHED'>In trash</SelectItem>
-						<SelectItem value='ALL'>All</SelectItem>
+						<SelectItem value='ACTIVE'>{t("statusActive")}</SelectItem>
+						<SelectItem value='TRASHED'>{t("statusTrashed")}</SelectItem>
+						<SelectItem value='ALL'>{t("statusAll")}</SelectItem>
 					</SelectContent>
 				</Select>
 
 				{hasFilters ? (
 					<Button type='button' variant='ghost' onClick={clearFilters}>
 						<X className='size-4' />
-						Clear filters
+						{tCommon("clearFilters")}
 					</Button>
 				) : null}
 
 				{query.data ? (
 					<span className='text-sm text-muted-foreground lg:ml-auto'>
-						{query.data.total}{" "}
-						{query.data.total === 1 ? "workspace" : "workspaces"}
+						{t("count", { count: query.data.total })}
 					</span>
 				) : null}
 			</div>
@@ -155,10 +160,10 @@ export function WorkspacesTable() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-64 pl-6'>Workspace</TableHead>
-							<TableHead className='min-w-56'>Owner</TableHead>
-							<TableHead>Members</TableHead>
-							<TableHead className='min-w-40'>Created</TableHead>
+							<TableHead className='min-w-64 pl-6'>{t("workspace")}</TableHead>
+							<TableHead className='min-w-56'>{t("owner")}</TableHead>
+							<TableHead>{t("members")}</TableHead>
+							<TableHead className='min-w-40'>{t("created")}</TableHead>
 							<TableHead className='pr-6' />
 						</TableRow>
 					</TableHeader>
@@ -170,7 +175,7 @@ export function WorkspacesTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-muted-foreground'
 								>
-									Loading workspaces…
+									{t("loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
@@ -179,9 +184,7 @@ export function WorkspacesTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-rose-600'
 								>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load workspaces"}
+									{errorText(query.error, t("loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
@@ -190,7 +193,7 @@ export function WorkspacesTable() {
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-muted-foreground'
 								>
-									No workspaces found.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -214,7 +217,7 @@ export function WorkspacesTable() {
 														{workspace.name}
 													</p>
 													{workspace.deletedAt ? (
-														<StatusBadge status='warning' label='In trash' />
+														<StatusBadge status='warning' label={t("inTrash")} />
 													) : null}
 												</div>
 												<p className='mt-0.5 font-mono text-[11px] text-muted-foreground'>
@@ -242,11 +245,11 @@ export function WorkspacesTable() {
 									</TableCell>
 
 									<TableCell>
-										{workspace.memberCount.toLocaleString()}
+										{format.number(workspace.memberCount)}
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(workspace.createdAt)}
+										{format.dateTime(workspace.createdAt)}
 									</TableCell>
 
 									<TableCell
@@ -259,7 +262,7 @@ export function WorkspacesTable() {
 													type='button'
 													variant='ghost'
 													size='icon-sm'
-													aria-label={`Actions for ${workspace.name}`}
+													aria-label={tCommon("actionsFor", { name: workspace.name })}
 												>
 													<MoreHorizontal className='size-4' />
 												</Button>
@@ -271,7 +274,7 @@ export function WorkspacesTable() {
 														navigate(`/workspaces/${workspace.id}`)
 													}
 												>
-													View workspace
+													{t("view")}
 												</DropdownMenuItem>
 											</DropdownMenuContent>
 										</DropdownMenu>

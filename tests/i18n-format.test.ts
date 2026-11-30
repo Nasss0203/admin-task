@@ -79,3 +79,41 @@ test("chart days stay on the UTC date near midnight", () => {
 	assert.equal(local.utcDay("2026-01-01"), "Jan 1");
 	assert.equal(createFormatters("vi").utcDay("2026-11-30"), "30 thg 11");
 });
+
+test("formats percentages that are already 0–100", () => {
+	assert.equal(en.percent(99), "99%");
+	assert.equal(en.percent(99.04, 1), "99.0%");
+	assert.equal(vi.percent(99.04, 1), "99,0%");
+	assert.equal(en.percent(0), "0%");
+	assert.equal(en.percent(Number.NaN), "0%");
+	assert.equal(vi.fixed(12.345, 1), "12,3");
+	assert.equal(en.fixed(0, 1), "0.0");
+});
+
+test("formats byte sizes on 1024 boundaries", () => {
+	assert.equal(en.bytes(0), "0 B");
+	assert.equal(en.bytes(-5), "0 B");
+	assert.equal(en.bytes(Number.NaN), "0 B");
+	assert.equal(en.bytes(1023), "1,023 B");
+	assert.equal(vi.bytes(1023), "1.023 B");
+	assert.equal(en.bytes(1024), "1 KB");
+	assert.equal(en.bytes(1.5 * 1024 ** 3), "1.5 GB");
+	assert.equal(vi.bytes(1.5 * 1024 ** 3), "1,5 GB");
+	assert.equal(en.bytes(2 * 1024 ** 5), "2,048 TB");
+});
+
+test("formats megabytes and switches to GB at 1024 MB", () => {
+	assert.equal(en.megabytes(0), "0.0 MB");
+	assert.equal(en.megabytes(1023.9), "1,023.9 MB");
+	assert.equal(en.megabytes(1024), "1.0 GB");
+	assert.equal(vi.megabytes(1536), "1,5 GB");
+});
+
+test("formats the long date and the time of day", () => {
+	const noon = new Date("2026-11-30T12:00:00Z");
+	assert.equal(en.longDate(noon), "Monday, November 30");
+	assert.equal(vi.longDate(noon), "Thứ Hai, 30 tháng 11");
+	assert.equal(plainSpaces(en.time(Date.parse("2026-11-30T09:05:00Z"))), "09:05 AM");
+	assert.equal(vi.time(Date.parse("2026-11-30T21:05:00Z")), "21:05");
+	assert.equal(en.time(0), EMPTY_VALUE);
+});

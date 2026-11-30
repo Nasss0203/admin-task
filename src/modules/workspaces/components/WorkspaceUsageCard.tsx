@@ -1,37 +1,31 @@
+import { useTranslations } from "use-intl";
+
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { formatDateRange } from "@/modules/billing/utils/billing-formatters";
+import { codeLabel } from "@/i18n/code-label";
+import type { Formatters } from "@/i18n/format";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 
 import { useAdminWorkspaceUsage } from "../hooks";
 import type { AdminWorkspaceUsage, AdminWorkspaceUsageFeature } from "../types";
 
-const METER_LABELS: Record<string, string> = {
-	MAX_MEMBERS: "Members",
-	MAX_TEAMSPACES: "Teamspaces",
-	MAX_STORAGE_MB: "Storage",
-	AI_REQUESTS_MONTHLY: "AI requests",
-};
+const METER_CODES = [
+	"MAX_MEMBERS",
+	"MAX_TEAMSPACES",
+	"MAX_STORAGE_MB",
+	"AI_REQUESTS_MONTHLY",
+] as const;
 
-const METER_HINTS: Record<string, string> = {
-	MAX_MEMBERS: "Includes pending invites",
-	AI_REQUESTS_MONTHLY: "This period",
-};
+const METER_HINT_CODES = ["MAX_MEMBERS", "AI_REQUESTS_MONTHLY"] as const;
 
-const METER_ORDER = Object.keys(METER_LABELS);
+const METER_ORDER: readonly string[] = METER_CODES;
 
-function formatMegabytes(megabytes: number): string {
-	if (megabytes >= 1024) {
-		return `${(megabytes / 1024).toFixed(1)} GB`;
-	}
-
-	return `${megabytes.toFixed(1)} MB`;
-}
-
-function formatAmount(code: string, value: number): string {
+function formatAmount(format: Formatters, code: string, value: number): string {
 	return code === "MAX_STORAGE_MB"
-		? formatMegabytes(value)
-		: value.toLocaleString();
+		? format.megabytes(value)
+		: format.number(value);
 }
 
 function progressColor(percent: number): string {
@@ -47,7 +41,20 @@ function progressColor(percent: number): string {
 }
 
 function Meter({ feature }: { feature: AdminWorkspaceUsageFeature }) {
-	const label = METER_LABELS[feature.code] ?? feature.name;
+	const t = useTranslations("workspaces.usage");
+	const format = useFormat();
+	const label = codeLabel(
+		METER_CODES,
+		feature.code,
+		(code) => t(`meters.${code}`),
+		feature.name,
+	);
+	const hint = codeLabel(
+		METER_HINT_CODES,
+		feature.code,
+		(code) => t(`hints.${code}`),
+		"",
+	);
 	const limit = Number(feature.limit);
 	const usage = feature.usage ?? 0;
 	const percent = limit > 0 ? Math.round((usage / limit) * 100) : 100;
@@ -57,42 +64,46 @@ function Meter({ feature }: { feature: AdminWorkspaceUsageFeature }) {
 			<p className='text-xs text-muted-foreground'>{label}</p>
 			<p className='mt-1 text-sm'>
 				<span className='font-semibold'>
-					{formatAmount(feature.code, usage)}
+					{formatAmount(format, feature.code, usage)}
 				</span>
 				<span className='text-muted-foreground'>
 					{" "}
-					/ {formatAmount(feature.code, limit)}
+					/ {formatAmount(format, feature.code, limit)}
 				</span>
 			</p>
 			<Progress
 				value={Math.min(percent, 100)}
 				className={`mt-2 ${progressColor(percent)}`}
-				aria-label={`${label} used of plan limit`}
+				aria-label={t("usedOfLimit", { label })}
 			/>
-			{METER_HINTS[feature.code] ? (
+			{hint ? (
 				<p className='mt-1 text-[11px] text-muted-foreground'>
-					{METER_HINTS[feature.code]}
+					{hint}
 				</p>
 			) : null}
 		</div>
 	);
 }
 
-function planSummary(usage: AdminWorkspaceUsage): string {
+function planSummary(
+	usage: AdminWorkspaceUsage,
+	t: ReturnType<typeof useTranslations<"workspaces.usage">>,
+	format: Formatters,
+): string {
 	const publicPage = usage.features.find(
 		(feature) => feature.code === "PUBLIC_PAGE",
 	);
 	const parts = [
 		usage.periodStart && usage.periodEnd
-			? formatDateRange(usage.periodStart, usage.periodEnd)
-			: "No billing period",
+			? format.dateRange(usage.periodStart, usage.periodEnd)
+			: t("noPeriod"),
 	];
 
 	if (publicPage) {
 		parts.push(
 			publicPage.limit === true
-				? "Public pages allowed"
-				: "Public pages not allowed",
+				? t("publicPagesAllowed")
+				: t("publicPagesNotAllowed"),
 		);
 	}
 
@@ -101,6 +112,9 @@ function planSummary(usage: AdminWorkspaceUsage): string {
 
 export function WorkspaceUsageCard({ workspaceId }: { workspaceId: string }) {
 	const query = useAdminWorkspaceUsage(workspaceId);
+	const t = useTranslations("workspaces.usage");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 
 	const meters = (query.data?.features ?? [])
 		.filter(
@@ -117,19 +131,17 @@ export function WorkspaceUsageCard({ workspaceId }: { workspaceId: string }) {
 		<Card className='py-0 shadow-none'>
 			<CardContent className='space-y-4 p-5'>
 				{query.isPending ? (
-					<p className='text-sm text-muted-foreground'>Loading usage…</p>
+					<p className='text-sm text-muted-foreground'>{t("loading")}</p>
 				) : query.isError ? (
 					<p className='text-sm text-rose-600'>
-						{query.error instanceof Error
-							? query.error.message
-							: "Unable to load usage"}
+						{errorText(query.error, t("loadError"))}
 					</p>
 				) : (
 					<>
 						<div className='flex flex-wrap items-center gap-2 text-sm'>
 							<Badge>{query.data.plan.name}</Badge>
 							<span className='text-muted-foreground'>
-								{planSummary(query.data)}
+								{planSummary(query.data, t, format)}
 							</span>
 						</div>
 

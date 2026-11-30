@@ -1,7 +1,22 @@
 {
 	"common": {
 		"close": "Close",
-		"tryAgain": "Try again"
+		"tryAgain": "Try again",
+		"cancel": "Cancel",
+		"search": "Search",
+		"clearFilters": "Clear filters",
+		"updating": "Updating…",
+		"saving": "Saving…",
+		"loading": "Loading…",
+		"filterByStatus": "Filter by status",
+		"filterByRole": "Filter by role",
+		"actionsFor": "Actions for {name}",
+		"changeRole": "Change role",
+		"platform": "Platform",
+		"accountStatus": {
+			"active": "Active",
+			"locked": "Locked"
+		}
 	},
 	"localeSwitcher": {
 		"label": "Language"
@@ -86,5 +101,292 @@
 		"chartLabel": "{title}, last {days, plural, one {# day} other {# days}} (UTC)",
 		"utcDay": "{day} (UTC)",
 		"loadFailed": "Unable to load the chart"
+	},
+	"dashboard": {
+		"title": "Admin dashboard",
+		"descriptionLoading": "Loading the latest Taskmanly platform statistics.",
+		"descriptionError": "Overview of the Taskmanly platform.",
+		"description": "Overview of users, workspaces, content, and storage across the Taskmanly platform.",
+		"loadingMetrics": "Loading dashboard metrics",
+		"loadErrorTitle": "Unable to load dashboard",
+		"loadError": "Unable to load dashboard data.",
+		"updated": "Updated {time}",
+		"updatedUnknown": "Updated Unknown",
+		"refresh": "Refresh",
+		"refreshing": "Refreshing...",
+		"keyMetrics": "Key metrics",
+		"stats": {
+			"totalUsers": "Total users",
+			"activeRate": "{rate} active accounts",
+			"workspaces": "Workspaces",
+			"teamspacesInside": "{count, plural, one {# teamspace inside} other {# teamspaces inside}}",
+			"pages": "Pages",
+			"pagesPerWorkspace": "~{value} per workspace",
+			"storageUsed": "Storage used",
+			"filesUploaded": "{count, plural, one {# file uploaded} other {# files uploaded}}"
+		},
+		"accounts": {
+			"title": "User accounts",
+			"description": "Access status of registered accounts.",
+			"totalLabel": "accounts",
+			"active": "Active",
+			"inactive": "Inactive"
+		},
+		"workspaces": {
+			"title": "Workspaces",
+			"description": "Active versus archived workspaces.",
+			"totalLabel": "workspaces",
+			"active": "Active",
+			"archived": "Archived",
+			"teamspaces": "Teamspaces"
+		},
+		"segmentShare": "{label}: {percent}",
+		"content": {
+			"title": "Content & storage",
+			"description": "What users have created and uploaded.",
+			"pages": "Pages",
+			"pagesHint": "Created across the platform",
+			"attachments": "Attachments",
+			"attachmentsHint": "Files uploaded",
+			"storage": "Storage",
+			"storageHint": "Avg. {size} per file"
+		},
+		"trend": {
+			"title": "Platform growth",
+			"description": "New users and workspaces (left axis) and new pages (right axis) per day, UTC. Deleted users and pages are not counted.",
+			"newUsers": "New users",
+			"newWorkspaces": "New workspaces",
+			"newPages": "New pages",
+			"summary": "{users, plural, one {# new user} other {# new users}} · {workspaces, plural, one {# new workspace} other {# new workspaces}} · {pages, plural, one {# new page} other {# new pages}} in the last {days, plural, one {# day} other {# days}}"
+		}
+	},
+	"users": {
+		"title": "Users",
+		"description": "Accounts, system roles and status across the platform.",
+		"roles": {
+			"USER": "User",
+			"SYSTEM_ADMIN": "System admin",
+			"SUPER_ADMIN": "Super admin"
+		},
+		"overview": {
+			"totalUsers": "Total users",
+			"active": "Active",
+			"locked": "Locked",
+			"newIn30Days": "New in 30 days",
+			"inLast7Days": "{count, number} in the last 7 days"
+		},
+		"table": {
+			"title": "All users",
+			"description": "Accounts, system roles and status.",
+			"searchPlaceholder": "Search email or username...",
+			"allStatuses": "All statuses",
+			"allRoles": "All roles",
+			"count": "{count, plural, one {# user} other {# users}}",
+			"user": "User",
+			"role": "Role",
+			"status": "Status",
+			"joined": "Joined",
+			"loading": "Loading users…",
+			"loadError": "Unable to load users",
+			"empty": "No users found.",
+			"unverified": "Unverified",
+			"viewDetails": "View details",
+			"lockAccount": "Lock account",
+			"unlockAccount": "Unlock account"
+		},
+		"detail": {
+			"title": "User details",
+			"description": "Account information from the platform database.",
+			"loading": "Loading user…",
+			"loadError": "Unable to load user",
+			"role": "Role",
+			"status": "Status",
+			"email": "Email",
+			"verified": "Verified",
+			"notVerified": "Not verified",
+			"joined": "Joined",
+			"lastUpdated": "Last updated",
+			"userId": "User ID",
+			"security": "Security"
+		},
+		"workspaces": {
+			"title": "Workspaces",
+			"showing": "Showing {shown, number} of {total, number}",
+			"total": "{total, number} total",
+			"loadError": "Unable to load workspaces",
+			"empty": "Not a member of any workspace",
+			"joinedOn": "Joined {date}",
+			"lastOpenedOn": "Last opened {date}",
+			"neverOpened": "Never opened",
+			"guest": "Guest",
+			"owner": "Owner",
+			"member": "Member",
+			"inTrash": "In trash"
+		},
+		"roleDialog": {
+			"title": "Change system role",
+			"current": "{name} is currently {role}.",
+			"roleLabel": "System role",
+			"saveError": "Unable to update system role",
+			"save": "Save role"
+		},
+		"statusDialog": {
+			"lockTitle": "Lock account",
+			"unlockTitle": "Unlock account",
+			"lockDescription": "{name} will be signed out and cannot sign in until the account is unlocked.",
+			"unlockDescription": "{name} will be able to sign in again.",
+			"saveError": "Unable to update account status"
+		}
+	},
+	"workspaces": {
+		"title": "Workspaces",
+		"description": "Workspaces, owners and membership across the platform.",
+		"overview": {
+			"active": "Active workspaces",
+			"inTrash": "In trash",
+			"teamspaces": "Teamspaces",
+			"pages": "Pages"
+		},
+		"table": {
+			"title": "All workspaces",
+			"description": "Workspaces, owners and members.",
+			"searchPlaceholder": "Search name, slug or owner...",
+			"statusActive": "Active",
+			"statusTrashed": "In trash",
+			"statusAll": "All",
+			"count": "{count, plural, one {# workspace} other {# workspaces}}",
+			"workspace": "Workspace",
+			"owner": "Owner",
+			"members": "Members",
+			"created": "Created",
+			"loading": "Loading workspaces…",
+			"loadError": "Unable to load workspaces",
+			"empty": "No workspaces found.",
+			"inTrash": "In trash",
+			"view": "View workspace"
+		},
+		"detail": {
+			"back": "All workspaces",
+			"loading": "Loading workspace…",
+			"notFound": "Workspace not found",
+			"loadError": "Unable to load workspace",
+			"wrongLink": "The link may be wrong.",
+			"tryAgain": "Please try again.",
+			"owner": "Owner {name} ({email})",
+			"noOwner": "No owner",
+			"createdBy": "Created by {id}",
+			"createdOn": "Created {date}",
+			"inTrashSince": "In trash since {date}",
+			"inTrashSinceBy": "In trash since {date} by {name} ({email})",
+			"viewActivity": "View activity"
+		},
+		"usage": {
+			"loading": "Loading usage…",
+			"loadError": "Unable to load usage",
+			"noPeriod": "No billing period",
+			"publicPagesAllowed": "Public pages allowed",
+			"publicPagesNotAllowed": "Public pages not allowed",
+			"usedOfLimit": "{label} used of plan limit",
+			"meters": {
+				"MAX_MEMBERS": "Members",
+				"MAX_TEAMSPACES": "Teamspaces",
+				"MAX_STORAGE_MB": "Storage",
+				"AI_REQUESTS_MONTHLY": "AI requests"
+			},
+			"hints": {
+				"MAX_MEMBERS": "Includes pending invites",
+				"AI_REQUESTS_MONTHLY": "This period"
+			}
+		},
+		"tabs": {
+			"members": "Members ({count, number})",
+			"teamspaces": "Teamspaces ({count, number})",
+			"pages": "Pages",
+			"loadError": "Unable to load data",
+			"memberCount": "{count, plural, one {# member} other {# members}}",
+			"teamspaceCount": "{count, plural, one {# teamspace} other {# teamspaces}}",
+			"pageCount": "{count, plural, one {# page} other {# pages}}",
+			"memberSearch": "Search email or username...",
+			"member": "Member",
+			"role": "Role",
+			"account": "Account",
+			"joined": "Joined",
+			"lastOpened": "Last opened",
+			"membersEmpty": "No members found.",
+			"owner": "Owner",
+			"memberRole": "Member",
+			"teamspaceSearch": "Search teamspace name...",
+			"teamspace": "Teamspace",
+			"visibility": "Visibility",
+			"membersColumn": "Members",
+			"pagesColumn": "Pages",
+			"created": "Created",
+			"teamspacesEmpty": "This workspace has no teamspaces.",
+			"visibilities": {
+				"OPEN": "Open",
+				"CLOSED": "Closed",
+				"PRIVATE": "Private"
+			},
+			"pageSearch": "Search page title...",
+			"filterByTeamspace": "Filter by teamspace",
+			"allTeamspaces": "All teamspaces",
+			"page": "Page",
+			"updated": "Updated",
+			"pagesEmpty": "No pages found.",
+			"untitled": "Untitled",
+			"subPage": "Sub-page",
+			"noTeamspace": "No teamspace"
+		}
+	},
+	"accessControl": {
+		"eyebrow": "Trust & system",
+		"title": "Access control",
+		"description": "Admin accounts and the permissions each system role grants.",
+		"tabs": {
+			"admins": "Admin accounts",
+			"roles": "Roles & permissions"
+		},
+		"overview": {
+			"superAdmins": "Super admins",
+			"systemAdmins": "System admins",
+			"yourPermissions": "Your permissions",
+			"permissionRatio": "{own, number} / {total, number}"
+		},
+		"admins": {
+			"title": "Admin accounts",
+			"description": "Accounts with a system admin role.",
+			"superAdmins": "Super admins",
+			"systemAdmins": "System admins",
+			"admin": "Admin",
+			"account": "Account",
+			"created": "Created",
+			"loading": "Loading admins…",
+			"loadError": "Unable to load admins",
+			"empty": "No admins with this role.",
+			"you": "You"
+		},
+		"roles": {
+			"loading": "Loading roles…",
+			"loadError": "Unable to load roles",
+			"yourRole": "Your role",
+			"permissionCount": "{count, plural, one {# permission} other {# permissions}}",
+			"granted": "You have this permission",
+			"notGranted": "You do not have this permission",
+			"areas": {
+				"access": "Access",
+				"ai": "AI",
+				"audit": "Audit",
+				"billing": "Billing",
+				"dashboard": "Dashboard",
+				"jobs": "Jobs",
+				"notifications": "Notifications",
+				"sessions": "Sessions",
+				"sites": "Sites",
+				"template-categories": "Template categories",
+				"templates": "Templates",
+				"users": "Users",
+				"workspaces": "Workspaces"
+			}
+		}
 	}
 }

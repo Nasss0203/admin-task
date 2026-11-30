@@ -85,7 +85,7 @@ export function TrendChartCard({
 					value={String(days)}
 					onValueChange={(value) => onDaysChange(Number(value) as TrendPeriodDays)}
 				>
-					<SelectTrigger className='w-36' aria-label={t("period")}>
+					<SelectTrigger className='w-40' aria-label={t("period")}>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>

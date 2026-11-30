@@ -1,33 +1,41 @@
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useTranslations } from "use-intl";
+
+import { useFormat } from "@/i18n/use-format";
 import { TrendChartCard, type TrendSeries } from "@/shared/components/TrendChartCard";
 import { useTrendPeriod } from "@/shared/hooks/use-trend-period";
 
 import { useAdminDashboardTrends } from "../hooks";
 
-const SERIES: TrendSeries[] = [
-	{ key: "newUsers", label: "New users", color: "#3b82f6", type: "bar", format: formatNumber },
-	{ key: "newWorkspaces", label: "New workspaces", color: "#8b5cf6", type: "bar", format: formatNumber },
-	{ key: "newPages", label: "New pages", color: "#10b981", type: "line", axis: "right", format: formatNumber },
-];
-
 export function DashboardTrendCard() {
+	const t = useTranslations("dashboard.trend");
+	const format = useFormat();
+	const series: TrendSeries[] = [
+		{ key: "newUsers", label: t("newUsers"), color: "#3b82f6", type: "bar", format: format.number },
+		{ key: "newWorkspaces", label: t("newWorkspaces"), color: "#8b5cf6", type: "bar", format: format.number },
+		{ key: "newPages", label: t("newPages"), color: "#10b981", type: "line", axis: "right", format: format.number },
+	];
 	const { days, setDays } = useTrendPeriod();
 	const trends = useAdminDashboardTrends(days);
 	const totals = trends.data?.totals;
 
 	return (
 		<TrendChartCard
-			title='Platform growth'
-			description='New users and workspaces (left axis) and new pages (right axis) per day, UTC. Deleted users and pages are not counted.'
+			title={t("title")}
+			description={t("description")}
 			data={trends.data?.byDay}
-			series={SERIES}
+			series={series}
 			days={days}
 			onDaysChange={setDays}
 			isLoading={trends.isFetching}
 			error={trends.error}
 			summary={
 				totals
-					? `${formatNumber(totals.newUsers)} new users · ${formatNumber(totals.newWorkspaces)} new workspaces · ${formatNumber(totals.newPages)} new pages in the last ${days} days`
+					? t("summary", {
+							users: totals.newUsers,
+							workspaces: totals.newWorkspaces,
+							pages: totals.newPages,
+							days,
+						})
 					: null
 			}
 		/>

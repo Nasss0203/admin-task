@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import {
 	Archive,
 	Building2,
@@ -15,36 +16,14 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { cn } from "@/lib/utils";
 import { useAdminDashboardOverview } from "@/modules/dashboard/hooks";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { StatCard } from "@/shared/components/StatCard";
 
 import { DashboardTrendCard } from "../components/DashboardTrendCard";
-
-const numberFormatter = new Intl.NumberFormat("en-US");
-
-function formatNumber(value: number): string {
-	return numberFormatter.format(value);
-}
-
-function formatBytes(bytes: number): string {
-	if (!Number.isFinite(bytes) || bytes <= 0) {
-		return "0 B";
-	}
-
-	const units = ["B", "KB", "MB", "GB", "TB"];
-	const unitIndex = Math.min(
-		Math.floor(Math.log(bytes) / Math.log(1024)),
-		units.length - 1,
-	);
-
-	const convertedValue = bytes / 1024 ** unitIndex;
-
-	return `${convertedValue.toLocaleString("en-US", {
-		maximumFractionDigits: unitIndex === 0 ? 0 : 2,
-	})} ${units[unitIndex]}`;
-}
 
 function percentOf(part: number, total: number): number {
 	return total > 0 ? (part / total) * 100 : 0;
@@ -79,6 +58,7 @@ function IconBadge({ icon: Icon, tone, className }: { icon: LucideIcon; tone: To
 }
 
 type Segment = {
+	id: string;
 	label: string;
 	value: number;
 	tone: Tone;
@@ -95,6 +75,9 @@ type BreakdownPanelProps = {
 };
 
 function BreakdownPanel({ title, description, total, totalLabel, segments, footer }: BreakdownPanelProps) {
+	const t = useTranslations("dashboard");
+	const format = useFormat();
+
 	return (
 		<Card className='gap-0 py-0 shadow-xs'>
 			<div className='flex items-start justify-between gap-4 border-b px-5 py-4'>
@@ -103,7 +86,7 @@ function BreakdownPanel({ title, description, total, totalLabel, segments, foote
 					<p className='mt-0.5 text-xs text-muted-foreground'>{description}</p>
 				</div>
 				<div className='text-right'>
-					<p className='text-xl font-semibold tabular-nums'>{formatNumber(total)}</p>
+					<p className='text-xl font-semibold tabular-nums'>{format.number(total)}</p>
 					<p className='text-[11px] text-muted-foreground'>{totalLabel}</p>
 				</div>
 			</div>
@@ -113,12 +96,17 @@ function BreakdownPanel({ title, description, total, totalLabel, segments, foote
 					className='flex h-2.5 w-full overflow-hidden rounded-full bg-muted'
 					role='img'
 					aria-label={segments
-						.map((s) => `${s.label}: ${percentOf(s.value, total).toFixed(1)}%`)
+						.map((s) =>
+							t("segmentShare", {
+								label: s.label,
+								percent: format.percent(percentOf(s.value, total), 1),
+							}),
+						)
 						.join(", ")}
 				>
 					{segments.map((segment) => (
 						<div
-							key={segment.label}
+							key={segment.id}
 							className={cn("h-full transition-[width] duration-500", toneClassNames[segment.tone].bar)}
 							style={{ width: `${percentOf(segment.value, total)}%` }}
 						/>
@@ -126,14 +114,14 @@ function BreakdownPanel({ title, description, total, totalLabel, segments, foote
 				</div>
 
 				<ul className='space-y-3'>
-					{segments.map(({ label, value, tone, icon: Icon }) => (
-						<li key={label} className='flex items-center gap-3'>
+					{segments.map(({ id, label, value, tone, icon: Icon }) => (
+						<li key={id} className='flex items-center gap-3'>
 							<span className={cn("size-2 rounded-full", toneClassNames[tone].dot)} />
 							<Icon className='size-4 text-muted-foreground' />
 							<span className='text-sm'>{label}</span>
-							<span className='ml-auto text-sm font-medium tabular-nums'>{formatNumber(value)}</span>
+							<span className='ml-auto text-sm font-medium tabular-nums'>{format.number(value)}</span>
 							<span className='w-14 text-right text-xs text-muted-foreground tabular-nums'>
-								{percentOf(value, total).toFixed(1)}%
+								{format.percent(percentOf(value, total), 1)}
 							</span>
 						</li>
 					))}
@@ -167,8 +155,10 @@ function StatRow({ icon, tone, label, value, hint }: StatRowProps) {
 }
 
 function DashboardLoadingState() {
+	const t = useTranslations("dashboard");
+
 	return (
-		<div className='space-y-6' aria-label='Loading dashboard metrics'>
+		<div className='space-y-6' aria-label={t("loadingMetrics")}>
 			<section className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
 				{Array.from({ length: 4 }).map((_, index) => (
 					<Card key={index} className='py-0 shadow-xs'>
@@ -211,20 +201,20 @@ export function DashboardPage() {
 		dataUpdatedAt,
 		refetch,
 	} = useAdminDashboardOverview();
+	const t = useTranslations("dashboard");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 
-	const currentDate = new Intl.DateTimeFormat("en-US", {
-		weekday: "long",
-		month: "long",
-		day: "numeric",
-	}).format(new Date());
+	const currentDate = format.longDate(new Date());
 
 	if (isPending) {
 		return (
 			<div className='space-y-6'>
 				<PageHeader
 					eyebrow={currentDate}
-					title='Admin dashboard'
-					description='Loading the latest Taskmanly platform statistics.'
+					title={t("title")}
+					description={t("descriptionLoading")}
 				/>
 
 				<DashboardLoadingState />
@@ -233,17 +223,14 @@ export function DashboardPage() {
 	}
 
 	if (isError || !data) {
-		const errorMessage =
-			error instanceof Error
-				? error.message
-				: "Unable to load dashboard data.";
+		const errorMessage = errorText(error, t("loadError"));
 
 		return (
 			<div className='space-y-6'>
 				<PageHeader
 					eyebrow={currentDate}
-					title='Admin dashboard'
-					description='Overview of the Taskmanly platform.'
+					title={t("title")}
+					description={t("descriptionError")}
 				/>
 
 				<Card className='items-center border-destructive/30 px-6 py-10 text-center shadow-xs'>
@@ -251,12 +238,12 @@ export function DashboardPage() {
 						<RefreshCw className='size-5' />
 					</div>
 					<div>
-						<p className='text-base font-semibold'>Unable to load dashboard</p>
+						<p className='text-base font-semibold'>{t("loadErrorTitle")}</p>
 						<p className='mt-1 text-sm text-muted-foreground'>{errorMessage}</p>
 					</div>
 					<Button variant='outline' onClick={() => void refetch()}>
 						<RefreshCw className='size-4' />
-						Try again
+						{tCommon("tryAgain")}
 					</Button>
 				</Card>
 			</div>
@@ -271,18 +258,15 @@ export function DashboardPage() {
 		data.totalWorkspaces > 0 ? data.totalPages / data.totalWorkspaces : 0;
 
 	const lastUpdated = dataUpdatedAt
-		? new Date(dataUpdatedAt).toLocaleTimeString("en-US", {
-				hour: "2-digit",
-				minute: "2-digit",
-			})
-		: "Unknown";
+		? t("updated", { time: format.time(dataUpdatedAt) })
+		: t("updatedUnknown");
 
 	return (
 		<div className='space-y-6'>
 			<PageHeader
 				eyebrow={currentDate}
-				title='Admin dashboard'
-				description='Overview of users, workspaces, content, and storage across the Taskmanly platform.'
+				title={t("title")}
+				description={t("description")}
 				actions={
 					<>
 						<span className='hidden items-center gap-1.5 text-xs text-muted-foreground sm:inline-flex'>
@@ -290,7 +274,7 @@ export function DashboardPage() {
 								<span className='absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60' />
 								<span className='relative inline-flex size-2 rounded-full bg-emerald-500' />
 							</span>
-							Updated {lastUpdated}
+							{lastUpdated}
 						</span>
 						<Button
 							variant='outline'
@@ -298,7 +282,7 @@ export function DashboardPage() {
 							onClick={() => void refetch()}
 						>
 							<RefreshCw className={cn("size-4", isFetching && "animate-spin")} />
-							{isFetching ? "Refreshing..." : "Refresh"}
+							{isFetching ? t("refreshing") : t("refresh")}
 						</Button>
 					</>
 				}
@@ -306,33 +290,33 @@ export function DashboardPage() {
 
 			<section
 				className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'
-				aria-label='Key metrics'
+				aria-label={t("keyMetrics")}
 			>
 				<StatCard
-					label='Total users'
-					value={formatNumber(data.totalUsers)}
-					detail={`${activeUserRate.toFixed(0)}% active accounts`}
+					label={t("stats.totalUsers")}
+					value={format.number(data.totalUsers)}
+					detail={t("stats.activeRate", { rate: format.percent(activeUserRate) })}
 					icon={Users}
 					iconClassName='bg-blue-50 text-blue-600'
 				/>
 				<StatCard
-					label='Workspaces'
-					value={formatNumber(data.totalWorkspaces)}
-					detail={`${formatNumber(data.totalTeamspaces)} teamspaces inside`}
+					label={t("stats.workspaces")}
+					value={format.number(data.totalWorkspaces)}
+					detail={t("stats.teamspacesInside", { count: data.totalTeamspaces })}
 					icon={Building2}
 					iconClassName='bg-violet-50 text-violet-600'
 				/>
 				<StatCard
-					label='Pages'
-					value={formatNumber(data.totalPages)}
-					detail={`~${pagesPerWorkspace.toFixed(1)} per workspace`}
+					label={t("stats.pages")}
+					value={format.number(data.totalPages)}
+					detail={t("stats.pagesPerWorkspace", { value: format.fixed(pagesPerWorkspace, 1) })}
 					icon={FileText}
 					iconClassName='bg-indigo-50 text-indigo-600'
 				/>
 				<StatCard
-					label='Storage used'
-					value={formatBytes(data.storageBytes)}
-					detail={`${formatNumber(data.totalAttachments)} files uploaded`}
+					label={t("stats.storageUsed")}
+					value={format.bytes(data.storageBytes)}
+					detail={t("stats.filesUploaded", { count: data.totalAttachments })}
 					icon={HardDrive}
 					iconClassName='bg-orange-50 text-orange-600'
 				/>
@@ -340,31 +324,31 @@ export function DashboardPage() {
 
 			<section className='grid gap-4 lg:grid-cols-3'>
 				<BreakdownPanel
-					title='User accounts'
-					description='Access status of registered accounts.'
+					title={t("accounts.title")}
+					description={t("accounts.description")}
 					total={data.totalUsers}
-					totalLabel='accounts'
+					totalLabel={t("accounts.totalLabel")}
 					segments={[
-						{ label: "Active", value: data.activeUsers, tone: "emerald", icon: UserCheck },
-						{ label: "Inactive", value: data.inactiveUsers, tone: "rose", icon: UserX },
+						{ id: "active", label: t("accounts.active"), value: data.activeUsers, tone: "emerald", icon: UserCheck },
+						{ id: "inactive", label: t("accounts.inactive"), value: data.inactiveUsers, tone: "rose", icon: UserX },
 					]}
 				/>
 
 				<BreakdownPanel
-					title='Workspaces'
-					description='Active versus archived workspaces.'
+					title={t("workspaces.title")}
+					description={t("workspaces.description")}
 					total={data.totalWorkspaces}
-					totalLabel='workspaces'
+					totalLabel={t("workspaces.totalLabel")}
 					segments={[
-						{ label: "Active", value: activeWorkspaces, tone: "violet", icon: Building2 },
-						{ label: "Archived", value: data.archivedWorkspaces, tone: "amber", icon: Archive },
+						{ id: "active", label: t("workspaces.active"), value: activeWorkspaces, tone: "violet", icon: Building2 },
+						{ id: "archived", label: t("workspaces.archived"), value: data.archivedWorkspaces, tone: "amber", icon: Archive },
 					]}
 					footer={
 						<div className='flex items-center gap-3'>
 							<Layers3 className='size-4 text-cyan-600' />
-							<span className='text-sm'>Teamspaces</span>
+							<span className='text-sm'>{t("workspaces.teamspaces")}</span>
 							<span className='ml-auto text-sm font-medium tabular-nums'>
-								{formatNumber(data.totalTeamspaces)}
+								{format.number(data.totalTeamspaces)}
 							</span>
 						</div>
 					}
@@ -372,9 +356,9 @@ export function DashboardPage() {
 
 				<Card className='gap-0 py-0 shadow-xs'>
 					<div className='border-b px-5 py-4'>
-						<h2 className='text-sm font-semibold'>Content &amp; storage</h2>
+						<h2 className='text-sm font-semibold'>{t("content.title")}</h2>
 						<p className='mt-0.5 text-xs text-muted-foreground'>
-							What users have created and uploaded.
+							{t("content.description")}
 						</p>
 					</div>
 					<CardContent className='p-5'>
@@ -382,23 +366,23 @@ export function DashboardPage() {
 							<StatRow
 								icon={FileText}
 								tone='indigo'
-								label='Pages'
-								hint='Created across the platform'
-								value={formatNumber(data.totalPages)}
+								label={t("content.pages")}
+								hint={t("content.pagesHint")}
+								value={format.number(data.totalPages)}
 							/>
 							<StatRow
 								icon={Paperclip}
 								tone='orange'
-								label='Attachments'
-								hint='Files uploaded'
-								value={formatNumber(data.totalAttachments)}
+								label={t("content.attachments")}
+								hint={t("content.attachmentsHint")}
+								value={format.number(data.totalAttachments)}
 							/>
 							<StatRow
 								icon={HardDrive}
 								tone='slate'
-								label='Storage'
-								hint={`Avg. ${formatBytes(averageAttachmentSize)} per file`}
-								value={formatBytes(data.storageBytes)}
+								label={t("content.storage")}
+								hint={t("content.storageHint", { size: format.bytes(averageAttachmentSize) })}
+								value={format.bytes(data.storageBytes)}
 							/>
 						</ul>
 					</CardContent>

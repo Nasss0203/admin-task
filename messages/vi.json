@@ -1,7 +1,22 @@
 {
 	"common": {
 		"close": "Đóng",
-		"tryAgain": "Thử lại"
+		"tryAgain": "Thử lại",
+		"cancel": "Huỷ",
+		"search": "Tìm",
+		"clearFilters": "Xoá bộ lọc",
+		"updating": "Đang cập nhật…",
+		"saving": "Đang lưu…",
+		"loading": "Đang tải…",
+		"filterByStatus": "Lọc theo trạng thái",
+		"filterByRole": "Lọc theo vai trò",
+		"actionsFor": "Thao tác cho {name}",
+		"changeRole": "Đổi vai trò",
+		"platform": "Nền tảng",
+		"accountStatus": {
+			"active": "Hoạt động",
+			"locked": "Đã khoá"
+		}
 	},
 	"localeSwitcher": {
 		"label": "Ngôn ngữ"
@@ -86,5 +101,292 @@
 		"chartLabel": "{title}, {days, plural, other {# ngày gần nhất}} (UTC)",
 		"utcDay": "{day} (UTC)",
 		"loadFailed": "Không tải được biểu đồ"
+	},
+	"dashboard": {
+		"title": "Bảng điều khiển",
+		"descriptionLoading": "Đang tải số liệu mới nhất của nền tảng Taskmanly.",
+		"descriptionError": "Tổng quan nền tảng Taskmanly.",
+		"description": "Tổng quan người dùng, workspace, nội dung và dung lượng trên nền tảng Taskmanly.",
+		"loadingMetrics": "Đang tải số liệu bảng điều khiển",
+		"loadErrorTitle": "Không tải được bảng điều khiển",
+		"loadError": "Không tải được dữ liệu bảng điều khiển.",
+		"updated": "Cập nhật lúc {time}",
+		"updatedUnknown": "Chưa rõ lúc cập nhật",
+		"refresh": "Làm mới",
+		"refreshing": "Đang làm mới...",
+		"keyMetrics": "Chỉ số chính",
+		"stats": {
+			"totalUsers": "Tổng người dùng",
+			"activeRate": "{rate} tài khoản đang hoạt động",
+			"workspaces": "Workspace",
+			"teamspacesInside": "{count, plural, other {# teamspace bên trong}}",
+			"pages": "Trang",
+			"pagesPerWorkspace": "~{value} trang mỗi workspace",
+			"storageUsed": "Dung lượng đã dùng",
+			"filesUploaded": "{count, plural, other {# file đã tải lên}}"
+		},
+		"accounts": {
+			"title": "Tài khoản người dùng",
+			"description": "Trạng thái truy cập của các tài khoản đã đăng ký.",
+			"totalLabel": "tài khoản",
+			"active": "Hoạt động",
+			"inactive": "Không hoạt động"
+		},
+		"workspaces": {
+			"title": "Workspace",
+			"description": "Workspace đang hoạt động và đã lưu trữ.",
+			"totalLabel": "workspace",
+			"active": "Hoạt động",
+			"archived": "Đã lưu trữ",
+			"teamspaces": "Teamspace"
+		},
+		"segmentShare": "{label}: {percent}",
+		"content": {
+			"title": "Nội dung và dung lượng",
+			"description": "Những gì người dùng đã tạo và tải lên.",
+			"pages": "Trang",
+			"pagesHint": "Đã tạo trên toàn nền tảng",
+			"attachments": "Tệp đính kèm",
+			"attachmentsHint": "File đã tải lên",
+			"storage": "Dung lượng",
+			"storageHint": "Trung bình {size} mỗi file"
+		},
+		"trend": {
+			"title": "Tăng trưởng nền tảng",
+			"description": "Người dùng và workspace mới (trục trái), trang mới (trục phải) theo ngày, giờ UTC. Không tính người dùng và trang đã xoá.",
+			"newUsers": "Người dùng mới",
+			"newWorkspaces": "Workspace mới",
+			"newPages": "Trang mới",
+			"summary": "{users, plural, other {# người dùng mới}} · {workspaces, plural, other {# workspace mới}} · {pages, plural, other {# trang mới}} trong {days, plural, other {# ngày}} gần nhất"
+		}
+	},
+	"users": {
+		"title": "Người dùng",
+		"description": "Tài khoản, vai trò hệ thống và trạng thái trên toàn nền tảng.",
+		"roles": {
+			"USER": "Người dùng",
+			"SYSTEM_ADMIN": "Quản trị hệ thống",
+			"SUPER_ADMIN": "Quản trị cấp cao"
+		},
+		"overview": {
+			"totalUsers": "Tổng người dùng",
+			"active": "Hoạt động",
+			"locked": "Đã khoá",
+			"newIn30Days": "Mới trong 30 ngày",
+			"inLast7Days": "{count, number} trong 7 ngày gần nhất"
+		},
+		"table": {
+			"title": "Tất cả người dùng",
+			"description": "Tài khoản, vai trò hệ thống và trạng thái.",
+			"searchPlaceholder": "Tìm email hoặc tên người dùng...",
+			"allStatuses": "Mọi trạng thái",
+			"allRoles": "Mọi vai trò",
+			"count": "{count, plural, other {# người dùng}}",
+			"user": "Người dùng",
+			"role": "Vai trò",
+			"status": "Trạng thái",
+			"joined": "Ngày tham gia",
+			"loading": "Đang tải người dùng…",
+			"loadError": "Không tải được danh sách người dùng",
+			"empty": "Không tìm thấy người dùng.",
+			"unverified": "Chưa xác minh",
+			"viewDetails": "Xem chi tiết",
+			"lockAccount": "Khoá tài khoản",
+			"unlockAccount": "Mở khoá tài khoản"
+		},
+		"detail": {
+			"title": "Chi tiết người dùng",
+			"description": "Thông tin tài khoản từ cơ sở dữ liệu của nền tảng.",
+			"loading": "Đang tải người dùng…",
+			"loadError": "Không tải được người dùng",
+			"role": "Vai trò",
+			"status": "Trạng thái",
+			"email": "Email",
+			"verified": "Đã xác minh",
+			"notVerified": "Chưa xác minh",
+			"joined": "Ngày tham gia",
+			"lastUpdated": "Cập nhật lần cuối",
+			"userId": "ID người dùng",
+			"security": "Bảo mật"
+		},
+		"workspaces": {
+			"title": "Workspace",
+			"showing": "Hiển thị {shown, number} trên {total, number}",
+			"total": "Tổng {total, number}",
+			"loadError": "Không tải được danh sách workspace",
+			"empty": "Chưa là thành viên của workspace nào",
+			"joinedOn": "Tham gia {date}",
+			"lastOpenedOn": "Mở lần cuối {date}",
+			"neverOpened": "Chưa mở lần nào",
+			"guest": "Khách",
+			"owner": "Chủ workspace",
+			"member": "Thành viên",
+			"inTrash": "Trong thùng rác"
+		},
+		"roleDialog": {
+			"title": "Đổi vai trò hệ thống",
+			"current": "{name} đang có vai trò {role}.",
+			"roleLabel": "Vai trò hệ thống",
+			"saveError": "Không cập nhật được vai trò hệ thống",
+			"save": "Lưu vai trò"
+		},
+		"statusDialog": {
+			"lockTitle": "Khoá tài khoản",
+			"unlockTitle": "Mở khoá tài khoản",
+			"lockDescription": "{name} sẽ bị đăng xuất và không đăng nhập được cho tới khi tài khoản được mở khoá.",
+			"unlockDescription": "{name} sẽ đăng nhập lại được.",
+			"saveError": "Không cập nhật được trạng thái tài khoản"
+		}
+	},
+	"workspaces": {
+		"title": "Workspace",
+		"description": "Workspace, chủ sở hữu và thành viên trên toàn nền tảng.",
+		"overview": {
+			"active": "Workspace hoạt động",
+			"inTrash": "Trong thùng rác",
+			"teamspaces": "Teamspace",
+			"pages": "Trang"
+		},
+		"table": {
+			"title": "Tất cả workspace",
+			"description": "Workspace, chủ sở hữu và thành viên.",
+			"searchPlaceholder": "Tìm tên, slug hoặc chủ sở hữu...",
+			"statusActive": "Hoạt động",
+			"statusTrashed": "Trong thùng rác",
+			"statusAll": "Tất cả",
+			"count": "{count, plural, other {# workspace}}",
+			"workspace": "Workspace",
+			"owner": "Chủ sở hữu",
+			"members": "Thành viên",
+			"created": "Ngày tạo",
+			"loading": "Đang tải workspace…",
+			"loadError": "Không tải được danh sách workspace",
+			"empty": "Không tìm thấy workspace.",
+			"inTrash": "Trong thùng rác",
+			"view": "Xem workspace"
+		},
+		"detail": {
+			"back": "Tất cả workspace",
+			"loading": "Đang tải workspace…",
+			"notFound": "Không tìm thấy workspace",
+			"loadError": "Không tải được workspace",
+			"wrongLink": "Có thể đường dẫn bị sai.",
+			"tryAgain": "Vui lòng thử lại.",
+			"owner": "Chủ sở hữu {name} ({email})",
+			"noOwner": "Không có chủ sở hữu",
+			"createdBy": "Tạo bởi {id}",
+			"createdOn": "Tạo lúc {date}",
+			"inTrashSince": "Trong thùng rác từ {date}",
+			"inTrashSinceBy": "Trong thùng rác từ {date}, do {name} ({email})",
+			"viewActivity": "Xem hoạt động"
+		},
+		"usage": {
+			"loading": "Đang tải mức dùng…",
+			"loadError": "Không tải được mức dùng",
+			"noPeriod": "Chưa có kỳ thanh toán",
+			"publicPagesAllowed": "Được công khai trang",
+			"publicPagesNotAllowed": "Không được công khai trang",
+			"usedOfLimit": "Mức dùng {label} so với hạn mức của gói",
+			"meters": {
+				"MAX_MEMBERS": "Thành viên",
+				"MAX_TEAMSPACES": "Teamspace",
+				"MAX_STORAGE_MB": "Lưu trữ",
+				"AI_REQUESTS_MONTHLY": "Lượt dùng AI"
+			},
+			"hints": {
+				"MAX_MEMBERS": "Gồm cả lời mời đang chờ",
+				"AI_REQUESTS_MONTHLY": "Kỳ này"
+			}
+		},
+		"tabs": {
+			"members": "Thành viên ({count, number})",
+			"teamspaces": "Teamspace ({count, number})",
+			"pages": "Trang",
+			"loadError": "Không tải được dữ liệu",
+			"memberCount": "{count, plural, other {# thành viên}}",
+			"teamspaceCount": "{count, plural, other {# teamspace}}",
+			"pageCount": "{count, plural, other {# trang}}",
+			"memberSearch": "Tìm email hoặc tên người dùng...",
+			"member": "Thành viên",
+			"role": "Vai trò",
+			"account": "Tài khoản",
+			"joined": "Ngày tham gia",
+			"lastOpened": "Mở lần cuối",
+			"membersEmpty": "Không tìm thấy thành viên.",
+			"owner": "Chủ workspace",
+			"memberRole": "Thành viên",
+			"teamspaceSearch": "Tìm tên teamspace...",
+			"teamspace": "Teamspace",
+			"visibility": "Chế độ hiển thị",
+			"membersColumn": "Thành viên",
+			"pagesColumn": "Trang",
+			"created": "Ngày tạo",
+			"teamspacesEmpty": "Workspace này chưa có teamspace.",
+			"visibilities": {
+				"OPEN": "Mở",
+				"CLOSED": "Đóng",
+				"PRIVATE": "Riêng tư"
+			},
+			"pageSearch": "Tìm tiêu đề trang...",
+			"filterByTeamspace": "Lọc theo teamspace",
+			"allTeamspaces": "Mọi teamspace",
+			"page": "Trang",
+			"updated": "Cập nhật",
+			"pagesEmpty": "Không tìm thấy trang.",
+			"untitled": "Không có tiêu đề",
+			"subPage": "Trang con",
+			"noTeamspace": "Không thuộc teamspace"
+		}
+	},
+	"accessControl": {
+		"eyebrow": "Tin cậy và hệ thống",
+		"title": "Phân quyền",
+		"description": "Tài khoản quản trị và các quyền mà mỗi vai trò hệ thống được cấp.",
+		"tabs": {
+			"admins": "Tài khoản quản trị",
+			"roles": "Vai trò và quyền"
+		},
+		"overview": {
+			"superAdmins": "Quản trị cấp cao",
+			"systemAdmins": "Quản trị hệ thống",
+			"yourPermissions": "Quyền của bạn",
+			"permissionRatio": "{own, number} / {total, number}"
+		},
+		"admins": {
+			"title": "Tài khoản quản trị",
+			"description": "Tài khoản có vai trò quản trị hệ thống.",
+			"superAdmins": "Quản trị cấp cao",
+			"systemAdmins": "Quản trị hệ thống",
+			"admin": "Quản trị viên",
+			"account": "Tài khoản",
+			"created": "Ngày tạo",
+			"loading": "Đang tải quản trị viên…",
+			"loadError": "Không tải được danh sách quản trị viên",
+			"empty": "Không có quản trị viên nào có vai trò này.",
+			"you": "Bạn"
+		},
+		"roles": {
+			"loading": "Đang tải vai trò…",
+			"loadError": "Không tải được vai trò",
+			"yourRole": "Vai trò của bạn",
+			"permissionCount": "{count, plural, other {# quyền}}",
+			"granted": "Bạn có quyền này",
+			"notGranted": "Bạn không có quyền này",
+			"areas": {
+				"access": "Phân quyền",
+				"ai": "AI",
+				"audit": "Nhật ký",
+				"billing": "Thanh toán",
+				"dashboard": "Bảng điều khiển",
+				"jobs": "Tác vụ nền",
+				"notifications": "Thông báo",
+				"sessions": "Phiên đăng nhập",
+				"sites": "Trang công khai",
+				"template-categories": "Danh mục mẫu",
+				"templates": "Mẫu",
+				"users": "Người dùng",
+				"workspaces": "Workspace"
+			}
+		}
 	}
 }
