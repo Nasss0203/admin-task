@@ -1,5 +1,6 @@
 import { LoaderCircle, Save } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -27,19 +28,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import {
   useAdminCommissionRate,
   useUpdateAdminCommissionRate,
 } from "../hooks";
-import { formatDateTime } from "../utils/billing-formatters";
 
 const PERCENT_PATTERN = /^\d{1,3}(\.\d{1,2})?$/;
-
-function formatRate(rateBps: number): string {
-  return `${new Intl.NumberFormat("vi-VN", {
-    maximumFractionDigits: 2,
-  }).format(rateBps / 100)}%`;
-}
 
 function parsePercent(value: string): number | null {
   const trimmed = value.trim();
@@ -53,15 +49,13 @@ function parsePercent(value: string): number | null {
   return rateBps <= 10000 ? rateBps : null;
 }
 
-function getErrorMessage(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return "Unable to update commission rate";
-}
-
 export function BillingCommissionPanel() {
+  const t = useTranslations("billing.commission");
+  const tCommon = useTranslations("common");
+  const format = useFormat();
+  const errorText = useApiErrorMessage();
+  // The input still reads "7.5"; only the shown rate follows the language.
+  const formatRate = (rateBps: number) => t("rate", { rate: rateBps / 100 });
   const query = useAdminCommissionRate();
   const updateMutation = useUpdateAdminCommissionRate();
 
@@ -103,18 +97,14 @@ export function BillingCommissionPanel() {
     <div className="space-y-6">
       <Card className="gap-0 overflow-hidden py-0 shadow-none">
         <CardHeader className="border-b py-4">
-          <CardTitle>Marketplace commission</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
 
-          <CardDescription>
-            Share of each paid template purchase kept by the platform. A new
-            rate applies to purchases created after the change; existing
-            purchases keep the rate they were created with.
-          </CardDescription>
+          <CardDescription>{t("description")}</CardDescription>
         </CardHeader>
 
         <CardContent className="flex flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm text-muted-foreground">Current rate</p>
+            <p className="text-sm text-muted-foreground">{t("current")}</p>
 
             <p className="mt-1 text-3xl font-semibold tracking-tight">
               {query.isPending
@@ -126,13 +116,11 @@ export function BillingCommissionPanel() {
 
             {query.isError ? (
               <p className="mt-1 text-sm text-rose-600">
-                {query.error instanceof Error
-                  ? query.error.message
-                  : "Unable to load commission rate"}
+                {errorText(query.error, t("loadFailed"))}
               </p>
             ) : history.length === 0 && !query.isPending ? (
               <p className="mt-1 text-xs text-muted-foreground">
-                Platform default · never changed
+                {t("neverChanged")}
               </p>
             ) : null}
           </div>
@@ -141,13 +129,13 @@ export function BillingCommissionPanel() {
             onSubmit={handleSubmit}
             className="flex w-full flex-col gap-2 sm:w-auto"
           >
-            <Label htmlFor="commission-rate">New rate (%)</Label>
+            <Label htmlFor="commission-rate">{t("newRate")}</Label>
 
             <div className="flex gap-2">
               <Input
                 id="commission-rate"
                 inputMode="decimal"
-                placeholder="e.g. 7.5"
+                placeholder={t("placeholder")}
                 value={percent}
                 onChange={(event) => setPercent(event.target.value)}
                 aria-invalid={percent !== "" && parsedRateBps === null}
@@ -163,13 +151,13 @@ export function BillingCommissionPanel() {
                 }
               >
                 <Save className="size-4" />
-                Update
+                {t("update")}
               </Button>
             </div>
 
             {percent !== "" && parsedRateBps === null ? (
               <p className="text-xs text-rose-600">
-                Enter a number from 0 to 100 with at most two decimals.
+                {t("invalid")}
               </p>
             ) : null}
           </form>
@@ -178,20 +166,28 @@ export function BillingCommissionPanel() {
 
       <Card className="gap-0 overflow-hidden py-0 shadow-none">
         <CardHeader className="border-b py-4">
-          <CardTitle>Rate history</CardTitle>
+          <CardTitle>{t("historyTitle")}</CardTitle>
 
-          <CardDescription>The 20 most recent changes.</CardDescription>
+          <CardDescription>
+            {t("historyDescription", { count: 20 })}
+          </CardDescription>
         </CardHeader>
 
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-32 pl-6">Rate</TableHead>
+                <TableHead className="min-w-32 pl-6">
+                  {t("columns.rate")}
+                </TableHead>
 
-                <TableHead className="min-w-72">Changed by</TableHead>
+                <TableHead className="min-w-72">
+                  {t("columns.changedBy")}
+                </TableHead>
 
-                <TableHead className="min-w-44 pr-6">Changed at</TableHead>
+                <TableHead className="min-w-44 pr-6">
+                  {t("columns.changedAt")}
+                </TableHead>
               </TableRow>
             </TableHeader>
 
@@ -202,7 +198,7 @@ export function BillingCommissionPanel() {
                     colSpan={3}
                     className="h-24 text-center text-muted-foreground"
                   >
-                    Loading history…
+                    {t("historyLoading")}
                   </TableCell>
                 </TableRow>
               ) : history.length === 0 ? (
@@ -211,7 +207,7 @@ export function BillingCommissionPanel() {
                     colSpan={3}
                     className="h-24 text-center text-muted-foreground"
                   >
-                    No changes yet.
+                    {t("historyEmpty")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -226,7 +222,7 @@ export function BillingCommissionPanel() {
                     </TableCell>
 
                     <TableCell className="pr-6 text-sm">
-                      {formatDateTime(rate.createdAt)}
+                      {format.dateTime(rate.createdAt)}
                     </TableCell>
                   </TableRow>
                 ))
@@ -246,18 +242,19 @@ export function BillingCommissionPanel() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Change commission rate?</DialogTitle>
+            <DialogTitle>{t("confirmTitle")}</DialogTitle>
 
             <DialogDescription>
-              {formatRate(currentRateBps ?? 0)} →{" "}
-              {formatRate(pendingRateBps ?? 0)}. Purchases created from now on
-              use the new rate. Purchases already created are not changed.
+              {t("confirmDescription", {
+                from: formatRate(currentRateBps ?? 0),
+                to: formatRate(pendingRateBps ?? 0),
+              })}
             </DialogDescription>
           </DialogHeader>
 
           {updateMutation.isError ? (
             <p className="text-sm text-rose-600">
-              {getErrorMessage(updateMutation.error)}
+              {errorText(updateMutation.error, t("updateFailed"))}
             </p>
           ) : null}
 
@@ -267,7 +264,7 @@ export function BillingCommissionPanel() {
               disabled={updateMutation.isPending}
               onClick={() => setPendingRateBps(null)}
             >
-              Cancel
+              {tCommon("cancel")}
             </Button>
 
             <Button
@@ -277,7 +274,7 @@ export function BillingCommissionPanel() {
               {updateMutation.isPending ? (
                 <LoaderCircle className="size-4 animate-spin" />
               ) : null}
-              Confirm
+              {t("confirm")}
             </Button>
           </DialogFooter>
         </DialogContent>

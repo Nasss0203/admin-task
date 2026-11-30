@@ -773,5 +773,407 @@
 			"activate": "Bật",
 			"deactivate": "Tắt"
 		}
+	},
+	"billing": {
+		"pages": {
+			"billingDescription": "Theo dõi doanh thu, gói đăng ký của workspace, đơn thanh toán, giá gói và sự kiện webhook từ nhà cung cấp.",
+			"marketplaceDescription": "Theo dõi doanh số template, đối soát giao dịch cần xem lại và quản lý mức hoa hồng của marketplace.",
+			"requestsDescription": "Xem xét yêu cầu từ các workspace cần nhiều hơn mức gói cho phép.",
+			"refresh": "Làm mới dữ liệu",
+			"refreshing": "Đang làm mới...",
+			"overviewFailed": "Không tải được tổng quan thanh toán",
+			"tabs": {
+				"subscriptions": "Gói đăng ký",
+				"plans": "Gói & giá",
+				"paymentOrders": "Đơn thanh toán",
+				"webhookEvents": "Sự kiện webhook",
+				"sales": "Doanh số",
+				"reconcile": "Cần đối soát",
+				"commission": "Mức hoa hồng"
+			}
+		},
+		"status": {
+			"ACTIVE": "Đang hoạt động",
+			"PAID": "Đã thanh toán",
+			"SUCCESS": "Thành công",
+			"PROCESSED": "Đã xử lý",
+			"PENDING": "Đang chờ",
+			"PAST_DUE": "Quá hạn",
+			"EXPIRED": "Hết hạn",
+			"FAILED": "Thất bại",
+			"CANCELED": "Đã huỷ",
+			"IGNORED": "Bỏ qua"
+		},
+		"statusFilter": {
+			"PENDING": "Đang chờ",
+			"PAID": "Đã thanh toán",
+			"FAILED": "Thất bại",
+			"EXPIRED": "Hết hạn",
+			"CANCELED": "Đã huỷ",
+			"PROCESSED": "Đã xử lý",
+			"IGNORED": "Bỏ qua",
+			"ACTIVE": "Đang hoạt động",
+			"PAST_DUE": "Quá hạn"
+		},
+		"intervalCode": {
+			"MONTHLY": "Hằng tháng",
+			"YEARLY": "Hằng năm"
+		},
+		"filters": {
+			"status": "Trạng thái",
+			"provider": "Nhà cung cấp",
+			"allStatuses": "Mọi trạng thái",
+			"allProviders": "Mọi nhà cung cấp",
+			"reset": "Xoá bộ lọc"
+		},
+		"columns": {
+			"provider": "Nhà cung cấp",
+			"workspacePlan": "Workspace & gói",
+			"workspace": "Workspace",
+			"plan": "Gói",
+			"amount": "Số tiền",
+			"status": "Trạng thái",
+			"order": "Đơn",
+			"template": "Template",
+			"buyer": "Người mua",
+			"updated": "Cập nhật",
+			"actions": "Thao tác"
+		},
+		"overview": {
+			"revenue": "Doanh thu đã thu tháng này",
+			"revenueHint": "Doanh thu từ đơn đã thanh toán",
+			"subscriptions": "Gói đang hoạt động",
+			"subscriptionsHint": "Gói workspace đang hoạt động",
+			"pending": "Thanh toán đang chờ",
+			"pendingHint": "Đơn đang chờ chưa hết hạn",
+			"failed": "Thất bại hoặc hết hạn",
+			"failedHint": "Tình trạng thanh toán và webhook",
+			"failedWebhooks": "{count, number} sự kiện webhook lỗi"
+		},
+		"revenueTrend": {
+			"title": "Doanh thu theo ngày",
+			"description": "Đơn VND đã thanh toán theo ngày thanh toán (trục trái); đơn đã thanh toán và đơn thất bại hoặc hết hạn (trục phải). Ngày tính theo UTC.",
+			"paidRevenue": "Doanh thu đã thu",
+			"paidOrders": "Đơn đã thanh toán",
+			"failedOrders": "Đơn thất bại hoặc hết hạn",
+			"summary": "{revenue} từ {paid, number} đơn đã thanh toán · {failed, number} đơn thất bại hoặc hết hạn trong {days, number} ngày qua"
+		},
+		"subscriptions": {
+			"title": "Tổng quan gói đăng ký",
+			"description": "Gói của workspace, kỳ thanh toán và trạng thái thanh toán gần nhất.",
+			"searchPlaceholder": "Tìm workspace, gói hoặc mã đơn...",
+			"columns": {
+				"currentPeriod": "Kỳ hiện tại",
+				"latestPayment": "Thanh toán gần nhất"
+			},
+			"loading": "Đang tải gói đăng ký…",
+			"loadFailed": "Không tải được gói đăng ký",
+			"empty": "Không tìm thấy gói đăng ký nào.",
+			"noPrice": "Chưa có giá"
+		},
+		"plans": {
+			"title": "Gói & giá",
+			"description": "Xem trạng thái hiển thị, giới hạn tính năng và giá tháng, giá năm áp dụng cho mọi phương thức thanh toán.",
+			"searchPlaceholder": "Tìm tên gói, mã hoặc ID...",
+			"filters": {
+				"interval": "Chu kỳ",
+				"allIntervals": "Mọi chu kỳ",
+				"activity": "Hoạt động",
+				"allActivity": "Mọi trạng thái",
+				"visibility": "Hiển thị",
+				"allVisibility": "Mọi chế độ",
+				"reset": "Xoá bộ lọc"
+			},
+			"interval": {
+				"MONTHLY": "Hằng tháng",
+				"YEARLY": "Hằng năm"
+			},
+			"active": "Đang bật",
+			"inactive": "Đã tắt",
+			"public": "Công khai",
+			"private": "Riêng tư",
+			"columns": {
+				"plan": "Gói",
+				"availability": "Trạng thái",
+				"monthlyPrice": "Giá tháng",
+				"yearlyPrice": "Giá năm",
+				"updated": "Cập nhật",
+				"actions": "Thao tác"
+			},
+			"loading": "Đang tải gói…",
+			"loadFailed": "Không tải được danh sách gói",
+			"empty": "Không tìm thấy gói nào.",
+			"noDescription": "Chưa có mô tả",
+			"activePrices": "{count, number} giá đang dùng",
+			"manage": "Quản lý",
+			"noPrice": {
+				"MONTHLY": "Chưa có giá tháng",
+				"YEARLY": "Chưa có giá năm"
+			},
+			"discountOff": "Giảm {discount, number}%"
+		},
+		"manage": {
+			"title": "Quản lý gói",
+			"description": "Xem và cập nhật thông tin gói, trạng thái và giới hạn tính năng.",
+			"code": "Mã gói",
+			"codeLocked": "Không thể đổi mã gói.",
+			"name": "Tên gói",
+			"descriptionLabel": "Mô tả",
+			"descriptionPlaceholder": "Mô tả gói này...",
+			"activeTitle": "Gói đang bật",
+			"activeHint": "Cho phép hệ thống thanh toán dùng gói này.",
+			"publicTitle": "Gói công khai",
+			"publicHint": "Hiện gói này cho người dùng workspace.",
+			"featuresTitle": "Tính năng của gói",
+			"featuresHint": "Cấu hình giới hạn và tính năng có trong gói.",
+			"notConfigured": "Chưa cấu hình",
+			"noFeatureDescription": "Chưa có mô tả tính năng",
+			"enabled": "Bật",
+			"disabled": "Tắt",
+			"save": "Lưu thay đổi",
+			"saveFailed": "Không cập nhật được gói",
+			"loading": "Đang tải chi tiết gói…",
+			"loadFailed": "Không tải được gói",
+			"errors": {
+				"nameRequired": "Cần nhập tên gói.",
+				"nameTooLong": "Tên gói không được quá 150 ký tự.",
+				"descriptionTooLong": "Mô tả gói không được quá 2000 ký tự.",
+				"featureNotNumber": "{feature} phải là số nguyên không âm.",
+				"featureEmpty": "{feature} không được để trống.",
+				"featureTooLong": "{feature} không được quá 1000 ký tự."
+			}
+		},
+		"pricing": {
+			"title": "Giá",
+			"description": "Giá áp dụng cho mọi phương thức thanh toán. Giá năm bằng 12 tháng trừ phần giảm, làm tròn tới {step, number} ₫ gần nhất. Giá cũ được giữ cho lịch sử thanh toán.",
+			"monthlyPrice": "Giá tháng (₫)",
+			"yearlyDiscount": "Giảm giá 12 tháng (%)",
+			"yearlyPrice": "Giá năm:",
+			"update": "Cập nhật giá",
+			"updateFailed": "Không cập nhật được giá",
+			"errors": {
+				"amount": "Giá tháng phải từ {min, number} đến {max, number} ₫, theo bước {step, number} ₫.",
+				"discount": "Mức giảm phải từ 0% đến 90%, tối đa 2 chữ số thập phân.",
+				"unchanged": "Hãy đổi giá hoặc mức giảm trước khi lưu."
+			},
+			"locked": {
+				"FREE_PLAN": "Gói Free không có giá để sửa.",
+				"SERVER_OUTDATED": "Có thể sửa giá sau khi server được cập nhật.",
+				"PRICES_INCOMPLETE": "Để sửa giá, gói này cần đúng một giá tháng và một giá năm bằng VND."
+			}
+		},
+		"orders": {
+			"title": "Đơn thanh toán",
+			"description": "Xem các lần thanh toán qua Stripe, số tiền và trạng thái xử lý thực tế.",
+			"searchPlaceholder": "Tìm mã đơn, workspace, gói hoặc ID...",
+			"columns": {
+				"order": "Đơn",
+				"timeline": "Mốc thời gian"
+			},
+			"loading": "Đang tải đơn thanh toán…",
+			"loadFailed": "Không tải được đơn thanh toán",
+			"empty": "Không tìm thấy đơn thanh toán nào.",
+			"planPrice": "Giá gói: {price}",
+			"created": "Tạo:",
+			"paid": "Thanh toán:",
+			"expired": "Hết hạn:",
+			"expires": "Hết hạn lúc:"
+		},
+		"webhooks": {
+			"title": "Sự kiện webhook",
+			"description": "Xem kết quả xử lý, khớp đơn và gửi webhook của Stripe.",
+			"searchPlaceholder": "Tìm ID sự kiện, mã đơn, workspace hoặc gói...",
+			"filters": {
+				"eventType": "Loại sự kiện",
+				"allEventTypes": "Mọi loại sự kiện"
+			},
+			"eventTypes": {
+				"checkoutCompleted": "Stripe: thanh toán xong",
+				"checkoutExpired": "Stripe: phiên thanh toán hết hạn"
+			},
+			"columns": {
+				"event": "Sự kiện",
+				"processing": "Xử lý",
+				"paymentOrder": "Đơn thanh toán",
+				"timestamps": "Thời điểm"
+			},
+			"loading": "Đang tải sự kiện webhook…",
+			"loadFailed": "Không tải được sự kiện webhook",
+			"empty": "Không tìm thấy sự kiện webhook nào.",
+			"unlinked": "Chưa liên kết",
+			"noMatchingOrder": "Không có đơn thanh toán khớp",
+			"received": "Nhận:",
+			"processed": "Xử lý:"
+		},
+		"limitRequests": {
+			"title": "Yêu cầu nâng giới hạn",
+			"description": "Workspace ở gói cao nhất xin thêm thành viên, teamspace hoặc dung lượng. Mức đã duyệt chỉ áp dụng khi workspace còn giữ gói lúc được duyệt.",
+			"status": {
+				"PENDING": "Đang chờ",
+				"APPROVED": "Đã duyệt",
+				"REJECTED": "Đã từ chối",
+				"REVOKED": "Đã thu hồi"
+			},
+			"empty": {
+				"PENDING": "Không có yêu cầu nào chờ duyệt.",
+				"APPROVED": "Không có yêu cầu nào đã duyệt.",
+				"REJECTED": "Không có yêu cầu nào bị từ chối.",
+				"REVOKED": "Không có giới hạn nào bị thu hồi."
+			},
+			"limits": {
+				"MAX_MEMBERS": "Thành viên",
+				"MAX_TEAMSPACES": "Teamspace",
+				"MAX_STORAGE_MB": "Dung lượng (MB)",
+				"MAX_FILE_SIZE_MB": "Kích thước file (MB)"
+			},
+			"units": {
+				"MAX_MEMBERS": "số thành viên",
+				"MAX_TEAMSPACES": "số teamspace",
+				"MAX_STORAGE_MB": "dung lượng",
+				"MAX_FILE_SIZE_MB": "kích thước mỗi file"
+			},
+			"amounts": {
+				"MAX_MEMBERS": "{amount, number} thành viên",
+				"MAX_TEAMSPACES": "{amount, number} teamspace",
+				"MAX_STORAGE_MB": "{amount, number} MB dung lượng",
+				"MAX_FILE_SIZE_MB": "{amount, number} MB mỗi file"
+			},
+			"columns": {
+				"workspace": "Workspace",
+				"limit": "Giới hạn",
+				"requested": "Mức xin",
+				"reason": "Lý do",
+				"requestedBy": "Người gửi",
+				"created": "Ngày gửi",
+				"actions": "Thao tác"
+			},
+			"actions": {
+				"approve": "Duyệt",
+				"reject": "Từ chối",
+				"revoke": "Thu hồi"
+			},
+			"loading": "Đang tải yêu cầu…",
+			"loadFailed": "Không tải được yêu cầu",
+			"deletedWorkspace": "Workspace đã xoá",
+			"deletedUser": "Người dùng đã xoá",
+			"granted": "Đã cấp {amount, number}",
+			"reviewedAt": "Duyệt lúc {date}",
+			"revokedAt": "Thu hồi lúc {date}",
+			"approve": {
+				"title": "Duyệt giới hạn cao hơn",
+				"description": "{workspace} xin {amount}. Mức được cấp thay cho giới hạn của gói khi workspace còn ở gói hiện tại.",
+				"asRequested": "Cấp đúng mức xin ({amount, number})",
+				"differentAmount": "Cấp mức khác",
+				"grantedAmount": "Mức cấp",
+				"mustBeHigher": "Phải cao hơn giới hạn hiện tại của gói.",
+				"failed": "Không duyệt được yêu cầu này"
+			},
+			"reason": {
+				"label": "Lý do",
+				"other": "Khác",
+				"yours": "Lý do của bạn",
+				"length": "{length, number} / {max, number} ký tự, tối thiểu {min, number}."
+			},
+			"reject": {
+				"title": "Từ chối yêu cầu",
+				"description": "{workspace} giữ giới hạn của gói. Lý do được gửi cho người đã xin.",
+				"failed": "Không từ chối được yêu cầu này"
+			},
+			"revoke": {
+				"title": "Thu hồi giới hạn cao hơn",
+				"description": "{workspace} quay về giới hạn của gói cho {unit}, mọi mức đã duyệt cho giới hạn này bị thu hồi. Dữ liệu hiện có vẫn giữ; workspace không thêm được nữa cho tới khi xuống dưới giới hạn của gói. Lý do được gửi cho người đã xin.",
+				"failed": "Không thu hồi được giới hạn này"
+			},
+			"pendingCount": "{count, number} yêu cầu đang chờ"
+		},
+		"salesOverview": {
+			"commission": "Doanh thu hoa hồng tháng này",
+			"sales": "Doanh số template tháng này",
+			"earnings": "Người tạo nhận tháng này",
+			"orders": "Đơn template đã trả tháng này",
+			"allTime": "Tổng: {value}",
+			"salesAllTime": "Tổng: {value} · người mua đã trả",
+			"earningsAllTime": "Tổng: {value} · phải trả người tạo",
+			"ordersHint": "Lượt mua đã thanh toán trên marketplace",
+			"loadFailed": "Không tải được doanh số marketplace"
+		},
+		"salesTrend": {
+			"title": "Doanh số template theo ngày",
+			"description": "Lượt mua template đã thanh toán theo ngày thanh toán và phần hoa hồng nền tảng giữ lại. Ngày tính theo UTC.",
+			"sales": "Doanh số template",
+			"commission": "Hoa hồng nền tảng",
+			"summary": "{sales} từ {orders, number} đơn đã thanh toán · hoa hồng {commission} trong {days, number} ngày qua"
+		},
+		"sales": {
+			"title": "Doanh số template",
+			"description": "Đơn marketplace đã thanh toán, kèm mức hoa hồng lúc tạo đơn.",
+			"searchPlaceholder": "Mã đơn, template, người mua, người tạo",
+			"columns": {
+				"paidAt": "Thanh toán lúc",
+				"creator": "Người tạo",
+				"commission": "Hoa hồng",
+				"creatorEarnings": "Người tạo nhận"
+			},
+			"loading": "Đang tải doanh số template…",
+			"loadFailed": "Không tải được doanh số template",
+			"empty": "Không có đơn template nào đã thanh toán."
+		},
+		"reconcile": {
+			"title": "Giao dịch cần đối soát",
+			"description": "Các khoản thanh toán webhook không tự xử lý được, như số tiền lệch, đơn đã hết hạn hoặc người mua đã có template. Hãy kiểm tra khoản thanh toán ở nhà cung cấp trước.",
+			"searchPlaceholder": "Tìm mã đơn, template, người mua...",
+			"filter": {
+				"RECONCILIATION_REQUIRED": "Chờ đối soát",
+				"REFUNDED": "Đã đánh dấu hoàn tiền"
+			},
+			"empty": {
+				"RECONCILIATION_REQUIRED": "Không có gì cần đối soát.",
+				"REFUNDED": "Không có giao dịch nào đã hoàn tiền."
+			},
+			"loading": "Đang tải giao dịch…",
+			"loadFailed": "Không tải được giao dịch",
+			"refunded": "Đã hoàn tiền",
+			"needsReview": "Cần xem lại",
+			"unknownProvider": "Không rõ nhà cung cấp",
+			"alreadyOwns": "Đã sở hữu template này",
+			"grantDisabled": "Người mua đã trả tiền cho template này nên khoản thanh toán này chỉ có thể hoàn lại.",
+			"actions": {
+				"grant": "Cấp quyền",
+				"refund": "Đánh dấu hoàn tiền"
+			},
+			"resolve": {
+				"grantTitle": "Cấp quyền dùng template này?",
+				"refundTitle": "Đánh dấu đã hoàn tiền?",
+				"grantDescription": "Khoản thanh toán {amount} cho đơn {order} được coi là hợp lệ. {buyer} được quyền dùng \"{template}\" như đã mua. Không thể hoàn tác.",
+				"refundDescription": "{buyer} không được quyền dùng \"{template}\". Bạn tự hoàn {amount} tại {provider}; thao tác này chỉ ghi nhận. Không thể hoàn tác.",
+				"anyProvider": "nhà cung cấp thanh toán",
+				"failed": "Không xử lý được giao dịch này"
+			}
+		},
+		"commission": {
+			"rate": "{rate, number}%",
+			"title": "Hoa hồng marketplace",
+			"description": "Phần nền tảng giữ lại từ mỗi lượt mua template có trả phí. Mức mới áp dụng cho giao dịch tạo sau khi đổi; giao dịch đã có giữ mức lúc tạo.",
+			"current": "Mức hiện tại",
+			"loadFailed": "Không tải được mức hoa hồng",
+			"neverChanged": "Mặc định của nền tảng · chưa đổi lần nào",
+			"newRate": "Mức mới (%)",
+			"placeholder": "VD: 7.5",
+			"update": "Cập nhật",
+			"invalid": "Nhập số từ 0 đến 100, tối đa hai chữ số thập phân.",
+			"historyTitle": "Lịch sử thay đổi",
+			"historyDescription": "{count, number} lần thay đổi gần nhất.",
+			"columns": {
+				"rate": "Mức",
+				"changedBy": "Người đổi",
+				"changedAt": "Thời điểm đổi"
+			},
+			"historyLoading": "Đang tải lịch sử…",
+			"historyEmpty": "Chưa có thay đổi nào.",
+			"confirmTitle": "Đổi mức hoa hồng?",
+			"confirmDescription": "{from} → {to}. Giao dịch tạo từ bây giờ dùng mức mới. Giao dịch đã tạo không đổi.",
+			"confirm": "Xác nhận",
+			"updateFailed": "Không cập nhật được mức hoa hồng"
+		}
 	}
 }

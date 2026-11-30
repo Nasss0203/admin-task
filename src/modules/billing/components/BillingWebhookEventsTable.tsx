@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { cn } from "@/lib/utils";
 
 import { useAdminBillingWebhookEvents } from "../hooks/useAdminBillingWebhookEvents";
@@ -32,7 +35,7 @@ import type {
 	BillingProvider,
 	BillingWebhookStatus,
 } from "../types/billing.types";
-import { formatDateTime, formatProvider } from "../utils/billing-formatters";
+import { formatProvider } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingStatusBadge } from "./BillingStatusBadge";
 
@@ -43,20 +46,33 @@ type EventTypeFilter =
 	| "checkout.session.completed"
 	| "checkout.session.expired";
 
-function getEventTypeLabel(eventType: string): string {
-	switch (eventType) {
-		case "checkout.session.completed":
-			return "Stripe checkout completed";
+const EVENT_TYPE_KEYS = {
+	"checkout.session.completed": "checkoutCompleted",
+	"checkout.session.expired": "checkoutExpired",
+} as const;
 
-		case "checkout.session.expired":
-			return "Stripe checkout expired";
-
-		default:
-			return eventType;
-	}
-}
+const WEBHOOK_STATUSES = [
+	"PROCESSED",
+	"PENDING",
+	"FAILED",
+	"IGNORED",
+] as const satisfies readonly BillingWebhookStatus[];
 
 export function BillingWebhookEventsTable() {
+	const t = useTranslations("billing.webhooks");
+	const tBilling = useTranslations("billing");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+
+	function getEventTypeLabel(eventType: string): string {
+		return eventType in EVENT_TYPE_KEYS
+			? t(
+					`eventTypes.${EVENT_TYPE_KEYS[eventType as keyof typeof EVENT_TYPE_KEYS]}`,
+				)
+			: eventType;
+	}
+
 	const [page, setPage] = useState(1);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
@@ -101,17 +117,14 @@ export function BillingWebhookEventsTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>Webhook events</CardTitle>
+						<CardTitle>{t("title")}</CardTitle>
 
-						<CardDescription>
-							Review Stripe webhook processing, matching
-							and delivery results.
-						</CardDescription>
+						<CardDescription>{t("description")}</CardDescription>
 					</div>
 
 					{query.isFetching ? (
 						<span className='text-xs text-muted-foreground'>
-							Updating…
+							{tCommon("updating")}
 						</span>
 					) : null}
 				</div>
@@ -131,12 +144,12 @@ export function BillingWebhookEventsTable() {
 								setDraftSearch(event.target.value)
 							}
 							className='pl-9'
-							placeholder='Search event ID, order code, workspace or plan...'
+							placeholder={t("searchPlaceholder")}
 						/>
 					</div>
 
 					<Button type='submit' variant='outline'>
-						Search
+						{tCommon("search")}
 					</Button>
 				</form>
 
@@ -149,15 +162,18 @@ export function BillingWebhookEventsTable() {
 						}}
 					>
 						<SelectTrigger className='w-44'>
-							<SelectValue placeholder='Status' />
+							<SelectValue placeholder={tBilling("filters.status")} />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All statuses</SelectItem>
-							<SelectItem value='PROCESSED'>Processed</SelectItem>
-							<SelectItem value='PENDING'>Pending</SelectItem>
-							<SelectItem value='FAILED'>Failed</SelectItem>
-							<SelectItem value='IGNORED'>Ignored</SelectItem>
+							<SelectItem value='ALL'>
+								{tBilling("filters.allStatuses")}
+							</SelectItem>
+							{WEBHOOK_STATUSES.map((value) => (
+								<SelectItem key={value} value={value}>
+									{tBilling(`statusFilter.${value}`)}
+								</SelectItem>
+							))}
 						</SelectContent>
 					</Select>
 
@@ -169,11 +185,13 @@ export function BillingWebhookEventsTable() {
 						}}
 					>
 						<SelectTrigger className='w-40'>
-							<SelectValue placeholder='Provider' />
+							<SelectValue placeholder={tBilling("filters.provider")} />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All providers</SelectItem>
+							<SelectItem value='ALL'>
+								{tBilling("filters.allProviders")}
+							</SelectItem>
 							<SelectItem value='STRIPE'>Stripe</SelectItem>
 						</SelectContent>
 					</Select>
@@ -186,18 +204,20 @@ export function BillingWebhookEventsTable() {
 						}}
 					>
 						<SelectTrigger className='w-64'>
-							<SelectValue placeholder='Event type' />
+							<SelectValue placeholder={t("filters.eventType")} />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All event types</SelectItem>
+							<SelectItem value='ALL'>
+								{t("filters.allEventTypes")}
+							</SelectItem>
 
 							<SelectItem value='checkout.session.completed'>
-								Stripe checkout completed
+								{t("eventTypes.checkoutCompleted")}
 							</SelectItem>
 
 							<SelectItem value='checkout.session.expired'>
-								Stripe checkout expired
+								{t("eventTypes.checkoutExpired")}
 							</SelectItem>
 						</SelectContent>
 					</Select>
@@ -208,7 +228,7 @@ export function BillingWebhookEventsTable() {
 							variant='ghost'
 							onClick={handleResetFilters}
 						>
-							Reset filters
+							{tBilling("filters.reset")}
 						</Button>
 					) : null}
 				</div>
@@ -219,18 +239,18 @@ export function BillingWebhookEventsTable() {
 					<TableHeader>
 						<TableRow>
 							<TableHead className='min-w-80 pl-6'>
-								Event
+								{t("columns.event")}
 							</TableHead>
-							<TableHead>Provider</TableHead>
-							<TableHead>Processing</TableHead>
+							<TableHead>{tBilling("columns.provider")}</TableHead>
+							<TableHead>{t("columns.processing")}</TableHead>
 							<TableHead className='min-w-72'>
-								Payment order
+								{t("columns.paymentOrder")}
 							</TableHead>
 							<TableHead className='min-w-56'>
-								Workspace &amp; plan
+								{tBilling("columns.workspacePlan")}
 							</TableHead>
 							<TableHead className='min-w-52'>
-								Timestamps
+								{t("columns.timestamps")}
 							</TableHead>
 						</TableRow>
 					</TableHeader>
@@ -242,7 +262,7 @@ export function BillingWebhookEventsTable() {
 									colSpan={6}
 									className='h-32 text-center text-muted-foreground'
 								>
-									Loading webhook events…
+									{t("loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
@@ -251,9 +271,7 @@ export function BillingWebhookEventsTable() {
 									colSpan={6}
 									className='h-32 text-center text-rose-600'
 								>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load webhook events"}
+									{errorText(query.error, t("loadFailed"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
@@ -262,7 +280,7 @@ export function BillingWebhookEventsTable() {
 									colSpan={6}
 									className='h-32 text-center text-muted-foreground'
 								>
-									No webhook events found.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -339,11 +357,11 @@ export function BillingWebhookEventsTable() {
 													variant='outline'
 													className='border-slate-200 bg-slate-100 text-slate-600'
 												>
-													Unlinked
+													{t("unlinked")}
 												</Badge>
 
 												<p className='text-xs text-muted-foreground'>
-													No matching payment order
+													{t("noMatchingOrder")}
 												</p>
 											</div>
 										)}
@@ -395,22 +413,20 @@ export function BillingWebhookEventsTable() {
 										<div className='space-y-1 text-xs'>
 											<p>
 												<span className='text-muted-foreground'>
-													Received:{" "}
+													{t("received")}{" "}
 												</span>
-												{formatDateTime(
+												{format.dateTime(
 													webhookEvent.createdAt,
 												)}
 											</p>
 
 											<p>
 												<span className='text-muted-foreground'>
-													Processed:{" "}
+													{t("processed")}{" "}
 												</span>
-												{webhookEvent.processedAt
-													? formatDateTime(
-															webhookEvent.processedAt,
-														)
-													: "—"}
+												{format.dateTime(
+													webhookEvent.processedAt,
+												)}
 											</p>
 										</div>
 									</TableCell>

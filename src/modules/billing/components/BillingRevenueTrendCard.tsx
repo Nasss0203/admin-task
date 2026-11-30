@@ -1,13 +1,14 @@
+import { useTranslations } from "use-intl";
+
+import { useFormat } from "@/i18n/use-format";
 import { TrendChartCard, type TrendSeries } from "@/shared/components/TrendChartCard";
 import { useTrendPeriod } from "@/shared/hooks/use-trend-period";
 
 import { useAdminBillingRevenueTrend } from "../hooks";
-import {
-  formatCurrency,
-  formatNumber,
-} from "../utils/billing-formatters";
 
 export function BillingRevenueTrendCard() {
+  const t = useTranslations("billing.revenueTrend");
+  const format = useFormat();
   const { days, setDays } = useTrendPeriod();
   const trend = useAdminBillingRevenueTrend(days);
   const currency = trend.data?.currency ?? "VND";
@@ -16,33 +17,33 @@ export function BillingRevenueTrendCard() {
   const series: TrendSeries[] = [
     {
       key: "paidRevenue",
-      label: "Paid revenue",
+      label: t("paidRevenue"),
       color: "#10b981",
       type: "bar",
-      format: (value) => formatCurrency(value, currency),
+      format: (value) => format.currency(value, currency),
     },
     {
       key: "paidOrders",
-      label: "Paid orders",
+      label: t("paidOrders"),
       color: "#3b82f6",
       type: "line",
       axis: "right",
-      format: formatNumber,
+      format: format.number,
     },
     {
       key: "failedOrders",
-      label: "Failed or expired orders",
+      label: t("failedOrders"),
       color: "#f43f5e",
       type: "line",
       axis: "right",
-      format: formatNumber,
+      format: format.number,
     },
   ];
 
   return (
     <TrendChartCard
-      title="Revenue per day"
-      description="Paid VND payment orders by payment day (left axis); paid and failed or expired orders (right axis). Days are UTC."
+      title={t("title")}
+      description={t("description")}
       data={trend.data?.byDay}
       series={series}
       days={days}
@@ -51,7 +52,12 @@ export function BillingRevenueTrendCard() {
       error={trend.error}
       summary={
         totals
-          ? `${formatCurrency(totals.paidRevenue, currency)} from ${formatNumber(totals.paidOrders)} paid orders · ${formatNumber(totals.failedOrders)} failed or expired in the last ${days} days`
+          ? t("summary", {
+              revenue: format.currency(totals.paidRevenue, currency),
+              paid: totals.paidOrders,
+              failed: totals.failedOrders,
+              days,
+            })
           : null
       }
     />

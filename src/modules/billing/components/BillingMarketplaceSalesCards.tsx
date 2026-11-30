@@ -1,58 +1,68 @@
 import { HandCoins, Percent, ShoppingBag, UserRound } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { StatCard } from "@/shared/components/StatCard";
 
 import { useAdminMarketplaceSalesOverview } from "../hooks";
-import {
-  formatCompactCurrency,
-  formatCurrency,
-  formatNumber,
-} from "../utils/billing-formatters";
 
 export function BillingMarketplaceSalesCards() {
+  const t = useTranslations("billing.salesOverview");
+  const tCommon = useTranslations("common");
+  const format = useFormat();
+  const errorText = useApiErrorMessage();
   const query = useAdminMarketplaceSalesOverview();
   const data = query.data;
 
   const money = (value: number | undefined) =>
     data && value !== undefined
-      ? formatCompactCurrency(value, data.currency)
+      ? format.compactCurrency(value, data.currency)
       : "—";
 
   const exactMoney = (value: number | undefined) =>
-    data && value !== undefined ? formatCurrency(value, data.currency) : undefined;
+    data && value !== undefined
+      ? format.currency(value, data.currency)
+      : undefined;
 
   const metrics = [
     {
-      label: "Commission revenue this month",
+      id: "commission",
+      label: t("commission"),
       value: money(data?.thisMonth.platformRevenue),
       valueTitle: exactMoney(data?.thisMonth.platformRevenue),
-      detail: `${money(data?.allTime.platformRevenue)} all time`,
+      detail: t("allTime", { value: money(data?.allTime.platformRevenue) }),
       icon: Percent,
       iconClassName: "bg-emerald-50 text-emerald-600",
     },
     {
-      label: "Template sales this month",
+      id: "sales",
+      label: t("sales"),
       value: money(data?.thisMonth.grossSales),
       valueTitle: exactMoney(data?.thisMonth.grossSales),
-      detail: `${money(data?.allTime.grossSales)} all time · paid by buyers`,
+      detail: t("salesAllTime", { value: money(data?.allTime.grossSales) }),
       icon: ShoppingBag,
       iconClassName: "bg-blue-50 text-blue-600",
     },
     {
-      label: "Creator earnings this month",
+      id: "earnings",
+      label: t("earnings"),
       value: money(data?.thisMonth.creatorEarnings),
       valueTitle: exactMoney(data?.thisMonth.creatorEarnings),
-      detail: `${money(data?.allTime.creatorEarnings)} all time · owed to creators`,
+      detail: t("earningsAllTime", {
+        value: money(data?.allTime.creatorEarnings),
+      }),
       icon: UserRound,
       iconClassName: "bg-violet-50 text-violet-600",
     },
     {
-      label: "Paid template orders this month",
-      value: data ? formatNumber(data.thisMonth.paidPurchases) : "—",
+      id: "orders",
+      label: t("orders"),
+      value: data ? format.number(data.thisMonth.paidPurchases) : "—",
       detail: data
-        ? `${formatNumber(data.allTime.paidPurchases)} all time`
-        : "Paid marketplace purchases",
+        ? t("allTime", { value: format.number(data.allTime.paidPurchases) })
+        : t("ordersHint"),
       icon: HandCoins,
       iconClassName: "bg-amber-50 text-amber-600",
     },
@@ -62,9 +72,7 @@ export function BillingMarketplaceSalesCards() {
     return (
       <Card className="border-rose-200 bg-rose-50/50 shadow-none">
         <CardContent className="p-4 text-sm text-rose-700">
-          {query.error instanceof Error
-            ? query.error.message
-            : "Unable to load marketplace sales"}
+          {errorText(query.error, t("loadFailed"))}
         </CardContent>
       </Card>
     );
@@ -72,11 +80,11 @@ export function BillingMarketplaceSalesCards() {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {metrics.map((metric) => (
+      {metrics.map(({ id, ...metric }) => (
         <StatCard
-          key={metric.label}
+          key={id}
           {...metric}
-          detail={query.isPending ? "Loading…" : metric.detail}
+          detail={query.isPending ? tCommon("loading") : metric.detail}
           isLoading={query.isPending}
         />
       ))}

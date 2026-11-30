@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { LoaderCircle, RefreshCw } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 
 import { useUpdateAdminBillingPlanPricing } from "../hooks";
 import type {
@@ -11,8 +14,9 @@ import type {
   AdminBillingPlanPrice,
   UpdateAdminBillingPlanPricingInput,
 } from "../types";
-import { formatCurrency } from "../utils/billing-formatters";
 import {
+  MAX_MONTHLY_AMOUNT,
+  PRICE_STEP,
   calculateYearlyAmount,
   formatDiscount,
   getPlanPricing,
@@ -33,6 +37,9 @@ interface PricingFieldsProps {
   onSave: (input: UpdateAdminBillingPlanPricingInput) => void;
 }
 
+// Errors keep a key, not a sentence, so a shown error follows the language.
+type PricingError = "amount" | "discount" | "unchanged";
+
 function PricingFields({
   monthly,
   yearly,
@@ -41,11 +48,13 @@ function PricingFields({
   onEdit,
   onSave,
 }: PricingFieldsProps) {
+  const t = useTranslations("billing.pricing");
+  const format = useFormat();
   const [amountText, setAmountText] = useState(String(monthly.amount));
   const [discountText, setDiscountText] = useState(
     formatDiscount(yearlyDiscountBps),
   );
-  const [formError, setFormError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<PricingError | null>(null);
 
   const newAmount = parseMonthlyAmount(amountText);
   const newDiscount = parseDiscountBps(discountText);
@@ -58,21 +67,17 @@ function PricingFields({
 
   function handleSave() {
     if (newAmount === null) {
-      setFormError(
-        "Monthly price must be from 1,000 to 1,000,000,000 ₫, in steps of 1,000 ₫.",
-      );
+      setFormError("amount");
       return;
     }
 
     if (newDiscount === null) {
-      setFormError(
-        "Discount must be from 0% to 90%, with up to 2 decimal places.",
-      );
+      setFormError("discount");
       return;
     }
 
     if (newAmount === monthly.amount && newDiscount === yearlyDiscountBps) {
-      setFormError("Change the price or discount before saving.");
+      setFormError("unchanged");
       return;
     }
 
@@ -98,7 +103,9 @@ function PricingFields({
     <div className="space-y-4 rounded-lg border p-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="billing-plan-monthly-price">Monthly price (₫)</Label>
+          <Label htmlFor="billing-plan-monthly-price">
+            {t("monthlyPrice")}
+          </Label>
 
           <Input
             {...inputProps}
@@ -113,7 +120,7 @@ function PricingFields({
 
         <div className="space-y-2">
           <Label htmlFor="billing-plan-yearly-discount">
-            12-month discount (%)
+            {t("yearlyDiscount")}
           </Label>
 
           <Input
@@ -130,14 +137,14 @@ function PricingFields({
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm">
-          Yearly price:{" "}
+          {t("yearlyPrice")}{" "}
           <output
             htmlFor="billing-plan-monthly-price billing-plan-yearly-discount"
             className="font-semibold"
           >
             {newAmount === null || newDiscount === null
               ? "—"
-              : formatCurrency(
+              : format.currency(
                   calculateYearlyAmount(newAmount, newDiscount),
                   monthly.currency,
                 )}
@@ -155,13 +162,17 @@ function PricingFields({
           ) : (
             <RefreshCw className="size-4" />
           )}
-          Update prices
+          {t("update")}
         </Button>
       </div>
 
       {formError ? (
         <p role="alert" className="text-xs text-rose-600">
-          {formError}
+          {t(`errors.${formError}`, {
+            min: PRICE_STEP,
+            max: MAX_MONTHLY_AMOUNT,
+            step: PRICE_STEP,
+          })}
         </p>
       ) : null}
     </div>
@@ -171,18 +182,20 @@ function PricingFields({
 export function BillingPlanPricesEditor({
   plan,
 }: BillingPlanPricesEditorProps) {
+  const t = useTranslations("billing.pricing");
+  const tPlans = useTranslations("billing.plans");
+  const format = useFormat();
+  const errorText = useApiErrorMessage();
   const mutation = useUpdateAdminBillingPlanPricing(plan.id);
   const pricing = getPlanPricing(plan);
 
   return (
     <div>
       <div className="mb-4">
-        <h3 className="text-sm font-semibold">Prices</h3>
+        <h3 className="text-sm font-semibold">{t("title")}</h3>
 
         <p className="mt-1 text-xs text-muted-foreground">
-          These prices apply to every payment method. The yearly price is 12
-          months minus the discount, rounded to the nearest 1,000 ₫. Old prices
-          are kept for billing history.
+          {t("description", { step: PRICE_STEP })}
         </p>
       </div>
 
@@ -200,20 +213,25 @@ export function BillingPlanPricesEditor({
             .filter((price) => price.isActive)
             .map((price) => (
               <p key={price.id}>
-                {price.billingInterval === "MONTHLY" ? "Monthly" : "Yearly"}:{" "}
+                {tPlans(
+                  price.billingInterval === "MONTHLY"
+                    ? "interval.MONTHLY"
+                    : "interval.YEARLY",
+                )}
+                :{" "}
                 <span className="font-semibold text-foreground">
-                  {formatCurrency(price.amount, price.currency)}
+                  {format.currency(price.amount, price.currency)}
                 </span>
               </p>
             ))}
 
-          <p>{pricing.lockedReason}</p>
+          <p>{t(`locked.${pricing.lockedReason}`)}</p>
         </div>
       )}
 
       {mutation.error ? (
         <p role="alert" className="mt-2 text-xs text-rose-600">
-          {mutation.error.message}
+          {errorText(mutation.error, t("updateFailed"))}
         </p>
       ) : null}
     </div>

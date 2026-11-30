@@ -1,5 +1,6 @@
 import { Search, Settings2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "use-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,10 +26,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminBillingPlans } from "../hooks/useAdminBillingPlans";
 import type { AdminBillingPlan, BillingInterval } from "../types/billing.types";
-import { formatCurrency, formatDateTime } from "../utils/billing-formatters";
-import { formatDiscount } from "../utils/plan-pricing";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingPlanManageDialog } from "./BillingPlanManageDialog";
 
@@ -43,6 +44,8 @@ interface PriceListProps {
 }
 
 function PriceList({ plan, interval }: PriceListProps) {
+  const t = useTranslations("billing.plans");
+  const format = useFormat();
   const discountBps =
     interval === "YEARLY" ? (plan.yearlyDiscountBps ?? 0) : 0;
   const intervalPrices = plan.prices.filter(
@@ -52,7 +55,7 @@ function PriceList({ plan, interval }: PriceListProps) {
   if (intervalPrices.length === 0) {
     return (
       <span className="text-xs text-muted-foreground">
-        No {interval.toLowerCase()} price
+        {t(`noPrice.${interval}`)}
       </span>
     );
   }
@@ -66,7 +69,7 @@ function PriceList({ plan, interval }: PriceListProps) {
         >
           <div className="flex items-center justify-between gap-3">
             <span className="whitespace-nowrap text-sm font-medium">
-              {formatCurrency(price.amount, price.currency)}
+              {format.currency(price.amount, price.currency)}
             </span>
 
             {discountBps > 0 && price.currency === "VND" ? (
@@ -74,7 +77,7 @@ function PriceList({ plan, interval }: PriceListProps) {
                 variant="outline"
                 className="rounded-md border-emerald-200 bg-emerald-50 text-[10px] text-emerald-700"
               >
-                {formatDiscount(discountBps)}% off
+                {t("discountOff", { discount: discountBps / 100 })}
               </Badge>
             ) : null}
           </div>
@@ -85,6 +88,10 @@ function PriceList({ plan, interval }: PriceListProps) {
 }
 
 export function BillingPlansTable() {
+  const t = useTranslations("billing.plans");
+  const tCommon = useTranslations("common");
+  const format = useFormat();
+  const errorText = useApiErrorMessage();
   const [page, setPage] = useState(1);
   const [draftSearch, setDraftSearch] = useState("");
   const [search, setSearch] = useState("");
@@ -133,16 +140,15 @@ export function BillingPlansTable() {
         <CardHeader className="border-b py-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <CardTitle>Plans &amp; prices</CardTitle>
+              <CardTitle>{t("title")}</CardTitle>
 
-              <CardDescription>
-                Review plan visibility, feature limits, and the monthly and
-                yearly prices used for every payment method.
-              </CardDescription>
+              <CardDescription>{t("description")}</CardDescription>
             </div>
 
             {query.isFetching ? (
-              <span className="text-xs text-muted-foreground">Updating…</span>
+              <span className="text-xs text-muted-foreground">
+                {tCommon("updating")}
+              </span>
             ) : null}
           </div>
         </CardHeader>
@@ -156,12 +162,12 @@ export function BillingPlansTable() {
                 value={draftSearch}
                 onChange={(event) => setDraftSearch(event.target.value)}
                 className="pl-9"
-                placeholder="Search plan name, code or ID..."
+                placeholder={t("searchPlaceholder")}
               />
             </div>
 
             <Button type="submit" variant="outline">
-              Search
+              {tCommon("search")}
             </Button>
           </form>
 
@@ -174,13 +180,13 @@ export function BillingPlansTable() {
               }}
             >
               <SelectTrigger className="w-40">
-                <SelectValue placeholder="Interval" />
+                <SelectValue placeholder={t("filters.interval")} />
               </SelectTrigger>
 
               <SelectContent>
-                <SelectItem value="ALL">All intervals</SelectItem>
-                <SelectItem value="MONTHLY">Monthly</SelectItem>
-                <SelectItem value="YEARLY">Yearly</SelectItem>
+                <SelectItem value="ALL">{t("filters.allIntervals")}</SelectItem>
+                <SelectItem value="MONTHLY">{t("interval.MONTHLY")}</SelectItem>
+                <SelectItem value="YEARLY">{t("interval.YEARLY")}</SelectItem>
               </SelectContent>
             </Select>
 
@@ -192,13 +198,13 @@ export function BillingPlansTable() {
               }}
             >
               <SelectTrigger className="w-40">
-                <SelectValue placeholder="Activity" />
+                <SelectValue placeholder={t("filters.activity")} />
               </SelectTrigger>
 
               <SelectContent>
-                <SelectItem value="ALL">All activity</SelectItem>
-                <SelectItem value="ACTIVE">Active</SelectItem>
-                <SelectItem value="INACTIVE">Inactive</SelectItem>
+                <SelectItem value="ALL">{t("filters.allActivity")}</SelectItem>
+                <SelectItem value="ACTIVE">{t("active")}</SelectItem>
+                <SelectItem value="INACTIVE">{t("inactive")}</SelectItem>
               </SelectContent>
             </Select>
 
@@ -210,13 +216,13 @@ export function BillingPlansTable() {
               }}
             >
               <SelectTrigger className="w-40">
-                <SelectValue placeholder="Visibility" />
+                <SelectValue placeholder={t("filters.visibility")} />
               </SelectTrigger>
 
               <SelectContent>
-                <SelectItem value="ALL">All visibility</SelectItem>
-                <SelectItem value="PUBLIC">Public</SelectItem>
-                <SelectItem value="PRIVATE">Private</SelectItem>
+                <SelectItem value="ALL">{t("filters.allVisibility")}</SelectItem>
+                <SelectItem value="PUBLIC">{t("public")}</SelectItem>
+                <SelectItem value="PRIVATE">{t("private")}</SelectItem>
               </SelectContent>
             </Select>
 
@@ -226,7 +232,7 @@ export function BillingPlansTable() {
                 variant="ghost"
                 onClick={handleResetFilters}
               >
-                Reset filters
+                {t("filters.reset")}
               </Button>
             ) : null}
           </div>
@@ -236,17 +242,27 @@ export function BillingPlansTable() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="min-w-64 pl-6">Plan</TableHead>
+                <TableHead className="min-w-64 pl-6">
+                  {t("columns.plan")}
+                </TableHead>
 
-                <TableHead className="min-w-44">Availability</TableHead>
+                <TableHead className="min-w-44">
+                  {t("columns.availability")}
+                </TableHead>
 
-                <TableHead className="min-w-52">Monthly price</TableHead>
+                <TableHead className="min-w-52">
+                  {t("columns.monthlyPrice")}
+                </TableHead>
 
-                <TableHead className="min-w-52">Yearly price</TableHead>
+                <TableHead className="min-w-52">
+                  {t("columns.yearlyPrice")}
+                </TableHead>
 
-                <TableHead className="min-w-44">Updated</TableHead>
+                <TableHead className="min-w-44">{t("columns.updated")}</TableHead>
 
-                <TableHead className="w-28 pr-6 text-right">Actions</TableHead>
+                <TableHead className="w-28 pr-6 text-right">
+                  {t("columns.actions")}
+                </TableHead>
               </TableRow>
             </TableHeader>
 
@@ -257,7 +273,7 @@ export function BillingPlansTable() {
                     colSpan={6}
                     className="h-32 text-center text-muted-foreground"
                   >
-                    Loading plans…
+                    {t("loading")}
                   </TableCell>
                 </TableRow>
               ) : query.isError ? (
@@ -266,9 +282,7 @@ export function BillingPlansTable() {
                     colSpan={6}
                     className="h-32 text-center text-rose-600"
                   >
-                    {query.error instanceof Error
-                      ? query.error.message
-                      : "Unable to load billing plans"}
+                    {errorText(query.error, t("loadFailed"))}
                   </TableCell>
                 </TableRow>
               ) : items.length === 0 ? (
@@ -277,7 +291,7 @@ export function BillingPlansTable() {
                     colSpan={6}
                     className="h-32 text-center text-muted-foreground"
                   >
-                    No plans found.
+                    {t("empty")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -296,7 +310,7 @@ export function BillingPlansTable() {
                       </div>
 
                       <p className="mt-1 max-w-80 text-xs text-muted-foreground">
-                        {plan.description ?? "No description"}
+                        {plan.description ?? t("noDescription")}
                       </p>
 
                       <p className="mt-1 font-mono text-[11px] text-muted-foreground">
@@ -314,7 +328,7 @@ export function BillingPlansTable() {
                               : "rounded-md border-slate-200 bg-slate-100 text-slate-600"
                           }
                         >
-                          {plan.isActive ? "Active" : "Inactive"}
+                          {plan.isActive ? t("active") : t("inactive")}
                         </Badge>
 
                         <Badge
@@ -325,16 +339,15 @@ export function BillingPlansTable() {
                               : "rounded-md border-amber-200 bg-amber-50 text-amber-700"
                           }
                         >
-                          {plan.isPublic ? "Public" : "Private"}
+                          {plan.isPublic ? t("public") : t("private")}
                         </Badge>
                       </div>
 
                       <p className="mt-2 text-xs text-muted-foreground">
-                        {plan.prices.filter((price) => price.isActive).length}{" "}
-                        {plan.prices.filter((price) => price.isActive)
-                          .length === 1
-                          ? "active price"
-                          : "active prices"}
+                        {t("activePrices", {
+                          count: plan.prices.filter((price) => price.isActive)
+                            .length,
+                        })}
                       </p>
                     </TableCell>
 
@@ -347,7 +360,7 @@ export function BillingPlansTable() {
                     </TableCell>
 
                     <TableCell className="text-xs">
-                      {formatDateTime(plan.updatedAt)}
+                      {format.dateTime(plan.updatedAt)}
                     </TableCell>
 
                     <TableCell className="pr-6 text-right">
@@ -358,7 +371,7 @@ export function BillingPlansTable() {
                         onClick={() => setSelectedPlanId(plan.id)}
                       >
                         <Settings2 className="size-4" />
-                        Manage
+                        {t("manage")}
                       </Button>
                     </TableCell>
                   </TableRow>

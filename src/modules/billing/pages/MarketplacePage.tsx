@@ -1,6 +1,7 @@
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { RefreshCw } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -23,6 +24,8 @@ function isMarketplaceTab(value: string | null): value is MarketplaceTab {
 }
 
 export function MarketplacePage() {
+	const t = useTranslations("billing.pages");
+	const tNav = useTranslations("navigation");
 	const [searchParams, setSearchParams] = useSearchParams();
 	const queryClient = useQueryClient();
 
@@ -58,9 +61,9 @@ export function MarketplacePage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='SaaS & operations'
-				title='Marketplace'
-				description='Monitor template sales, reconcile purchases that need review and manage the marketplace commission rate.'
+				eyebrow={tNav("groups.operations")}
+				title={tNav("items.marketplace")}
+				description={t("marketplaceDescription")}
 				actions={
 					<Button
 						variant='outline'
@@ -74,7 +77,7 @@ export function MarketplacePage() {
 							)}
 						/>
 
-						{isRefreshing ? "Refreshing..." : "Refresh data"}
+						{isRefreshing ? t("refreshing") : t("refresh")}
 					</Button>
 				}
 			/>
@@ -90,10 +93,10 @@ export function MarketplacePage() {
 					className='gap-6'
 				>
 					<TabsList className='max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
-						<TabsTrigger value='sales'>Sales</TabsTrigger>
+						<TabsTrigger value='sales'>{t("tabs.sales")}</TabsTrigger>
 
 						<TabsTrigger value='reconcile'>
-							To reconcile
+							{t("tabs.reconcile")}
 							{pendingReconciliation > 0 ? (
 								<span className='rounded-full bg-amber-100 px-1.5 text-xs font-medium text-amber-700'>
 									{pendingReconciliation}
@@ -102,7 +105,7 @@ export function MarketplacePage() {
 						</TabsTrigger>
 
 						<TabsTrigger value='commission'>
-							Commission rate
+							{t("tabs.commission")}
 						</TabsTrigger>
 					</TabsList>
 

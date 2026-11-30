@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { LoaderCircle, Save } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 import { BillingPlanPricesEditor } from "./BillingPlanPricesEditor";
 
 import { useAdminBillingPlan, useUpdateAdminBillingPlan } from "../hooks";
@@ -37,6 +39,12 @@ interface BillingPlanEditorProps {
 
 type FeatureDraftValue = string | boolean;
 type FeatureDrafts = Record<string, FeatureDraftValue>;
+
+// Errors keep a key, not a sentence, so a shown error follows the language.
+type FormError =
+  | { key: "nameRequired" | "nameTooLong" | "descriptionTooLong" }
+  | { key: "featureNotNumber" | "featureEmpty" | "featureTooLong"; feature: string }
+  | { key: "api"; error: unknown };
 
 function getInitialFeatureValue(
   feature: AdminBillingPlanFeature,
@@ -61,15 +69,10 @@ function createFeatureDrafts(plan: AdminBillingPlanDetail): FeatureDrafts {
   );
 }
 
-function getErrorMessage(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return "Unable to update billing plan";
-}
-
 function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
+  const t = useTranslations("billing.manage");
+  const tCommon = useTranslations("common");
+  const errorText = useApiErrorMessage();
   const updatePlanMutation = useUpdateAdminBillingPlan();
 
   const [name, setName] = useState(plan.name);
@@ -79,7 +82,7 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
   const [featureValues, setFeatureValues] = useState<FeatureDrafts>(() =>
     createFeatureDrafts(plan),
   );
-  const [formError, setFormError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<FormError | null>(null);
 
   function updateFeatureValue(featureId: string, value: FeatureDraftValue) {
     setFeatureValues((current) => ({
@@ -113,7 +116,7 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
           !Number.isSafeInteger(numberValue) ||
           numberValue < 0
         ) {
-          setFormError(`${feature.name} must be a non-negative whole number.`);
+          setFormError({ key: "featureNotNumber", feature: feature.name });
 
           return null;
         }
@@ -127,13 +130,13 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
       }
 
       if (textValue.length === 0) {
-        setFormError(`${feature.name} cannot be empty.`);
+        setFormError({ key: "featureEmpty", feature: feature.name });
 
         return null;
       }
 
       if (textValue.length > 1000) {
-        setFormError(`${feature.name} cannot exceed 1000 characters.`);
+        setFormError({ key: "featureTooLong", feature: feature.name });
 
         return null;
       }
@@ -154,19 +157,19 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
     const normalizedName = name.trim();
 
     if (!normalizedName) {
-      setFormError("Plan name is required.");
+      setFormError({ key: "nameRequired" });
       return;
     }
 
     if (normalizedName.length > 150) {
-      setFormError("Plan name cannot exceed 150 characters.");
+      setFormError({ key: "nameTooLong" });
       return;
     }
 
     const normalizedDescription = description.trim();
 
     if (normalizedDescription.length > 2000) {
-      setFormError("Plan description cannot exceed 2000 characters.");
+      setFormError({ key: "descriptionTooLong" });
       return;
     }
 
@@ -190,25 +193,34 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
 
       onClose();
     } catch (error) {
-      setFormError(getErrorMessage(error));
+      setFormError({ key: "api", error });
     }
   }
+
+  const formErrorText =
+    formError === null
+      ? null
+      : formError.key === "api"
+        ? errorText(formError.error, t("saveFailed"))
+        : "feature" in formError
+          ? t(`errors.${formError.key}`, { feature: formError.feature })
+          : t(`errors.${formError.key}`);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="billing-plan-code">Plan code</Label>
+          <Label htmlFor="billing-plan-code">{t("code")}</Label>
 
           <Input id="billing-plan-code" value={plan.code} disabled />
 
           <p className="text-xs text-muted-foreground">
-            Plan code cannot be changed.
+            {t("codeLocked")}
           </p>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="billing-plan-name">Plan name</Label>
+          <Label htmlFor="billing-plan-name">{t("name")}</Label>
 
           <Input
             id="billing-plan-name"
@@ -220,7 +232,9 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
         </div>
 
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="billing-plan-description">Description</Label>
+          <Label htmlFor="billing-plan-description">
+            {t("descriptionLabel")}
+          </Label>
 
           <textarea
             id="billing-plan-description"
@@ -228,7 +242,7 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
             maxLength={2000}
             disabled={updatePlanMutation.isPending}
             onChange={(event) => setDescription(event.target.value)}
-            placeholder="Describe this billing plan..."
+            placeholder={t("descriptionPlaceholder")}
             className="border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 min-h-24 w-full resize-y rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50"
           />
         </div>
@@ -237,10 +251,10 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
           <div>
-            <p className="text-sm font-medium">Active plan</p>
+            <p className="text-sm font-medium">{t("activeTitle")}</p>
 
             <p className="mt-1 text-xs text-muted-foreground">
-              Allows this plan to be used by the billing system.
+              {t("activeHint")}
             </p>
           </div>
 
@@ -253,10 +267,10 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
 
         <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
           <div>
-            <p className="text-sm font-medium">Public plan</p>
+            <p className="text-sm font-medium">{t("publicTitle")}</p>
 
             <p className="mt-1 text-xs text-muted-foreground">
-              Displays this plan to workspace users.
+              {t("publicHint")}
             </p>
           </div>
 
@@ -276,10 +290,10 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
 
       <div>
         <div className="mb-4">
-          <h3 className="text-sm font-semibold">Plan features</h3>
+          <h3 className="text-sm font-semibold">{t("featuresTitle")}</h3>
 
           <p className="mt-1 text-xs text-muted-foreground">
-            Configure the limits and capabilities included in this plan.
+            {t("featuresHint")}
           </p>
         </div>
 
@@ -313,13 +327,13 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
                           variant="outline"
                           className="rounded-md border-amber-200 bg-amber-50 text-[10px] text-amber-700"
                         >
-                          Not configured
+                          {t("notConfigured")}
                         </Badge>
                       ) : null}
                     </div>
 
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {feature.description ?? "No feature description"}
+                      {feature.description ?? t("noFeatureDescription")}
                     </p>
                   </div>
 
@@ -327,7 +341,7 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
                     {feature.valueType === "BOOLEAN" ? (
                       <div className="flex h-9 items-center justify-between rounded-md border px-3">
                         <span className="text-sm">
-                          {draftValue === true ? "Enabled" : "Disabled"}
+                          {draftValue === true ? t("enabled") : t("disabled")}
                         </span>
 
                         <Switch
@@ -360,9 +374,9 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
         </div>
       </div>
 
-      {formError ? (
+      {formErrorText ? (
         <div className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
-          {formError}
+          {formErrorText}
         </div>
       ) : null}
 
@@ -373,7 +387,7 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
           disabled={updatePlanMutation.isPending}
           onClick={onClose}
         >
-          Cancel
+          {tCommon("cancel")}
         </Button>
 
         <Button type="submit" disabled={updatePlanMutation.isPending}>
@@ -383,7 +397,7 @@ function BillingPlanEditor({ plan, onClose }: BillingPlanEditorProps) {
             <Save className="size-4" />
           )}
 
-          {updatePlanMutation.isPending ? "Saving..." : "Save changes"}
+          {updatePlanMutation.isPending ? tCommon("saving") : t("save")}
         </Button>
       </DialogFooter>
     </form>
@@ -395,6 +409,9 @@ export function BillingPlanManageDialog({
   open,
   onOpenChange,
 }: BillingPlanManageDialogProps) {
+  const t = useTranslations("billing.manage");
+  const tCommon = useTranslations("common");
+  const errorText = useApiErrorMessage();
   const planQuery = useAdminBillingPlan(open ? planId : null);
 
   function closeDialog() {
@@ -405,24 +422,20 @@ export function BillingPlanManageDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Manage billing plan</DialogTitle>
+          <DialogTitle>{t("title")}</DialogTitle>
 
-          <DialogDescription>
-            Review and update plan information, availability and feature limits.
-          </DialogDescription>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
 
         {planQuery.isPending ? (
           <div className="flex min-h-56 items-center justify-center gap-2 text-sm text-muted-foreground">
             <LoaderCircle className="size-4 animate-spin" />
-            Loading plan details…
+            {t("loading")}
           </div>
         ) : planQuery.isError ? (
           <div className="space-y-4 py-8 text-center">
             <p className="text-sm text-rose-600">
-              {planQuery.error instanceof Error
-                ? planQuery.error.message
-                : "Unable to load billing plan"}
+              {errorText(planQuery.error, t("loadFailed"))}
             </p>
 
             <Button
@@ -430,7 +443,7 @@ export function BillingPlanManageDialog({
               variant="outline"
               onClick={() => void planQuery.refetch()}
             >
-              Try again
+              {tCommon("tryAgain")}
             </Button>
           </div>
         ) : planQuery.data ? (

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,19 +25,36 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { codeLabel } from "@/i18n/code-label";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 
 import { useAdminBillingPaymentOrders } from "../hooks/useAdminBillingPaymentOrders";
 import type {
 	BillingProvider,
 	PaymentOrderStatus,
 } from "../types/billing.types";
-import { formatCurrency, formatDateTime, formatProvider } from "../utils/billing-formatters";
+import { BILLING_INTERVALS } from "../utils/billing-codes";
+import { formatProvider } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingStatusBadge } from "./BillingStatusBadge";
 
 const PAGE_SIZE = 10;
 
+const ORDER_STATUSES = [
+	"PENDING",
+	"PAID",
+	"FAILED",
+	"EXPIRED",
+	"CANCELED",
+] as const satisfies readonly PaymentOrderStatus[];
+
 export function BillingPaymentOrdersTable() {
+	const t = useTranslations("billing.orders");
+	const tBilling = useTranslations("billing");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 	const [page, setPage] = useState(1);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
@@ -64,16 +82,13 @@ export function BillingPaymentOrdersTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>Payment orders</CardTitle>
-						<CardDescription>
-							Review Stripe payment attempts, amounts
-							and effective processing status.
-						</CardDescription>
+						<CardTitle>{t("title")}</CardTitle>
+						<CardDescription>{t("description")}</CardDescription>
 					</div>
 
 					{query.isFetching ? (
 						<span className='text-xs text-muted-foreground'>
-							Updating…
+							{tCommon("updating")}
 						</span>
 					) : null}
 				</div>
@@ -93,12 +108,12 @@ export function BillingPaymentOrdersTable() {
 								setDraftSearch(event.target.value)
 							}
 							className='pl-9'
-							placeholder='Search order code, workspace, plan or ID...'
+							placeholder={t("searchPlaceholder")}
 						/>
 					</div>
 
 					<Button type='submit' variant='outline'>
-						Search
+						{tCommon("search")}
 					</Button>
 				</form>
 
@@ -111,16 +126,18 @@ export function BillingPaymentOrdersTable() {
 						}}
 					>
 						<SelectTrigger className='w-44'>
-							<SelectValue placeholder='Status' />
+							<SelectValue placeholder={tBilling("filters.status")} />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All statuses</SelectItem>
-							<SelectItem value='PENDING'>Pending</SelectItem>
-							<SelectItem value='PAID'>Paid</SelectItem>
-							<SelectItem value='FAILED'>Failed</SelectItem>
-							<SelectItem value='EXPIRED'>Expired</SelectItem>
-							<SelectItem value='CANCELED'>Canceled</SelectItem>
+							<SelectItem value='ALL'>
+								{tBilling("filters.allStatuses")}
+							</SelectItem>
+							{ORDER_STATUSES.map((value) => (
+								<SelectItem key={value} value={value}>
+									{tBilling(`statusFilter.${value}`)}
+								</SelectItem>
+							))}
 						</SelectContent>
 					</Select>
 
@@ -132,11 +149,13 @@ export function BillingPaymentOrdersTable() {
 						}}
 					>
 						<SelectTrigger className='w-40'>
-							<SelectValue placeholder='Provider' />
+							<SelectValue placeholder={tBilling("filters.provider")} />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All providers</SelectItem>
+							<SelectItem value='ALL'>
+								{tBilling("filters.allProviders")}
+							</SelectItem>
 							<SelectItem value='STRIPE'>Stripe</SelectItem>
 						</SelectContent>
 					</Select>
@@ -148,16 +167,22 @@ export function BillingPaymentOrdersTable() {
 					<TableHeader>
 						<TableRow>
 							<TableHead className='min-w-72 pl-6'>
-								Order
+								{t("columns.order")}
 							</TableHead>
 							<TableHead className='min-w-52'>
-								Workspace
+								{tBilling("columns.workspace")}
 							</TableHead>
-							<TableHead className='min-w-44'>Plan</TableHead>
-							<TableHead className='min-w-32'>Amount</TableHead>
-							<TableHead>Status</TableHead>
-							<TableHead>Provider</TableHead>
-							<TableHead className='min-w-52'>Timeline</TableHead>
+							<TableHead className='min-w-44'>
+								{tBilling("columns.plan")}
+							</TableHead>
+							<TableHead className='min-w-32'>
+								{tBilling("columns.amount")}
+							</TableHead>
+							<TableHead>{tBilling("columns.status")}</TableHead>
+							<TableHead>{tBilling("columns.provider")}</TableHead>
+							<TableHead className='min-w-52'>
+								{t("columns.timeline")}
+							</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -168,7 +193,7 @@ export function BillingPaymentOrdersTable() {
 									colSpan={7}
 									className='h-32 text-center text-muted-foreground'
 								>
-									Loading payment orders…
+									{t("loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
@@ -177,9 +202,7 @@ export function BillingPaymentOrdersTable() {
 									colSpan={7}
 									className='h-32 text-center text-rose-600'
 								>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load payment orders"}
+									{errorText(query.error, t("loadFailed"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
@@ -188,7 +211,7 @@ export function BillingPaymentOrdersTable() {
 									colSpan={7}
 									className='h-32 text-center text-muted-foreground'
 								>
-									No payment orders found.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -220,13 +243,18 @@ export function BillingPaymentOrdersTable() {
 										</p>
 
 										<p className='mt-0.5 text-xs text-muted-foreground'>
-											{order.planPrice.billingInterval}
+											{codeLabel(
+												BILLING_INTERVALS,
+												order.planPrice.billingInterval,
+												(known) =>
+													tBilling(`intervalCode.${known}`),
+											)}
 										</p>
 									</TableCell>
 
 									<TableCell>
 										<p className='font-medium'>
-											{formatCurrency(
+											{format.currency(
 												order.amount,
 												order.currency,
 											)}
@@ -235,11 +263,12 @@ export function BillingPaymentOrdersTable() {
 										{order.planPrice.amount !==
 										order.amount ? (
 											<p className='mt-0.5 text-xs text-muted-foreground'>
-												Plan price:{" "}
-												{formatCurrency(
-													order.planPrice.amount,
-													order.planPrice.currency,
-												)}
+												{t("planPrice", {
+													price: format.currency(
+														order.planPrice.amount,
+														order.planPrice.currency,
+													),
+												})}
 											</p>
 										) : null}
 									</TableCell>
@@ -260,9 +289,9 @@ export function BillingPaymentOrdersTable() {
 										<div className='space-y-1 text-xs'>
 											<p>
 												<span className='text-muted-foreground'>
-													Created:{" "}
+													{t("created")}{" "}
 												</span>
-												{formatDateTime(
+												{format.dateTime(
 													order.createdAt,
 												)}
 											</p>
@@ -270,9 +299,9 @@ export function BillingPaymentOrdersTable() {
 											{order.paidAt ? (
 												<p>
 													<span className='text-muted-foreground'>
-														Paid:{" "}
+														{t("paid")}{" "}
 													</span>
-													{formatDateTime(
+													{format.dateTime(
 														order.paidAt,
 													)}
 												</p>
@@ -284,10 +313,10 @@ export function BillingPaymentOrdersTable() {
 													<span className='text-muted-foreground'>
 														{order.status ===
 														"EXPIRED"
-															? "Expired: "
-															: "Expires: "}
+															? t("expired")
+															: t("expires")}{" "}
 													</span>
-													{formatDateTime(
+													{format.dateTime(
 														order.expiresAt,
 													)}
 												</p>

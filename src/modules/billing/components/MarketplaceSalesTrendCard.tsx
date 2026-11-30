@@ -1,30 +1,31 @@
+import { useTranslations } from "use-intl";
+
+import { useFormat } from "@/i18n/use-format";
 import { TrendChartCard, type TrendSeries } from "@/shared/components/TrendChartCard";
 import { useTrendPeriod } from "@/shared/hooks/use-trend-period";
 
 import { useAdminMarketplaceSalesTrend } from "../hooks";
-import {
-  formatCurrency,
-  formatNumber,
-} from "../utils/billing-formatters";
 
 export function MarketplaceSalesTrendCard() {
+  const t = useTranslations("billing.salesTrend");
+  const format = useFormat();
   const { days, setDays } = useTrendPeriod();
   const trend = useAdminMarketplaceSalesTrend(days);
   const currency = trend.data?.currency ?? "VND";
   const totals = trend.data?.totals;
-  const money = (value: number) => formatCurrency(value, currency);
+  const money = (value: number) => format.currency(value, currency);
 
   const series: TrendSeries[] = [
     {
       key: "grossSales",
-      label: "Template sales",
+      label: t("sales"),
       color: "#3b82f6",
       type: "bar",
       format: money,
     },
     {
       key: "platformFees",
-      label: "Platform commission",
+      label: t("commission"),
       color: "#10b981",
       type: "line",
       format: money,
@@ -33,8 +34,8 @@ export function MarketplaceSalesTrendCard() {
 
   return (
     <TrendChartCard
-      title="Template sales per day"
-      description="Paid template purchases by payment day and the commission the platform kept. Days are UTC."
+      title={t("title")}
+      description={t("description")}
       data={trend.data?.byDay}
       series={series}
       days={days}
@@ -43,7 +44,12 @@ export function MarketplaceSalesTrendCard() {
       error={trend.error}
       summary={
         totals
-          ? `${money(totals.grossSales)} from ${formatNumber(totals.orders)} paid orders · ${money(totals.platformFees)} commission in the last ${days} days`
+          ? t("summary", {
+              sales: money(totals.grossSales),
+              orders: totals.orders,
+              commission: money(totals.platformFees),
+              days,
+            })
           : null
       }
     />

@@ -1,18 +1,10 @@
+import { useTranslations } from "use-intl";
+
 import { Badge } from "@/components/ui/badge";
+import { codeLabel } from "@/i18n/code-label";
 import { cn } from "@/lib/utils";
 
-import type {
-	BillingWebhookStatus,
-	PaymentOrderStatus,
-	PaymentTransactionStatus,
-	SubscriptionStatus,
-} from "../types";
-
-type BillingStatus =
-	| BillingWebhookStatus
-	| PaymentOrderStatus
-	| PaymentTransactionStatus
-	| SubscriptionStatus;
+import { BILLING_STATUSES, type BillingStatus } from "../utils/billing-codes";
 
 const statusStyles: Record<BillingStatus, string> = {
 	ACTIVE: "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -32,6 +24,8 @@ const statusStyles: Record<BillingStatus, string> = {
 };
 
 export function BillingStatusBadge({ status }: { status: BillingStatus }) {
+	const t = useTranslations("billing.status");
+
 	return (
 		<Badge
 			variant='outline'
@@ -42,7 +36,7 @@ export function BillingStatusBadge({ status }: { status: BillingStatus }) {
 		>
 			<span className='size-1.5 rounded-full bg-current opacity-75' />
 
-			{status.replaceAll("_", " ")}
+			{codeLabel(BILLING_STATUSES, status, t, status.replaceAll("_", " "))}
 		</Badge>
 	);
 }

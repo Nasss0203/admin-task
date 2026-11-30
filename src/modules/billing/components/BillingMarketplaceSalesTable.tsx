@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,16 +18,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminMarketplaceSales } from "../hooks";
 import type { AdminMarketplaceSaleUser } from "../types";
-import { formatCurrency, formatDateTime, formatProvider } from "../utils/billing-formatters";
+import { formatProvider } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 
 const PAGE_SIZE = 10;
-
-const rateFormatter = new Intl.NumberFormat("vi-VN", {
-  maximumFractionDigits: 2,
-});
 
 function UserCell({ user }: { user: AdminMarketplaceSaleUser }) {
   return (
@@ -38,6 +37,11 @@ function UserCell({ user }: { user: AdminMarketplaceSaleUser }) {
 }
 
 export function BillingMarketplaceSalesTable() {
+  const t = useTranslations("billing.sales");
+  const tBilling = useTranslations("billing");
+  const tCommon = useTranslations("common");
+  const format = useFormat();
+  const errorText = useApiErrorMessage();
   const [page, setPage] = useState(1);
   const [draftSearch, setDraftSearch] = useState("");
   const [search, setSearch] = useState("");
@@ -61,15 +65,14 @@ export function BillingMarketplaceSalesTable() {
       <CardHeader className="border-b py-4">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <CardTitle>Template sales</CardTitle>
-            <CardDescription>
-              Paid marketplace orders with the commission rate each one was
-              created with.
-            </CardDescription>
+            <CardTitle>{t("title")}</CardTitle>
+            <CardDescription>{t("description")}</CardDescription>
           </div>
 
           {query.isFetching ? (
-            <span className="text-xs text-muted-foreground">Updating…</span>
+            <span className="text-xs text-muted-foreground">
+              {tCommon("updating")}
+            </span>
           ) : null}
         </div>
       </CardHeader>
@@ -81,13 +84,13 @@ export function BillingMarketplaceSalesTable() {
             <Input
               value={draftSearch}
               onChange={(event) => setDraftSearch(event.target.value)}
-              placeholder="Order code, template, buyer or creator"
+              placeholder={t("searchPlaceholder")}
               className="pl-9"
             />
           </div>
 
           <Button type="submit" variant="outline">
-            Search
+            {tCommon("search")}
           </Button>
         </form>
       </div>
@@ -96,14 +99,24 @@ export function BillingMarketplaceSalesTable() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="min-w-40 pl-6">Paid at</TableHead>
-              <TableHead className="min-w-56">Template</TableHead>
-              <TableHead className="min-w-52">Buyer</TableHead>
-              <TableHead className="min-w-52">Creator</TableHead>
-              <TableHead className="min-w-32 text-right">Amount</TableHead>
-              <TableHead className="min-w-40 text-right">Commission</TableHead>
+              <TableHead className="min-w-40 pl-6">
+                {t("columns.paidAt")}
+              </TableHead>
+              <TableHead className="min-w-56">
+                {tBilling("columns.template")}
+              </TableHead>
+              <TableHead className="min-w-52">
+                {tBilling("columns.buyer")}
+              </TableHead>
+              <TableHead className="min-w-52">{t("columns.creator")}</TableHead>
+              <TableHead className="min-w-32 text-right">
+                {tBilling("columns.amount")}
+              </TableHead>
+              <TableHead className="min-w-40 text-right">
+                {t("columns.commission")}
+              </TableHead>
               <TableHead className="min-w-36 pr-6 text-right">
-                Creator earnings
+                {t("columns.creatorEarnings")}
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -115,7 +128,7 @@ export function BillingMarketplaceSalesTable() {
                   colSpan={7}
                   className="h-32 text-center text-muted-foreground"
                 >
-                  Loading template sales…
+                  {t("loading")}
                 </TableCell>
               </TableRow>
             ) : query.isError ? (
@@ -124,9 +137,7 @@ export function BillingMarketplaceSalesTable() {
                   colSpan={7}
                   className="h-32 text-center text-rose-600"
                 >
-                  {query.error instanceof Error
-                    ? query.error.message
-                    : "Unable to load template sales"}
+                  {errorText(query.error, t("loadFailed"))}
                 </TableCell>
               </TableRow>
             ) : items.length === 0 ? (
@@ -135,14 +146,14 @@ export function BillingMarketplaceSalesTable() {
                   colSpan={7}
                   className="h-32 text-center text-muted-foreground"
                 >
-                  No paid template orders found.
+                  {t("empty")}
                 </TableCell>
               </TableRow>
             ) : (
               items.map((sale) => (
                 <TableRow key={sale.id}>
                   <TableCell className="pl-6">
-                    <p className="text-sm">{formatDateTime(sale.paidAt)}</p>
+                    <p className="text-sm">{format.dateTime(sale.paidAt)}</p>
                     <p className="mt-1 font-mono text-[11px] text-muted-foreground">
                       {sale.orderCode}
                     </p>
@@ -164,18 +175,20 @@ export function BillingMarketplaceSalesTable() {
                   </TableCell>
 
                   <TableCell className="text-right tabular-nums">
-                    {formatCurrency(sale.amount, sale.currency)}
+                    {format.currency(sale.amount, sale.currency)}
                   </TableCell>
 
                   <TableCell className="text-right tabular-nums">
-                    {formatCurrency(sale.platformFeeAmount, sale.currency)}
+                    {format.currency(sale.platformFeeAmount, sale.currency)}
                     <p className="text-xs text-muted-foreground">
-                      {rateFormatter.format(sale.commissionRateBps / 100)}%
+                      {tBilling("commission.rate", {
+                        rate: sale.commissionRateBps / 100,
+                      })}
                     </p>
                   </TableCell>
 
                   <TableCell className="pr-6 text-right font-medium tabular-nums">
-                    {formatCurrency(sale.creatorEarnings, sale.currency)}
+                    {format.currency(sale.creatorEarnings, sale.currency)}
                   </TableCell>
                 </TableRow>
               ))

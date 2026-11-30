@@ -4,15 +4,12 @@ import {
 	CreditCard,
 	TriangleAlert,
 } from "lucide-react";
+import { useTranslations } from "use-intl";
 
+import { useFormat } from "@/i18n/use-format";
 import { StatCard } from "@/shared/components/StatCard";
 
 import type { AdminBillingOverview } from "../types";
-import {
-	formatCompactCurrency,
-	formatCurrency,
-	formatNumber,
-} from "../utils/billing-formatters";
 
 interface BillingOverviewCardsProps {
 	data?: AdminBillingOverview;
@@ -23,39 +20,45 @@ export function BillingOverviewCards({
 	data,
 	isLoading,
 }: BillingOverviewCardsProps) {
+	const t = useTranslations("billing.overview");
+	const format = useFormat();
 	const metrics = [
 		{
-			label: "Paid revenue this month",
+			id: "revenue",
+			label: t("revenue"),
 			value: data
-				? formatCompactCurrency(data.paidRevenueThisMonth, data.currency)
+				? format.compactCurrency(data.paidRevenueThisMonth, data.currency)
 				: "—",
 			valueTitle: data
-				? formatCurrency(data.paidRevenueThisMonth, data.currency)
+				? format.currency(data.paidRevenueThisMonth, data.currency)
 				: undefined,
-			detail: "Revenue from paid payment orders",
+			detail: t("revenueHint"),
 			icon: CircleDollarSign,
 			iconClassName: "bg-emerald-50 text-emerald-600",
 		},
 		{
-			label: "Active subscriptions",
-			value: data ? formatNumber(data.activeSubscriptions) : "—",
-			detail: "Currently active workspace plans",
+			id: "subscriptions",
+			label: t("subscriptions"),
+			value: data ? format.number(data.activeSubscriptions) : "—",
+			detail: t("subscriptionsHint"),
 			icon: CreditCard,
 			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
-			label: "Pending payments",
-			value: data ? formatNumber(data.pendingPayments) : "—",
-			detail: "Pending orders that have not expired",
+			id: "pending",
+			label: t("pending"),
+			value: data ? format.number(data.pendingPayments) : "—",
+			detail: t("pendingHint"),
 			icon: Clock3,
 			iconClassName: "bg-violet-50 text-violet-600",
 		},
 		{
-			label: "Failed or expired",
-			value: data ? formatNumber(data.failedOrExpiredPayments) : "—",
+			id: "failed",
+			label: t("failed"),
+			value: data ? format.number(data.failedOrExpiredPayments) : "—",
 			detail: data
-				? `${formatNumber(data.failedWebhookEvents)} failed webhook events`
-				: "Payment and webhook health",
+				? t("failedWebhooks", { count: data.failedWebhookEvents })
+				: t("failedHint"),
 			icon: TriangleAlert,
 			iconClassName: "bg-rose-50 text-rose-600",
 		},
@@ -63,8 +66,8 @@ export function BillingOverviewCards({
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{metrics.map((metric) => (
-				<StatCard key={metric.label} {...metric} isLoading={isLoading} />
+			{metrics.map(({ id, ...metric }) => (
+				<StatCard key={id} {...metric} isLoading={isLoading} />
 			))}
 		</div>
 	);

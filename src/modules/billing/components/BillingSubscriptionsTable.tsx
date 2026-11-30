@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,21 +25,33 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { codeLabel } from "@/i18n/code-label";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 
 import { useAdminBillingSubscriptions } from "../hooks";
 import type { BillingProvider, SubscriptionStatus } from "../types";
-import {
-	formatCurrency,
-	formatDateRange,
-	formatDateTime,
-	formatProvider,
-} from "../utils/billing-formatters";
+import { BILLING_INTERVALS } from "../utils/billing-codes";
+import { formatProvider } from "../utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { BillingStatusBadge } from "./BillingStatusBadge";
 
 const PAGE_SIZE = 10;
 
+const SUBSCRIPTION_STATUSES = [
+	"ACTIVE",
+	"PENDING",
+	"PAST_DUE",
+	"CANCELED",
+	"EXPIRED",
+] as const satisfies readonly SubscriptionStatus[];
+
 export function BillingSubscriptionsTable() {
+	const t = useTranslations("billing.subscriptions");
+	const tBilling = useTranslations("billing");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 	const [page, setPage] = useState(1);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
@@ -66,17 +79,14 @@ export function BillingSubscriptionsTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>Subscription overview</CardTitle>
+						<CardTitle>{t("title")}</CardTitle>
 
-						<CardDescription>
-							Workspace plans, billing periods and latest payment
-							state.
-						</CardDescription>
+						<CardDescription>{t("description")}</CardDescription>
 					</div>
 
 					{query.isFetching ? (
 						<span className='text-xs text-muted-foreground'>
-							Updating…
+							{tCommon("updating")}
 						</span>
 					) : null}
 				</div>
@@ -96,12 +106,12 @@ export function BillingSubscriptionsTable() {
 								setDraftSearch(event.target.value)
 							}
 							className='pl-9'
-							placeholder='Search workspace, plan or order code...'
+							placeholder={t("searchPlaceholder")}
 						/>
 					</div>
 
 					<Button type='submit' variant='outline'>
-						Search
+						{tCommon("search")}
 					</Button>
 				</form>
 
@@ -114,16 +124,18 @@ export function BillingSubscriptionsTable() {
 						}}
 					>
 						<SelectTrigger className='w-44'>
-							<SelectValue placeholder='Status' />
+							<SelectValue placeholder={tBilling("filters.status")} />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All statuses</SelectItem>
-							<SelectItem value='ACTIVE'>Active</SelectItem>
-							<SelectItem value='PENDING'>Pending</SelectItem>
-							<SelectItem value='PAST_DUE'>Past due</SelectItem>
-							<SelectItem value='CANCELED'>Canceled</SelectItem>
-							<SelectItem value='EXPIRED'>Expired</SelectItem>
+							<SelectItem value='ALL'>
+								{tBilling("filters.allStatuses")}
+							</SelectItem>
+							{SUBSCRIPTION_STATUSES.map((value) => (
+								<SelectItem key={value} value={value}>
+									{tBilling(`statusFilter.${value}`)}
+								</SelectItem>
+							))}
 						</SelectContent>
 					</Select>
 
@@ -135,11 +147,13 @@ export function BillingSubscriptionsTable() {
 						}}
 					>
 						<SelectTrigger className='w-40'>
-							<SelectValue placeholder='Provider' />
+							<SelectValue placeholder={tBilling("filters.provider")} />
 						</SelectTrigger>
 
 						<SelectContent>
-							<SelectItem value='ALL'>All providers</SelectItem>
+							<SelectItem value='ALL'>
+								{tBilling("filters.allProviders")}
+							</SelectItem>
 							<SelectItem value='STRIPE'>Stripe</SelectItem>
 						</SelectContent>
 					</Select>
@@ -151,16 +165,18 @@ export function BillingSubscriptionsTable() {
 					<TableHeader>
 						<TableRow>
 							<TableHead className='min-w-56 pl-6'>
-								Workspace
+								{tBilling("columns.workspace")}
 							</TableHead>
-							<TableHead className='min-w-48'>Plan</TableHead>
-							<TableHead>Status</TableHead>
-							<TableHead>Provider</TableHead>
+							<TableHead className='min-w-48'>
+								{tBilling("columns.plan")}
+							</TableHead>
+							<TableHead>{tBilling("columns.status")}</TableHead>
+							<TableHead>{tBilling("columns.provider")}</TableHead>
 							<TableHead className='min-w-64'>
-								Current period
+								{t("columns.currentPeriod")}
 							</TableHead>
 							<TableHead className='min-w-52'>
-								Latest payment
+								{t("columns.latestPayment")}
 							</TableHead>
 						</TableRow>
 					</TableHeader>
@@ -172,7 +188,7 @@ export function BillingSubscriptionsTable() {
 									colSpan={6}
 									className='h-32 text-center text-muted-foreground'
 								>
-									Loading subscriptions…
+									{t("loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
@@ -181,9 +197,7 @@ export function BillingSubscriptionsTable() {
 									colSpan={6}
 									className='h-32 text-center text-rose-600'
 								>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load subscriptions"}
+									{errorText(query.error, t("loadFailed"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
@@ -192,7 +206,7 @@ export function BillingSubscriptionsTable() {
 									colSpan={6}
 									className='h-32 text-center text-muted-foreground'
 								>
-									No subscriptions found.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -214,21 +228,26 @@ export function BillingSubscriptionsTable() {
 
 										{subscription.planPrice ? (
 											<p className='mt-0.5 text-xs text-muted-foreground'>
-												{formatCurrency(
+												{format.currency(
 													subscription.planPrice
 														.amount,
 													subscription.planPrice
 														.currency,
 												)}
 												{" · "}
-												{
+												{codeLabel(
+													BILLING_INTERVALS,
 													subscription.planPrice
-														.billingInterval
-												}
+														.billingInterval,
+													(known) =>
+														tBilling(
+															`intervalCode.${known}`,
+														),
+												)}
 											</p>
 										) : (
 											<p className='text-xs text-muted-foreground'>
-												No price
+												{t("noPrice")}
 											</p>
 										)}
 									</TableCell>
@@ -244,7 +263,7 @@ export function BillingSubscriptionsTable() {
 									</TableCell>
 
 									<TableCell className='text-xs'>
-										{formatDateRange(
+										{format.dateRange(
 											subscription.currentPeriodStart,
 											subscription.currentPeriodEnd,
 										)}
@@ -261,7 +280,7 @@ export function BillingSubscriptionsTable() {
 													}
 												/>
 												<p className='text-xs text-muted-foreground'>
-													{formatDateTime(
+													{format.dateTime(
 														subscription
 															.latestPayment
 															.paidAt ??

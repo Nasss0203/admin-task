@@ -1,10 +1,12 @@
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { RefreshCw, Webhook } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/shared/components/PageHeader";
 
@@ -30,6 +32,10 @@ function isBillingTab(value: string | null): value is BillingTab {
 }
 
 export function BillingPage() {
+	const t = useTranslations("billing.pages");
+	const tNav = useTranslations("navigation");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const requestedTab = searchParams.get("tab");
 	const activeTab: BillingTab = isBillingTab(requestedTab)
@@ -66,9 +72,9 @@ export function BillingPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='SaaS & operations'
-				title='Plans & billing'
-				description='Monitor billing revenue, workspace subscriptions, payment orders, plan prices and provider webhook events.'
+				eyebrow={tNav("groups.operations")}
+				title={tNav("items.billing")}
+				description={t("billingDescription")}
 				actions={
 					<Button
 						variant='outline'
@@ -82,7 +88,7 @@ export function BillingPage() {
 							)}
 						/>
 
-						{isRefreshing ? "Refreshing..." : "Refresh data"}
+						{isRefreshing ? t("refreshing") : t("refresh")}
 					</Button>
 				}
 			/>
@@ -91,9 +97,7 @@ export function BillingPage() {
 				<Card className='border-rose-200 bg-rose-50/50 shadow-none'>
 					<CardContent className='flex flex-col gap-3 p-4 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between'>
 						<span>
-							{overviewQuery.error instanceof Error
-								? overviewQuery.error.message
-								: "Unable to load billing overview"}
+							{errorText(overviewQuery.error, t("overviewFailed"))}
 						</span>
 
 						<Button
@@ -101,7 +105,7 @@ export function BillingPage() {
 							size='sm'
 							onClick={() => void overviewQuery.refetch()}
 						>
-							Try again
+							{tCommon("tryAgain")}
 						</Button>
 					</CardContent>
 				</Card>
@@ -117,18 +121,18 @@ export function BillingPage() {
 			<Tabs value={activeTab} onValueChange={changeTab}>
 				<TabsList className='max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
 					<TabsTrigger value='subscriptions'>
-						Subscriptions
+						{t("tabs.subscriptions")}
 					</TabsTrigger>
 
-					<TabsTrigger value='plans'>Plans & prices</TabsTrigger>
+					<TabsTrigger value='plans'>{t("tabs.plans")}</TabsTrigger>
 
 					<TabsTrigger value='payment-orders'>
-						Payment orders
+						{t("tabs.paymentOrders")}
 					</TabsTrigger>
 
 					<TabsTrigger value='webhook-events'>
 						<Webhook className='size-3.5' />
-						Webhook events
+						{t("tabs.webhookEvents")}
 					</TabsTrigger>
 				</TabsList>
 			</Tabs>

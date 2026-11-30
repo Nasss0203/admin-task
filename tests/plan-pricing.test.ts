@@ -89,16 +89,16 @@ test("allows editing with one monthly and one yearly VND price", () => {
 
 test("locks editing for the Free plan, old servers and incomplete prices", () => {
 	for (const [change, reason] of [
-		[{ code: "FREE" }, /Free plan/],
-		[{ yearlyDiscountBps: undefined }, /server is updated/],
-		[{ prices: [monthly] }, /exactly one/],
-		[{ prices: [yearly] }, /exactly one/],
-		[{ prices: [] }, /exactly one/],
-		[{ prices: [monthly, yearly, monthly] }, /exactly one/],
+		[{ code: "FREE" }, "FREE_PLAN"],
+		[{ yearlyDiscountBps: undefined }, "SERVER_OUTDATED"],
+		[{ prices: [monthly] }, "PRICES_INCOMPLETE"],
+		[{ prices: [yearly] }, "PRICES_INCOMPLETE"],
+		[{ prices: [] }, "PRICES_INCOMPLETE"],
+		[{ prices: [monthly, yearly, monthly] }, "PRICES_INCOMPLETE"],
 	] as const) {
 		const result = getPlanPricing({ ...plan, ...change, prices: [...("prices" in change ? change.prices : plan.prices)] });
 
 		assert.equal(result.monthly, undefined);
-		assert.match(result.lockedReason ?? "", reason);
+		assert.equal(result.lockedReason, reason);
 	}
 });

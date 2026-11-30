@@ -1,7 +1,7 @@
 import type { AdminBillingPlan } from "../types";
 
-const PRICE_STEP = 1_000;
-const MAX_MONTHLY_AMOUNT = 1_000_000_000;
+export const PRICE_STEP = 1_000;
+export const MAX_MONTHLY_AMOUNT = 1_000_000_000;
 const MAX_YEARLY_DISCOUNT_BPS = 9_000;
 const FULL_PRICE_BPS = 10_000;
 const ROUNDING_UNIT = FULL_PRICE_BPS * PRICE_STEP;
@@ -43,17 +43,21 @@ export function formatDiscount(bps: number): string {
   return String(bps / 100);
 }
 
+/** Why prices cannot be edited; the page shows a translated sentence. */
+export type PricingLockReason =
+  | "FREE_PLAN"
+  | "SERVER_OUTDATED"
+  | "PRICES_INCOMPLETE";
+
 export function getPlanPricing(
   plan: Pick<AdminBillingPlan, "code" | "yearlyDiscountBps" | "prices">,
 ) {
   if (plan.code === "FREE") {
-    return { lockedReason: "The Free plan has no price to edit." };
+    return { lockedReason: "FREE_PLAN" as PricingLockReason };
   }
 
   if (plan.yearlyDiscountBps === undefined) {
-    return {
-      lockedReason: "You can edit prices after the server is updated.",
-    };
+    return { lockedReason: "SERVER_OUTDATED" as PricingLockReason };
   }
 
   const prices = plan.prices.filter(
@@ -63,10 +67,7 @@ export function getPlanPricing(
   const yearly = prices.find((price) => price.billingInterval === "YEARLY");
 
   if (!monthly || !yearly || prices.length !== 2) {
-    return {
-      lockedReason:
-        "To edit prices, this plan needs exactly one monthly and one yearly price in VND.",
-    };
+    return { lockedReason: "PRICES_INCOMPLETE" as PricingLockReason };
   }
 
   return { monthly, yearly, yearlyDiscountBps: plan.yearlyDiscountBps };

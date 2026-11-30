@@ -1,14 +1,19 @@
+import { useTranslations } from "use-intl";
+
 import { PageHeader } from "@/shared/components/PageHeader";
 
 import { BillingLimitRequestsTable } from "../components/BillingLimitRequestsTable";
 
 export function RequestsPage() {
+	const t = useTranslations("billing.pages");
+	const tNav = useTranslations("navigation");
+
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='SaaS & operations'
-				title='Requests'
-				description='Review requests from workspaces that need more than their plan allows.'
+				eyebrow={tNav("groups.operations")}
+				title={tNav("items.requests")}
+				description={t("requestsDescription")}
 			/>
 
 			<BillingLimitRequestsTable />

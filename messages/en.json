@@ -773,5 +773,407 @@
 			"activate": "Activate",
 			"deactivate": "Deactivate"
 		}
+	},
+	"billing": {
+		"pages": {
+			"billingDescription": "Monitor billing revenue, workspace subscriptions, payment orders, plan prices and provider webhook events.",
+			"marketplaceDescription": "Monitor template sales, reconcile purchases that need review and manage the marketplace commission rate.",
+			"requestsDescription": "Review requests from workspaces that need more than their plan allows.",
+			"refresh": "Refresh data",
+			"refreshing": "Refreshing...",
+			"overviewFailed": "Unable to load billing overview",
+			"tabs": {
+				"subscriptions": "Subscriptions",
+				"plans": "Plans & prices",
+				"paymentOrders": "Payment orders",
+				"webhookEvents": "Webhook events",
+				"sales": "Sales",
+				"reconcile": "To reconcile",
+				"commission": "Commission rate"
+			}
+		},
+		"status": {
+			"ACTIVE": "ACTIVE",
+			"PAID": "PAID",
+			"SUCCESS": "SUCCESS",
+			"PROCESSED": "PROCESSED",
+			"PENDING": "PENDING",
+			"PAST_DUE": "PAST DUE",
+			"EXPIRED": "EXPIRED",
+			"FAILED": "FAILED",
+			"CANCELED": "CANCELED",
+			"IGNORED": "IGNORED"
+		},
+		"statusFilter": {
+			"PENDING": "Pending",
+			"PAID": "Paid",
+			"FAILED": "Failed",
+			"EXPIRED": "Expired",
+			"CANCELED": "Canceled",
+			"PROCESSED": "Processed",
+			"IGNORED": "Ignored",
+			"ACTIVE": "Active",
+			"PAST_DUE": "Past due"
+		},
+		"intervalCode": {
+			"MONTHLY": "MONTHLY",
+			"YEARLY": "YEARLY"
+		},
+		"filters": {
+			"status": "Status",
+			"provider": "Provider",
+			"allStatuses": "All statuses",
+			"allProviders": "All providers",
+			"reset": "Reset filters"
+		},
+		"columns": {
+			"provider": "Provider",
+			"workspacePlan": "Workspace & plan",
+			"workspace": "Workspace",
+			"plan": "Plan",
+			"amount": "Amount",
+			"status": "Status",
+			"order": "Order",
+			"template": "Template",
+			"buyer": "Buyer",
+			"updated": "Updated",
+			"actions": "Actions"
+		},
+		"overview": {
+			"revenue": "Paid revenue this month",
+			"revenueHint": "Revenue from paid payment orders",
+			"subscriptions": "Active subscriptions",
+			"subscriptionsHint": "Currently active workspace plans",
+			"pending": "Pending payments",
+			"pendingHint": "Pending orders that have not expired",
+			"failed": "Failed or expired",
+			"failedHint": "Payment and webhook health",
+			"failedWebhooks": "{count, plural, one {# failed webhook event} other {# failed webhook events}}"
+		},
+		"revenueTrend": {
+			"title": "Revenue per day",
+			"description": "Paid VND payment orders by payment day (left axis); paid and failed or expired orders (right axis). Days are UTC.",
+			"paidRevenue": "Paid revenue",
+			"paidOrders": "Paid orders",
+			"failedOrders": "Failed or expired orders",
+			"summary": "{revenue} from {paid, plural, one {# paid order} other {# paid orders}} · {failed, number} failed or expired in the last {days, plural, one {# day} other {# days}}"
+		},
+		"subscriptions": {
+			"title": "Subscription overview",
+			"description": "Workspace plans, billing periods and latest payment state.",
+			"searchPlaceholder": "Search workspace, plan or order code...",
+			"columns": {
+				"currentPeriod": "Current period",
+				"latestPayment": "Latest payment"
+			},
+			"loading": "Loading subscriptions…",
+			"loadFailed": "Unable to load subscriptions",
+			"empty": "No subscriptions found.",
+			"noPrice": "No price"
+		},
+		"plans": {
+			"title": "Plans & prices",
+			"description": "Review plan visibility, feature limits, and the monthly and yearly prices used for every payment method.",
+			"searchPlaceholder": "Search plan name, code or ID...",
+			"filters": {
+				"interval": "Interval",
+				"allIntervals": "All intervals",
+				"activity": "Activity",
+				"allActivity": "All activity",
+				"visibility": "Visibility",
+				"allVisibility": "All visibility",
+				"reset": "Reset filters"
+			},
+			"interval": {
+				"MONTHLY": "Monthly",
+				"YEARLY": "Yearly"
+			},
+			"active": "Active",
+			"inactive": "Inactive",
+			"public": "Public",
+			"private": "Private",
+			"columns": {
+				"plan": "Plan",
+				"availability": "Availability",
+				"monthlyPrice": "Monthly price",
+				"yearlyPrice": "Yearly price",
+				"updated": "Updated",
+				"actions": "Actions"
+			},
+			"loading": "Loading plans…",
+			"loadFailed": "Unable to load billing plans",
+			"empty": "No plans found.",
+			"noDescription": "No description",
+			"activePrices": "{count, plural, one {# active price} other {# active prices}}",
+			"manage": "Manage",
+			"noPrice": {
+				"MONTHLY": "No monthly price",
+				"YEARLY": "No yearly price"
+			},
+			"discountOff": "{discount, number}% off"
+		},
+		"manage": {
+			"title": "Manage billing plan",
+			"description": "Review and update plan information, availability and feature limits.",
+			"code": "Plan code",
+			"codeLocked": "Plan code cannot be changed.",
+			"name": "Plan name",
+			"descriptionLabel": "Description",
+			"descriptionPlaceholder": "Describe this billing plan...",
+			"activeTitle": "Active plan",
+			"activeHint": "Allows this plan to be used by the billing system.",
+			"publicTitle": "Public plan",
+			"publicHint": "Displays this plan to workspace users.",
+			"featuresTitle": "Plan features",
+			"featuresHint": "Configure the limits and capabilities included in this plan.",
+			"notConfigured": "Not configured",
+			"noFeatureDescription": "No feature description",
+			"enabled": "Enabled",
+			"disabled": "Disabled",
+			"save": "Save changes",
+			"saveFailed": "Unable to update billing plan",
+			"loading": "Loading plan details…",
+			"loadFailed": "Unable to load billing plan",
+			"errors": {
+				"nameRequired": "Plan name is required.",
+				"nameTooLong": "Plan name cannot exceed 150 characters.",
+				"descriptionTooLong": "Plan description cannot exceed 2000 characters.",
+				"featureNotNumber": "{feature} must be a non-negative whole number.",
+				"featureEmpty": "{feature} cannot be empty.",
+				"featureTooLong": "{feature} cannot exceed 1000 characters."
+			}
+		},
+		"pricing": {
+			"title": "Prices",
+			"description": "These prices apply to every payment method. The yearly price is 12 months minus the discount, rounded to the nearest {step, number} ₫. Old prices are kept for billing history.",
+			"monthlyPrice": "Monthly price (₫)",
+			"yearlyDiscount": "12-month discount (%)",
+			"yearlyPrice": "Yearly price:",
+			"update": "Update prices",
+			"updateFailed": "Unable to update prices",
+			"errors": {
+				"amount": "Monthly price must be from {min, number} to {max, number} ₫, in steps of {step, number} ₫.",
+				"discount": "Discount must be from 0% to 90%, with up to 2 decimal places.",
+				"unchanged": "Change the price or discount before saving."
+			},
+			"locked": {
+				"FREE_PLAN": "The Free plan has no price to edit.",
+				"SERVER_OUTDATED": "You can edit prices after the server is updated.",
+				"PRICES_INCOMPLETE": "To edit prices, this plan needs exactly one monthly and one yearly price in VND."
+			}
+		},
+		"orders": {
+			"title": "Payment orders",
+			"description": "Review Stripe payment attempts, amounts and effective processing status.",
+			"searchPlaceholder": "Search order code, workspace, plan or ID...",
+			"columns": {
+				"order": "Order",
+				"timeline": "Timeline"
+			},
+			"loading": "Loading payment orders…",
+			"loadFailed": "Unable to load payment orders",
+			"empty": "No payment orders found.",
+			"planPrice": "Plan price: {price}",
+			"created": "Created:",
+			"paid": "Paid:",
+			"expired": "Expired:",
+			"expires": "Expires:"
+		},
+		"webhooks": {
+			"title": "Webhook events",
+			"description": "Review Stripe webhook processing, matching and delivery results.",
+			"searchPlaceholder": "Search event ID, order code, workspace or plan...",
+			"filters": {
+				"eventType": "Event type",
+				"allEventTypes": "All event types"
+			},
+			"eventTypes": {
+				"checkoutCompleted": "Stripe checkout completed",
+				"checkoutExpired": "Stripe checkout expired"
+			},
+			"columns": {
+				"event": "Event",
+				"processing": "Processing",
+				"paymentOrder": "Payment order",
+				"timestamps": "Timestamps"
+			},
+			"loading": "Loading webhook events…",
+			"loadFailed": "Unable to load webhook events",
+			"empty": "No webhook events found.",
+			"unlinked": "Unlinked",
+			"noMatchingOrder": "No matching payment order",
+			"received": "Received:",
+			"processed": "Processed:"
+		},
+		"limitRequests": {
+			"title": "Limit requests",
+			"description": "Workspaces on the highest plan asking for more members, teamspaces or storage. An approved amount applies only while the workspace keeps the plan it had when approved.",
+			"status": {
+				"PENDING": "Pending",
+				"APPROVED": "Approved",
+				"REJECTED": "Rejected",
+				"REVOKED": "Revoked"
+			},
+			"empty": {
+				"PENDING": "No requests waiting for review.",
+				"APPROVED": "No approved requests.",
+				"REJECTED": "No rejected requests.",
+				"REVOKED": "No revoked limits."
+			},
+			"limits": {
+				"MAX_MEMBERS": "Members",
+				"MAX_TEAMSPACES": "Teamspaces",
+				"MAX_STORAGE_MB": "Storage (MB)",
+				"MAX_FILE_SIZE_MB": "File size (MB)"
+			},
+			"units": {
+				"MAX_MEMBERS": "members",
+				"MAX_TEAMSPACES": "teamspaces",
+				"MAX_STORAGE_MB": "MB of storage",
+				"MAX_FILE_SIZE_MB": "MB per file"
+			},
+			"amounts": {
+				"MAX_MEMBERS": "{amount, plural, one {# member} other {# members}}",
+				"MAX_TEAMSPACES": "{amount, plural, one {# teamspace} other {# teamspaces}}",
+				"MAX_STORAGE_MB": "{amount, number} MB of storage",
+				"MAX_FILE_SIZE_MB": "{amount, number} MB per file"
+			},
+			"columns": {
+				"workspace": "Workspace",
+				"limit": "Limit",
+				"requested": "Requested",
+				"reason": "Reason",
+				"requestedBy": "Requested by",
+				"created": "Created",
+				"actions": "Actions"
+			},
+			"actions": {
+				"approve": "Approve",
+				"reject": "Reject",
+				"revoke": "Revoke"
+			},
+			"loading": "Loading requests…",
+			"loadFailed": "Unable to load requests",
+			"deletedWorkspace": "Deleted workspace",
+			"deletedUser": "Deleted user",
+			"granted": "Granted {amount, number}",
+			"reviewedAt": "Reviewed {date}",
+			"revokedAt": "Revoked {date}",
+			"approve": {
+				"title": "Approve higher limit",
+				"description": "{workspace} asked for {amount}. The granted amount replaces the plan limit while the workspace stays on its current plan.",
+				"asRequested": "Grant as requested ({amount, number})",
+				"differentAmount": "Grant a different amount",
+				"grantedAmount": "Granted amount",
+				"mustBeHigher": "Must be higher than the current plan limit.",
+				"failed": "Unable to approve this request"
+			},
+			"reason": {
+				"label": "Reason",
+				"other": "Other",
+				"yours": "Your reason",
+				"length": "{length, number} / {max, number} characters, at least {min, number}."
+			},
+			"reject": {
+				"title": "Reject request",
+				"description": "{workspace} keeps its plan limit. The reason is sent to the person who asked.",
+				"failed": "Unable to reject this request"
+			},
+			"revoke": {
+				"title": "Revoke higher limit",
+				"description": "{workspace} goes back to its plan limit for {unit}, and every approved amount for this limit is revoked. Existing data stays; they can't add more until they are under the plan limit. The reason is sent to the person who asked.",
+				"failed": "Unable to revoke this limit"
+			},
+			"pendingCount": "{count, plural, one {# pending request} other {# pending requests}}"
+		},
+		"salesOverview": {
+			"commission": "Commission revenue this month",
+			"sales": "Template sales this month",
+			"earnings": "Creator earnings this month",
+			"orders": "Paid template orders this month",
+			"allTime": "{value} all time",
+			"salesAllTime": "{value} all time · paid by buyers",
+			"earningsAllTime": "{value} all time · owed to creators",
+			"ordersHint": "Paid marketplace purchases",
+			"loadFailed": "Unable to load marketplace sales"
+		},
+		"salesTrend": {
+			"title": "Template sales per day",
+			"description": "Paid template purchases by payment day and the commission the platform kept. Days are UTC.",
+			"sales": "Template sales",
+			"commission": "Platform commission",
+			"summary": "{sales} from {orders, plural, one {# paid order} other {# paid orders}} · {commission} commission in the last {days, plural, one {# day} other {# days}}"
+		},
+		"sales": {
+			"title": "Template sales",
+			"description": "Paid marketplace orders with the commission rate each one was created with.",
+			"searchPlaceholder": "Order code, template, buyer or creator",
+			"columns": {
+				"paidAt": "Paid at",
+				"creator": "Creator",
+				"commission": "Commission",
+				"creatorEarnings": "Creator earnings"
+			},
+			"loading": "Loading template sales…",
+			"loadFailed": "Unable to load template sales",
+			"empty": "No paid template orders found."
+		},
+		"reconcile": {
+			"title": "Purchases to reconcile",
+			"description": "Payments the webhook could not settle automatically, such as a mismatched amount, an expired order or a buyer who already owns the template. Check the payment at the provider first.",
+			"searchPlaceholder": "Search order code, template or buyer...",
+			"filter": {
+				"RECONCILIATION_REQUIRED": "Awaiting reconciliation",
+				"REFUNDED": "Marked refunded"
+			},
+			"empty": {
+				"RECONCILIATION_REQUIRED": "Nothing to reconcile.",
+				"REFUNDED": "No refunded purchases."
+			},
+			"loading": "Loading purchases…",
+			"loadFailed": "Unable to load purchases",
+			"refunded": "Refunded",
+			"needsReview": "Needs review",
+			"unknownProvider": "Unknown provider",
+			"alreadyOwns": "Already owns this template",
+			"grantDisabled": "The buyer already paid for this template, so this payment can only be refunded.",
+			"actions": {
+				"grant": "Grant access",
+				"refund": "Mark refunded"
+			},
+			"resolve": {
+				"grantTitle": "Grant access to this template?",
+				"refundTitle": "Mark as refunded?",
+				"grantDescription": "The payment of {amount} for order {order} is treated as valid. {buyer} gets paid access to \"{template}\". This cannot be undone.",
+				"refundDescription": "{buyer} gets no access to \"{template}\". Refund {amount} at {provider} yourself; this only records it. This cannot be undone.",
+				"anyProvider": "the payment provider",
+				"failed": "Unable to resolve this purchase"
+			}
+		},
+		"commission": {
+			"rate": "{rate, number}%",
+			"title": "Marketplace commission",
+			"description": "Share of each paid template purchase kept by the platform. A new rate applies to purchases created after the change; existing purchases keep the rate they were created with.",
+			"current": "Current rate",
+			"loadFailed": "Unable to load commission rate",
+			"neverChanged": "Platform default · never changed",
+			"newRate": "New rate (%)",
+			"placeholder": "e.g. 7.5",
+			"update": "Update",
+			"invalid": "Enter a number from 0 to 100 with at most two decimals.",
+			"historyTitle": "Rate history",
+			"historyDescription": "The {count, number} most recent changes.",
+			"columns": {
+				"rate": "Rate",
+				"changedBy": "Changed by",
+				"changedAt": "Changed at"
+			},
+			"historyLoading": "Loading history…",
+			"historyEmpty": "No changes yet.",
+			"confirmTitle": "Change commission rate?",
+			"confirmDescription": "{from} → {to}. Purchases created from now on use the new rate. Purchases already created are not changed.",
+			"confirm": "Confirm",
+			"updateFailed": "Unable to update commission rate"
+		}
 	}
 }

@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -32,6 +33,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { TablePagination } from "@/shared/components/TablePagination";
@@ -46,7 +49,6 @@ import type {
   AdminReconciliationResolution,
   AdminReconciliationStatus,
 } from "../types";
-import { formatCurrency, formatDateTime } from "../utils/billing-formatters";
 
 const PAGE_SIZE = 10;
 
@@ -59,12 +61,6 @@ type ResolveTarget = {
   resolution: AdminReconciliationResolution;
 };
 
-function providerName(purchase: AdminReconciliationPurchase) {
-  return purchase.provider
-    ? (PROVIDER_LABELS[purchase.provider] ?? purchase.provider)
-    : "the payment provider";
-}
-
 function ResolveForm({
   target,
   onClose,
@@ -72,9 +68,16 @@ function ResolveForm({
   target: ResolveTarget;
   onClose: () => void;
 }) {
+  const t = useTranslations("billing.reconcile");
+  const tCommon = useTranslations("common");
+  const format = useFormat();
+  const errorText = useApiErrorMessage();
   const mutation = useResolveAdminReconciliation();
   const { purchase, resolution } = target;
-  const amount = formatCurrency(purchase.amount, purchase.currency);
+  const amount = format.currency(purchase.amount, purchase.currency);
+  const provider = purchase.provider
+    ? (PROVIDER_LABELS[purchase.provider] ?? purchase.provider)
+    : t("resolve.anyProvider");
   const isGrant = resolution === "GRANT";
 
   function confirm() {
@@ -88,22 +91,29 @@ function ResolveForm({
     <>
       <DialogHeader>
         <DialogTitle>
-          {isGrant ? "Grant access to this template?" : "Mark as refunded?"}
+          {isGrant ? t("resolve.grantTitle") : t("resolve.refundTitle")}
         </DialogTitle>
 
         <DialogDescription>
           {isGrant
-            ? `The payment of ${amount} for order ${purchase.orderCode} is treated as valid. ${purchase.buyer.username} gets paid access to "${purchase.template.name}".`
-            : `${purchase.buyer.username} gets no access to "${purchase.template.name}". Refund ${amount} at ${providerName(purchase)} yourself; this only records it.`}{" "}
-          This cannot be undone.
+            ? t("resolve.grantDescription", {
+                amount,
+                order: purchase.orderCode,
+                buyer: purchase.buyer.username,
+                template: purchase.template.name,
+              })
+            : t("resolve.refundDescription", {
+                amount,
+                provider,
+                buyer: purchase.buyer.username,
+                template: purchase.template.name,
+              })}
         </DialogDescription>
       </DialogHeader>
 
       {mutation.isError ? (
         <p className="text-sm text-rose-600">
-          {mutation.error instanceof Error
-            ? mutation.error.message
-            : "Unable to resolve this purchase"}
+          {errorText(mutation.error, t("resolve.failed"))}
         </p>
       ) : null}
 
@@ -114,7 +124,7 @@ function ResolveForm({
           disabled={mutation.isPending}
           onClick={onClose}
         >
-          Cancel
+          {tCommon("cancel")}
         </Button>
 
         <Button
@@ -124,10 +134,10 @@ function ResolveForm({
           onClick={confirm}
         >
           {mutation.isPending
-            ? "Saving…"
+            ? tCommon("saving")
             : isGrant
-              ? "Grant access"
-              : "Mark refunded"}
+              ? t("actions.grant")
+              : t("actions.refund")}
         </Button>
       </DialogFooter>
     </>
@@ -135,6 +145,11 @@ function ResolveForm({
 }
 
 export function BillingReconciliationTable() {
+  const t = useTranslations("billing.reconcile");
+  const tBilling = useTranslations("billing");
+  const tCommon = useTranslations("common");
+  const format = useFormat();
+  const errorText = useApiErrorMessage();
   const [page, setPage] = useState(1);
   const [draftSearch, setDraftSearch] = useState("");
   const [search, setSearch] = useState("");
@@ -168,22 +183,23 @@ export function BillingReconciliationTable() {
       <CardHeader className="border-b py-4">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <CardTitle>Purchases to reconcile</CardTitle>
-            <CardDescription>
-              Payments the webhook could not settle automatically, such as a
-              mismatched amount, an expired order or a buyer who already owns
-              the template. Check the payment at the provider first.
-            </CardDescription>
+            <CardTitle>{t("title")}</CardTitle>
+            <CardDescription>{t("description")}</CardDescription>
           </div>
 
           {query.isFetching ? (
-            <span className="text-xs text-muted-foreground">Updating…</span>
+            <span className="text-xs text-muted-foreground">
+              {tCommon("updating")}
+            </span>
           ) : null}
         </div>
       </CardHeader>
 
       <div className="flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center">
-        <form onSubmit={handleSearch} className="flex max-w-xl min-w-64 gap-2">
+        <form
+          onSubmit={handleSearch}
+          className="flex max-w-xl min-w-64 gap-2 lg:flex-1"
+        >
           <div className="relative flex-1">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
 
@@ -192,12 +208,12 @@ export function BillingReconciliationTable() {
               onChange={(event) => setDraftSearch(event.target.value)}
               maxLength={100}
               className="pl-9"
-              placeholder="Search order code, template or buyer..."
+              placeholder={t("searchPlaceholder")}
             />
           </div>
 
           <Button type="submit" variant="outline">
-            Search
+            {tCommon("search")}
           </Button>
         </form>
 
@@ -208,15 +224,18 @@ export function BillingReconciliationTable() {
             setPage(1);
           }}
         >
-          <SelectTrigger className="w-48" aria-label="Filter by status">
-            <SelectValue />
+          <SelectTrigger
+            className="w-48"
+            aria-label={tCommon("filterByStatus")}
+          >
+            <SelectValue>{t(`filter.${status}`)}</SelectValue>
           </SelectTrigger>
 
           <SelectContent>
             <SelectItem value="RECONCILIATION_REQUIRED">
-              Awaiting reconciliation
+              {t("filter.RECONCILIATION_REQUIRED")}
             </SelectItem>
-            <SelectItem value="REFUNDED">Marked refunded</SelectItem>
+            <SelectItem value="REFUNDED">{t("filter.REFUNDED")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -225,15 +244,25 @@ export function BillingReconciliationTable() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="min-w-40 pl-6">Order</TableHead>
-              <TableHead className="min-w-48">Template</TableHead>
-              <TableHead className="min-w-48">Buyer</TableHead>
-              <TableHead className="min-w-32 text-right">Amount</TableHead>
+              <TableHead className="min-w-40 pl-6">
+                {tBilling("columns.order")}
+              </TableHead>
+              <TableHead className="min-w-48">
+                {tBilling("columns.template")}
+              </TableHead>
+              <TableHead className="min-w-48">
+                {tBilling("columns.buyer")}
+              </TableHead>
+              <TableHead className="min-w-32 text-right">
+                {tBilling("columns.amount")}
+              </TableHead>
               <TableHead className={showActions ? "min-w-40" : "min-w-40 pr-6"}>
-                Updated
+                {tBilling("columns.updated")}
               </TableHead>
               {showActions ? (
-                <TableHead className="pr-6 text-right">Actions</TableHead>
+                <TableHead className="pr-6 text-right">
+                  {tBilling("columns.actions")}
+                </TableHead>
               ) : null}
             </TableRow>
           </TableHeader>
@@ -242,23 +271,19 @@ export function BillingReconciliationTable() {
             {query.isPending ? (
               <TableRow>
                 <TableCell colSpan={columnCount} className="h-28 text-center text-muted-foreground">
-                  Loading purchases…
+                  {t("loading")}
                 </TableCell>
               </TableRow>
             ) : query.isError ? (
               <TableRow>
                 <TableCell colSpan={columnCount} className="h-28 text-center text-rose-600">
-                  {query.error instanceof Error
-                    ? query.error.message
-                    : "Unable to load purchases"}
+                  {errorText(query.error, t("loadFailed"))}
                 </TableCell>
               </TableRow>
             ) : items.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={columnCount} className="h-28 text-center text-muted-foreground">
-                  {status === "RECONCILIATION_REQUIRED"
-                    ? "Nothing to reconcile."
-                    : "No refunded purchases."}
+                  {t(`empty.${status}`)}
                 </TableCell>
               </TableRow>
             ) : (
@@ -269,12 +294,16 @@ export function BillingReconciliationTable() {
                     <div className="mt-1 flex items-center gap-2">
                       <StatusBadge
                         status={purchase.status === "REFUNDED" ? "suspended" : "warning"}
-                        label={purchase.status === "REFUNDED" ? "Refunded" : "Needs review"}
+                        label={
+                          purchase.status === "REFUNDED"
+                            ? t("refunded")
+                            : t("needsReview")
+                        }
                       />
                       <span className="text-xs text-muted-foreground">
                         {purchase.provider
                           ? (PROVIDER_LABELS[purchase.provider] ?? purchase.provider)
-                          : "Unknown provider"}
+                          : t("unknownProvider")}
                       </span>
                     </div>
                   </TableCell>
@@ -286,13 +315,13 @@ export function BillingReconciliationTable() {
                     <p className="text-xs text-muted-foreground">{purchase.buyer.email}</p>
                     {purchase.buyerOwnsTemplate ? (
                       <p className="mt-1 text-xs text-amber-700">
-                        Already owns this template
+                        {t("alreadyOwns")}
                       </p>
                     ) : null}
                   </TableCell>
 
                   <TableCell className="text-right text-sm tabular-nums">
-                    {formatCurrency(purchase.amount, purchase.currency)}
+                    {format.currency(purchase.amount, purchase.currency)}
                   </TableCell>
 
                   <TableCell
@@ -302,7 +331,7 @@ export function BillingReconciliationTable() {
                         : "pr-6 text-xs text-muted-foreground"
                     }
                   >
-                    {formatDateTime(purchase.updatedAt)}
+                    {format.dateTime(purchase.updatedAt)}
                   </TableCell>
 
                   {showActions ? (
@@ -315,12 +344,12 @@ export function BillingReconciliationTable() {
                           disabled={purchase.buyerOwnsTemplate}
                           title={
                             purchase.buyerOwnsTemplate
-                              ? "The buyer already paid for this template, so this payment can only be refunded."
+                              ? t("grantDisabled")
                               : undefined
                           }
                           onClick={() => setTarget({ purchase, resolution: "GRANT" })}
                         >
-                          Grant access
+                          {t("actions.grant")}
                         </Button>
 
                         <Button
@@ -330,7 +359,7 @@ export function BillingReconciliationTable() {
                           className="text-rose-600"
                           onClick={() => setTarget({ purchase, resolution: "REFUND" })}
                         >
-                          Mark refunded
+                          {t("actions.refund")}
                         </Button>
                       </div>
                     </TableCell>
