@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 import { ApiError } from "@/shared/api";
 
 import { useSaveTemplateCategory } from "../hooks";
@@ -82,6 +84,9 @@ function CategoryForm({
 	category: AdminTemplateCategory | null;
 	onClose: () => void;
 }) {
+	const t = useTranslations("templates.categoryDialog");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
 	const mutation = useSaveTemplateCategory();
 	const [values, setValues] = useState(() => initialValues(category));
 
@@ -110,15 +115,15 @@ function CategoryForm({
 	return (
 		<form onSubmit={handleSubmit} className='space-y-4'>
 			<DialogHeader>
-				<DialogTitle>{category ? "Edit category" : "New category"}</DialogTitle>
+				<DialogTitle>{category ? t("editTitle") : t("newTitle")}</DialogTitle>
 
 				<DialogDescription>
-					Categories group templates on the marketplace.
+					{t("description")}
 				</DialogDescription>
 			</DialogHeader>
 
 			<div className='space-y-2'>
-				<Label htmlFor='category-name'>Name</Label>
+				<Label htmlFor='category-name'>{t("name")}</Label>
 				<Input
 					id='category-name'
 					value={values.name}
@@ -130,24 +135,26 @@ function CategoryForm({
 			</div>
 
 			<div className='space-y-2'>
-				<Label htmlFor='category-slug'>Slug</Label>
+				<Label htmlFor='category-slug'>{t("slug")}</Label>
 				<Input
 					id='category-slug'
 					value={values.slug}
 					onChange={(event) => update("slug", event.target.value)}
 					maxLength={100}
 					aria-invalid={slugTaken}
-					placeholder={category ? undefined : "Leave empty to generate from name"}
+					placeholder={category ? undefined : t("slugPlaceholder")}
 					disabled={mutation.isPending}
 					className='font-mono'
 				/>
 				{slugTaken ? (
-					<p className='text-xs text-rose-600'>{mutation.error?.message}</p>
+					<p className='text-xs text-rose-600'>
+						{errorText(mutation.error, t("slugTaken"))}
+					</p>
 				) : null}
 			</div>
 
 			<div className='space-y-2'>
-				<Label htmlFor='category-description'>Description</Label>
+				<Label htmlFor='category-description'>{t("descriptionLabel")}</Label>
 				<textarea
 					id='category-description'
 					value={values.description}
@@ -159,7 +166,7 @@ function CategoryForm({
 			</div>
 
 			<div className='space-y-2'>
-				<Label htmlFor='category-sort-order'>Sort order</Label>
+				<Label htmlFor='category-sort-order'>{t("sortOrder")}</Label>
 				<Input
 					id='category-sort-order'
 					type='number'
@@ -175,9 +182,7 @@ function CategoryForm({
 
 			{mutation.isError && !slugTaken ? (
 				<p className='text-sm text-rose-600'>
-					{mutation.error instanceof Error
-						? mutation.error.message
-						: "Unable to save category"}
+					{errorText(mutation.error, t("saveError"))}
 				</p>
 			) : null}
 
@@ -188,11 +193,15 @@ function CategoryForm({
 					disabled={mutation.isPending}
 					onClick={onClose}
 				>
-					Cancel
+					{tCommon("cancel")}
 				</Button>
 
 				<Button type='submit' disabled={mutation.isPending || !hasChanges}>
-					{mutation.isPending ? "Saving…" : category ? "Save changes" : "Create"}
+					{mutation.isPending
+						? tCommon("saving")
+						: category
+							? t("saveChanges")
+							: t("create")}
 				</Button>
 			</DialogFooter>
 		</form>

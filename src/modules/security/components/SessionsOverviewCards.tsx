@@ -1,20 +1,24 @@
 import { KeyRound, ShieldCheck, Users } from "lucide-react";
 
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useTranslations } from "use-intl";
+
+import { useFormat } from "@/i18n/use-format";
 import { StatCard } from "@/shared/components/StatCard";
 
 import { useAdminSessionsOverview } from "../hooks";
 
 export function SessionsOverviewCards() {
+	const t = useTranslations("security.overview");
+	const format = useFormat();
 	const { data } = useAdminSessionsOverview();
 
 	const count = (value: number | undefined) =>
-		value === undefined ? "—" : formatNumber(value);
+		value === undefined ? "—" : format.number(value);
 
 	const metrics = [
-		{ label: "Open sessions", value: count(data?.activeSessions), icon: KeyRound, iconClassName: "bg-blue-50 text-blue-600" },
-		{ label: "Signed-in users", value: count(data?.usersWithSessions), icon: Users, iconClassName: "bg-emerald-50 text-emerald-600" },
-		{ label: "Admin sessions", value: count(data?.adminSessions), icon: ShieldCheck, iconClassName: "bg-violet-50 text-violet-600" },
+		{ label: t("openSessions"), value: count(data?.activeSessions), icon: KeyRound, iconClassName: "bg-blue-50 text-blue-600" },
+		{ label: t("signedInUsers"), value: count(data?.usersWithSessions), icon: Users, iconClassName: "bg-emerald-50 text-emerald-600" },
+		{ label: t("adminSessions"), value: count(data?.adminSessions), icon: ShieldCheck, iconClassName: "bg-violet-50 text-violet-600" },
 	];
 
 	return (

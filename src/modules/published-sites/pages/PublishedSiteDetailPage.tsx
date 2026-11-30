@@ -1,5 +1,6 @@
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +18,9 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
+import { codeLabel } from "@/i18n/code-label";
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { ApiError } from "@/shared/api";
 import { StatusBadge } from "@/shared/components/StatusBadge";
@@ -27,19 +30,21 @@ import { SiteModerationPanel } from "../components/SiteModerationPanel";
 import { useAdminPublishedSite } from "../hooks";
 import type { AdminPublishedPageNotLiveReason } from "../types";
 
-const NOT_LIVE_LABELS: Record<AdminPublishedPageNotLiveReason, string> = {
-	SITE_DISABLED: "Site disabled",
-	UNPUBLISHED: "Unpublished",
-	PAGE_IN_TRASH: "Page in trash",
-	NOT_REACHABLE: "Not reachable",
-};
+const NOT_LIVE_REASONS = [
+	"SITE_DISABLED",
+	"UNPUBLISHED",
+	"PAGE_IN_TRASH",
+	"NOT_REACHABLE",
+] as const satisfies readonly AdminPublishedPageNotLiveReason[];
 
 function BackLink() {
+	const t = useTranslations("publishedSites.detail");
+
 	return (
 		<Button asChild variant='ghost' size='sm' className='-ml-2'>
 			<Link to='/published-sites'>
 				<ArrowLeft className='size-4' />
-				All published sites
+				{t("back")}
 			</Link>
 		</Button>
 	);
@@ -57,6 +62,9 @@ function MessageCard({ title, description }: { title: string; description: strin
 }
 
 export function PublishedSiteDetailPage() {
+	const t = useTranslations("publishedSites");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 	const { siteId = "" } = useParams();
 	const query = useAdminPublishedSite(siteId);
 	const { data: access } = useAdminAccess();
@@ -67,7 +75,7 @@ export function PublishedSiteDetailPage() {
 		return (
 			<div className='space-y-4'>
 				<BackLink />
-				<p className='text-sm text-muted-foreground'>Loading site…</p>
+				<p className='text-sm text-muted-foreground'>{t("detail.loading")}</p>
 			</div>
 		);
 	}
@@ -81,13 +89,11 @@ export function PublishedSiteDetailPage() {
 			<div className='space-y-4'>
 				<BackLink />
 				<MessageCard
-					title={notFound ? "Site not found" : "Unable to load site"}
+					title={notFound ? t("detail.notFound") : t("detail.loadError")}
 					description={
 						notFound
-							? "The link may be wrong."
-							: query.error instanceof Error
-								? query.error.message
-								: "Please try again."
+							? t("detail.wrongLink")
+							: errorText(query.error, t("detail.retryHint"))
 					}
 				/>
 			</div>
@@ -99,18 +105,21 @@ export function PublishedSiteDetailPage() {
 
 	const details = [
 		{
-			label: "Workspace",
+			label: t("detail.workspace"),
 			value: (
 				<Link to={`/workspaces/${site.workspace.id}`} className='text-primary hover:underline'>
 					{site.workspace.name}
 				</Link>
 			),
 		},
-		{ label: "Created by", value: `${site.creator.username} · ${site.creator.email}` },
-		{ label: "Allow updates", value: site.allowUpdates ? "On" : "Off" },
-		{ label: "Created", value: formatDateTime(site.createdAt) },
-		{ label: "Disabled at", value: formatDateTime(site.disabledAt) },
-		{ label: "Live pages", value: `${livePages} / ${pages.length}` },
+		{ label: t("detail.createdBy"), value: `${site.creator.username} · ${site.creator.email}` },
+		{
+			label: t("detail.allowUpdates"),
+			value: site.allowUpdates ? t("table.on") : t("table.off"),
+		},
+		{ label: t("detail.created"), value: format.dateTime(site.createdAt) },
+		{ label: t("detail.disabledAt"), value: format.dateTime(site.disabledAt) },
+		{ label: t("detail.livePages"), value: `${livePages} / ${pages.length}` },
 	];
 
 	return (
@@ -128,7 +137,7 @@ export function PublishedSiteDetailPage() {
 										href={site.url}
 										target='_blank'
 										rel='noopener noreferrer'
-										aria-label={`Open ${site.subdomain}`}
+										aria-label={t("table.open", { name: site.subdomain })}
 										className='text-muted-foreground hover:text-foreground'
 									>
 										<ExternalLink className='size-4' />
@@ -136,16 +145,16 @@ export function PublishedSiteDetailPage() {
 								) : null}
 							</div>
 							<p className='mt-1 text-sm text-muted-foreground'>
-								{site.rootPage.title || "Untitled"}
+								{site.rootPage.title || t("table.untitled")}
 							</p>
 						</div>
 
 						{site.moderation ? (
-							<StatusBadge status='failed' label='Removed by admin' />
+							<StatusBadge status='failed' label={t("status.removed")} />
 						) : site.disabledAt ? (
-							<StatusBadge status='suspended' label='Disabled' />
+							<StatusBadge status='suspended' label={t("status.disabled")} />
 						) : (
-							<StatusBadge status='active' label='Active' />
+							<StatusBadge status='active' label={t("status.active")} />
 						)}
 					</div>
 
@@ -164,9 +173,9 @@ export function PublishedSiteDetailPage() {
 
 			<Card className='gap-0 overflow-hidden py-0 shadow-none'>
 				<CardHeader className='border-b py-4'>
-					<CardTitle>Published pages</CardTitle>
+					<CardTitle>{t("detail.pagesTitle")}</CardTitle>
 					<CardDescription>
-						Live means visitors can open the page right now.
+						{t("detail.pagesDescription")}
 					</CardDescription>
 				</CardHeader>
 
@@ -174,13 +183,13 @@ export function PublishedSiteDetailPage() {
 					<Table>
 						<TableHeader>
 							<TableRow>
-								<TableHead className='min-w-36 pl-6'>Path</TableHead>
-								<TableHead className='min-w-48'>Page</TableHead>
-								<TableHead className='min-w-36'>Type</TableHead>
-								<TableHead className='min-w-44'>Status</TableHead>
-								<TableHead className='min-w-48'>Published by</TableHead>
-								<TableHead className='min-w-40'>Published</TableHead>
-								<TableHead className='min-w-40 pr-6'>Unpublished</TableHead>
+								<TableHead className='min-w-36 pl-6'>{t("detail.path")}</TableHead>
+								<TableHead className='min-w-48'>{t("detail.page")}</TableHead>
+								<TableHead className='min-w-36'>{t("detail.type")}</TableHead>
+								<TableHead className='min-w-44'>{t("detail.status")}</TableHead>
+								<TableHead className='min-w-48'>{t("detail.publishedBy")}</TableHead>
+								<TableHead className='min-w-40'>{t("detail.published")}</TableHead>
+								<TableHead className='min-w-40 pr-6'>{t("detail.unpublished")}</TableHead>
 							</TableRow>
 						</TableHeader>
 
@@ -188,7 +197,7 @@ export function PublishedSiteDetailPage() {
 							{pages.length === 0 ? (
 								<TableRow>
 									<TableCell colSpan={7} className='h-24 text-center text-muted-foreground'>
-										No published pages.
+										{t("detail.empty")}
 									</TableCell>
 								</TableRow>
 							) : (
@@ -197,24 +206,33 @@ export function PublishedSiteDetailPage() {
 										<TableCell className='pl-6 font-mono text-sm'>{page.path}</TableCell>
 
 										<TableCell className='max-w-64 truncate text-sm' title={page.title}>
-											{page.title || "Untitled"}
+											{page.title || t("table.untitled")}
 										</TableCell>
 
 										<TableCell className='text-sm whitespace-nowrap'>
-											{page.publicationType === "DIRECT" ? "Direct" : "Inherited"}
+											{page.publicationType === "DIRECT"
+												? t("detail.direct")
+												: t("detail.inherited")}
 											{page.includeDescendants ? (
-												<span className='text-muted-foreground'> + subpages</span>
+												<span className='text-muted-foreground'>{t("detail.withSubpages")}</span>
 											) : null}
 										</TableCell>
 
 										<TableCell>
 											{page.live ? (
-												<StatusBadge status='active' label='Live' />
+												<StatusBadge status='active' label={t("detail.live")} />
 											) : (
 												<div className='flex items-center gap-2'>
-													<StatusBadge status='suspended' label='Not live' />
+													<StatusBadge status='suspended' label={t("detail.notLive")} />
 													<span className='text-xs text-muted-foreground'>
-														{page.notLiveReason ? NOT_LIVE_LABELS[page.notLiveReason] : null}
+														{page.notLiveReason
+															? codeLabel(
+																	NOT_LIVE_REASONS,
+																	page.notLiveReason,
+																	(code) => t(`detail.notLiveReasons.${code}`),
+																	"",
+																)
+															: null}
 													</span>
 												</div>
 											)}
@@ -228,11 +246,11 @@ export function PublishedSiteDetailPage() {
 										</TableCell>
 
 										<TableCell className='text-xs text-muted-foreground'>
-											{formatDateTime(page.publishedAt)}
+											{format.dateTime(page.publishedAt)}
 										</TableCell>
 
 										<TableCell className='pr-6 text-xs text-muted-foreground'>
-											{formatDateTime(page.unpublishedAt)}
+											{format.dateTime(page.unpublishedAt)}
 										</TableCell>
 									</TableRow>
 								))

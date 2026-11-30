@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { PageHeader } from "@/shared/components/PageHeader";
@@ -7,6 +9,8 @@ import { PublishedSitesOverviewCards } from "../components/PublishedSitesOvervie
 import { PublishedSitesTable } from "../components/PublishedSitesTable";
 
 export function PublishedSitesPage() {
+	const t = useTranslations("publishedSites.page");
+	const tCommon = useTranslations("common");
 	const access = useAdminAccess();
 	const canRead =
 		access.data?.permissions.includes(ADMIN_PERMISSIONS.SITES_READ) ?? false;
@@ -14,17 +18,15 @@ export function PublishedSitesPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Content'
-				title='Published sites'
-				description='Sites users published from their workspaces, with their pages and owners.'
+				eyebrow={t("eyebrow")}
+				title={t("title")}
+				description={t("description")}
 			/>
 
 			{access.isPending || !canRead ? (
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
-						{access.isPending
-							? "Loading…"
-							: "You don't have permission to view published sites."}
+						{access.isPending ? tCommon("loading") : t("noPermission")}
 					</CardContent>
 				</Card>
 			) : (

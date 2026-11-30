@@ -1,4 +1,5 @@
 import { LoaderCircle } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -15,25 +16,33 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 
 import { useAdminUserIpHistory } from "../hooks";
-import { describeUserAgent } from "../utils/describe-user-agent";
+import { useSecurityLabels } from "../utils/use-security-labels";
 
 const COLUMN_COUNT = 5;
 
 export function UserIpHistoryCard({ userId }: { userId: string }) {
+	const t = useTranslations("security");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const labels = useSecurityLabels();
 	const query = useAdminUserIpHistory(userId);
 	const items = query.data?.items ?? [];
 
 	return (
 		<Card className='gap-0 overflow-hidden py-0 shadow-none'>
 			<CardHeader className='border-b py-4'>
-				<CardTitle>IP history</CardTitle>
+				<CardTitle>{t("ipHistory.title")}</CardTitle>
 
 				<CardDescription>
-					IPs and devices that received a sign-in or refresh token
-					{query.data ? ` since ${formatDateTime(query.data.since)}` : ""}.
+					{query.data
+						? t("ipHistory.descriptionSince", {
+								date: format.dateTime(query.data.since),
+							})
+						: t("ipHistory.description")}
 				</CardDescription>
 			</CardHeader>
 
@@ -41,11 +50,11 @@ export function UserIpHistoryCard({ userId }: { userId: string }) {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-36 pl-6'>IP address</TableHead>
-							<TableHead className='min-w-36'>Device</TableHead>
-							<TableHead className='min-w-36'>First seen</TableHead>
-							<TableHead className='min-w-36'>Last seen</TableHead>
-							<TableHead className='pr-6 text-right'>Tokens</TableHead>
+							<TableHead className='min-w-36 pl-6'>{t("columns.ipAddress")}</TableHead>
+							<TableHead className='min-w-36'>{t("columns.device")}</TableHead>
+							<TableHead className='min-w-36'>{t("columns.firstSeen")}</TableHead>
+							<TableHead className='min-w-36'>{t("columns.lastSeen")}</TableHead>
+							<TableHead className='pr-6 text-right'>{t("columns.tokens")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -55,22 +64,20 @@ export function UserIpHistoryCard({ userId }: { userId: string }) {
 								<TableCell colSpan={COLUMN_COUNT} className='h-28 text-center text-muted-foreground'>
 									<span className='inline-flex items-center gap-2'>
 										<LoaderCircle className='size-4 animate-spin' />
-										Loading IP history…
+										{t("ipHistory.loading")}
 									</span>
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-28 text-center text-rose-600'>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load IP history"}
+									{errorText(query.error, t("ipHistory.loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-28 text-center text-muted-foreground'>
-									No sign-ins in this period.
+									{t("ipHistory.empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -81,26 +88,26 @@ export function UserIpHistoryCard({ userId }: { userId: string }) {
 											{item.ipAddress ? (
 												<span className='font-mono text-xs'>{item.ipAddress}</span>
 											) : (
-												<span className='text-sm text-muted-foreground'>Unknown</span>
+												<span className='text-sm text-muted-foreground'>{t("unknown")}</span>
 											)}
 											{item.hasOpenSession ? (
 												<Badge variant='secondary' className='font-normal'>
-													Open
+													{t("ipHistory.open")}
 												</Badge>
 											) : null}
 										</span>
 									</TableCell>
 
 									<TableCell className='text-sm' title={item.userAgent ?? undefined}>
-										{describeUserAgent(item.userAgent)}
+										{labels.userAgent(item.userAgent)}
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(item.firstSeenAt)}
+										{format.dateTime(item.firstSeenAt)}
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(item.lastSeenAt)}
+										{format.dateTime(item.lastSeenAt)}
 									</TableCell>
 
 									<TableCell className='pr-6 text-right text-sm tabular-nums'>
@@ -114,8 +121,7 @@ export function UserIpHistoryCard({ userId }: { userId: string }) {
 			</div>
 
 			<p className='border-t px-6 py-3 text-xs text-muted-foreground'>
-				IP is recorded from 18 Nov 2026. Each sign-in or refresh issues a token,
-				so the count grows while the user stays active.
+				{t("ipHistory.note")}
 			</p>
 		</Card>
 	);

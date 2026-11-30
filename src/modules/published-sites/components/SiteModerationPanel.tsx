@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,17 +18,14 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 
 import { useDisablePublishedSite, useRestorePublishedSite } from "../hooks";
 import type { AdminPublishedSite } from "../types";
 
 const MIN_REASON_LENGTH = 3;
 const MAX_REASON_LENGTH = 500;
-
-function errorText(error: unknown, fallback: string) {
-	return error instanceof Error ? error.message : fallback;
-}
 
 function DisableSiteForm({
 	site,
@@ -36,6 +34,9 @@ function DisableSiteForm({
 	site: AdminPublishedSite;
 	onClose: () => void;
 }) {
+	const t = useTranslations("publishedSites.moderation");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
 	const mutation = useDisablePublishedSite();
 	const [reason, setReason] = useState("");
 	const trimmed = reason.trim();
@@ -45,16 +46,15 @@ function DisableSiteForm({
 	return (
 		<>
 			<DialogHeader>
-				<DialogTitle>Remove {site.subdomain}</DialogTitle>
+				<DialogTitle>{t("dialogTitle", { name: site.subdomain })}</DialogTitle>
 
 				<DialogDescription>
-					Visitors will no longer be able to open this site, and the owner
-					cannot publish it again until an admin lifts the removal.
+					{t("dialogDescription")}
 				</DialogDescription>
 			</DialogHeader>
 
 			<div className='space-y-2'>
-				<Label htmlFor='site-removal-reason'>Reason</Label>
+				<Label htmlFor='site-removal-reason'>{t("reason")}</Label>
 				<textarea
 					id='site-removal-reason'
 					value={reason}
@@ -65,14 +65,17 @@ function DisableSiteForm({
 					className='w-full rounded-lg border border-input bg-transparent px-2.5 py-1.5 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50'
 				/>
 				<p className='text-xs text-muted-foreground'>
-					{trimmed.length} / {MAX_REASON_LENGTH} characters, at least{" "}
-					{MIN_REASON_LENGTH}.
+					{t("reasonLength", {
+						length: trimmed.length,
+						max: MAX_REASON_LENGTH,
+						min: MIN_REASON_LENGTH,
+					})}
 				</p>
 			</div>
 
 			{mutation.isError ? (
 				<p className='text-sm text-rose-600'>
-					{errorText(mutation.error, "Unable to remove site")}
+					{errorText(mutation.error, t("removeError"))}
 				</p>
 			) : null}
 
@@ -83,7 +86,7 @@ function DisableSiteForm({
 					disabled={mutation.isPending}
 					onClick={onClose}
 				>
-					Cancel
+					{tCommon("cancel")}
 				</Button>
 
 				<Button
@@ -97,7 +100,7 @@ function DisableSiteForm({
 						)
 					}
 				>
-					{mutation.isPending ? "Removing…" : "Remove site"}
+					{mutation.isPending ? t("removing") : t("removeSite")}
 				</Button>
 			</DialogFooter>
 		</>
@@ -111,6 +114,9 @@ export function SiteModerationPanel({
 	site: AdminPublishedSite;
 	canModerate: boolean;
 }) {
+	const t = useTranslations("publishedSites.moderation");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const restore = useRestorePublishedSite();
 	const moderation = site.moderation;
@@ -124,11 +130,9 @@ export function SiteModerationPanel({
 			<CardHeader className='border-b py-4'>
 				<div className='flex flex-wrap items-start justify-between gap-3'>
 					<div>
-						<CardTitle>Moderation</CardTitle>
+						<CardTitle>{t("title")}</CardTitle>
 						<CardDescription>
-							{moderation
-								? "This site was removed by an admin. Lifting the removal lets the owner publish it again; it stays offline until they do."
-								: "Remove this site if it breaks the content rules."}
+							{moderation ? t("removedDescription") : t("activeDescription")}
 						</CardDescription>
 					</div>
 
@@ -140,7 +144,7 @@ export function SiteModerationPanel({
 								disabled={restore.isPending}
 								onClick={() => restore.mutate(site.id)}
 							>
-								{restore.isPending ? "Lifting…" : "Lift removal"}
+								{restore.isPending ? t("lifting") : t("lift")}
 							</Button>
 						) : (
 							<Button
@@ -148,7 +152,7 @@ export function SiteModerationPanel({
 								variant='destructive'
 								onClick={() => setDialogOpen(true)}
 							>
-								Remove site
+								{t("removeSite")}
 							</Button>
 						)
 					) : null}
@@ -159,7 +163,7 @@ export function SiteModerationPanel({
 				<CardContent className='p-6'>
 					<dl className='grid gap-4 sm:grid-cols-3'>
 						<div>
-							<dt className='text-xs text-muted-foreground'>Removed by</dt>
+							<dt className='text-xs text-muted-foreground'>{t("removedBy")}</dt>
 							<dd className='mt-1 text-sm'>
 								{moderation.disabledBy
 									? `${moderation.disabledBy.username} · ${moderation.disabledBy.email}`
@@ -167,13 +171,13 @@ export function SiteModerationPanel({
 							</dd>
 						</div>
 						<div>
-							<dt className='text-xs text-muted-foreground'>Removed at</dt>
+							<dt className='text-xs text-muted-foreground'>{t("removedAt")}</dt>
 							<dd className='mt-1 text-sm'>
-								{formatDateTime(moderation.disabledAt)}
+								{format.dateTime(moderation.disabledAt)}
 							</dd>
 						</div>
 						<div className='sm:col-span-3'>
-							<dt className='text-xs text-muted-foreground'>Reason</dt>
+							<dt className='text-xs text-muted-foreground'>{t("reason")}</dt>
 							<dd className='mt-1 text-sm whitespace-pre-wrap'>
 								{moderation.reason ?? "—"}
 							</dd>
@@ -184,7 +188,7 @@ export function SiteModerationPanel({
 
 			{restore.isError ? (
 				<p className='px-6 pb-4 text-sm text-rose-600'>
-					{errorText(restore.error, "Unable to lift removal")}
+					{errorText(restore.error, t("liftError"))}
 				</p>
 			) : null}
 

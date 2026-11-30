@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -7,6 +9,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 
 import { useChangeTemplateCategoryStatus } from "../hooks";
 import type { AdminTemplateCategory } from "../types";
@@ -23,6 +26,9 @@ function StatusConfirm({
 	category: AdminTemplateCategory;
 	onClose: () => void;
 }) {
+	const t = useTranslations("templates.statusDialog");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
 	const mutation = useChangeTemplateCategoryStatus();
 	const activate = !category.is_active;
 
@@ -30,21 +36,19 @@ function StatusConfirm({
 		<>
 			<DialogHeader>
 				<DialogTitle>
-					{activate ? "Activate" : "Deactivate"} {category.name}?
+					{activate
+						? t("activateTitle", { name: category.name })
+						: t("deactivateTitle", { name: category.name })}
 				</DialogTitle>
 
 				<DialogDescription>
-					{activate
-						? "The category will be shown on the marketplace again."
-						: "The category will be hidden from the marketplace. Templates keep their category."}
+					{activate ? t("activateDescription") : t("deactivateDescription")}
 				</DialogDescription>
 			</DialogHeader>
 
 			{mutation.isError ? (
 				<p className='text-sm text-rose-600'>
-					{mutation.error instanceof Error
-						? mutation.error.message
-						: "Unable to change status"}
+					{errorText(mutation.error, t("error"))}
 				</p>
 			) : null}
 
@@ -55,7 +59,7 @@ function StatusConfirm({
 					disabled={mutation.isPending}
 					onClick={onClose}
 				>
-					Cancel
+					{tCommon("cancel")}
 				</Button>
 
 				<Button
@@ -69,7 +73,11 @@ function StatusConfirm({
 						)
 					}
 				>
-					{mutation.isPending ? "Saving…" : activate ? "Activate" : "Deactivate"}
+					{mutation.isPending
+						? tCommon("saving")
+						: activate
+							? t("activate")
+							: t("deactivate")}
 				</Button>
 			</DialogFooter>
 		</>

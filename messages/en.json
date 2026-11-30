@@ -388,5 +388,390 @@
 				"workspaces": "Workspaces"
 			}
 		}
+	},
+	"security": {
+		"page": {
+			"eyebrow": "Trust & system",
+			"title": "Audit & security",
+			"description": "What users did in their workspaces, which devices are signed in, who tried to sign in and what admins changed.",
+			"noPermission": "You don't have permission to view audit and security data.",
+			"tabs": {
+				"activity": "User activity",
+				"sessions": "Sessions",
+				"signIns": "Sign-ins",
+				"adminActions": "Admin actions"
+			}
+		},
+		"columns": {
+			"time": "Time",
+			"user": "User",
+			"role": "Role",
+			"action": "Action",
+			"page": "Page",
+			"workspace": "Workspace",
+			"admin": "Admin",
+			"target": "Target",
+			"changes": "Changes",
+			"ipAddress": "IP address",
+			"device": "Device",
+			"lastActive": "Last active",
+			"expires": "Expires",
+			"actions": "Actions",
+			"account": "Account",
+			"result": "Result",
+			"method": "Method",
+			"firstSeen": "First seen",
+			"lastSeen": "Last seen",
+			"tokens": "Tokens"
+		},
+		"dateRange": "Date range",
+		"unknown": "Unknown",
+		"system": "System",
+		"deletedUser": "Deleted user",
+		"revoke": "Revoke",
+		"signOutAll": "Sign out all",
+		"activity": {
+			"title": "Activity log",
+			"description": "What users did in their workspaces: pages, databases, comments, files, members and teamspaces.",
+			"searchPlaceholder": "Search users or workspaces...",
+			"filterByObject": "Filter by object",
+			"allObjects": "All objects",
+			"workspaceFilter": "Workspace: {name}",
+			"selectedWorkspace": "selected",
+			"count": "{count, plural, one {# activity} other {# activities}}",
+			"loading": "Loading activity…",
+			"loadError": "Unable to load activity",
+			"empty": "No activity in this period.",
+			"untitled": "Untitled",
+			"deletedWorkspace": "Deleted workspace"
+		},
+		"sessions": {
+			"title": "Open sessions",
+			"description": "Signed-in devices that can still refresh their access. Device and IP come from the latest sign-in or refresh.",
+			"userDescription": "Devices of this user that can still refresh their access.",
+			"searchPlaceholder": "Search email or username...",
+			"allRoles": "All roles",
+			"count": "{count, plural, one {# session} other {# sessions}}",
+			"loading": "Loading sessions…",
+			"loadError": "Unable to load sessions",
+			"empty": "No open sessions."
+		},
+		"overview": {
+			"openSessions": "Open sessions",
+			"signedInUsers": "Signed-in users",
+			"adminSessions": "Admin sessions"
+		},
+		"revokeDialog": {
+			"sessionTitle": "Revoke this session?",
+			"userTitle": "Sign out all sessions?",
+			"sessionDescription": "{name} can no longer refresh on this device.",
+			"userDescription": "Every open session of {name} will be revoked.",
+			"tokenNote": "Pages already open stay usable until their access token expires, so they are signed out within 15 minutes.",
+			"error": "Unable to revoke the session",
+			"revoking": "Revoking…",
+			"revokeSession": "Revoke session"
+		},
+		"signIns": {
+			"title": "Sign-in attempts",
+			"userTitle": "Sign-in log",
+			"description": "Password and Google sign-ins, successful or not.",
+			"descriptionSince": "Password and Google sign-ins, successful or not, since {date}.",
+			"userNote": "Attempts with this email before an account matched are included.",
+			"allNote": "Attempts on emails without an account only show here.",
+			"searchPlaceholder": "Search email or IP...",
+			"filterByResult": "Filter by result",
+			"allResults": "All results",
+			"succeeded": "Succeeded",
+			"failed": "Failed",
+			"count": "{count, plural, one {# attempt} other {# attempts}}",
+			"notAnEmail": "Not an email",
+			"loading": "Loading sign-in attempts…",
+			"loadError": "Unable to load sign-in attempts",
+			"empty": "No sign-in attempts in this period."
+		},
+		"adminActions": {
+			"title": "Admin actions",
+			"description": "Changes made by admins: account status, roles, plans, prices, template categories, commission, purchase reconciliation and site removals.",
+			"searchPlaceholder": "Search admin email or name...",
+			"filterByAction": "Filter by action",
+			"allActions": "All actions",
+			"count": "{count, plural, one {# action} other {# actions}}",
+			"loading": "Loading admin actions…",
+			"loadError": "Unable to load admin actions",
+			"empty": "No admin actions in this period."
+		},
+		"ipHistory": {
+			"title": "IP history",
+			"description": "IPs and devices that received a sign-in or refresh token.",
+			"descriptionSince": "IPs and devices that received a sign-in or refresh token since {date}.",
+			"loading": "Loading IP history…",
+			"loadError": "Unable to load IP history",
+			"empty": "No sign-ins in this period.",
+			"open": "Open",
+			"note": "IP is recorded from 18 Nov 2026. Each sign-in or refresh issues a token, so the count grows while the user stays active."
+		},
+		"userPage": {
+			"back": "Back to sessions",
+			"loading": "Loading user…",
+			"notFound": "User not found",
+			"loadError": "Unable to load user",
+			"wrongLink": "The link may be wrong.",
+			"retryHint": "Please try again."
+		},
+		"userAgent": {
+			"unknown": "Unknown",
+			"other": "Other client"
+		},
+		"entityTypes": {
+			"PAGE": "Page",
+			"PAGE_BLOCK": "Page block",
+			"DATABASE": "Database",
+			"DATABASE_ROW": "Database row",
+			"COMMENT": "Comment",
+			"ATTACHMENT": "Attachment",
+			"WORKSPACE": "Workspace",
+			"TEAMSPACE": "Teamspace",
+			"PROJECT": "Project",
+			"TASK": "Task",
+			"SPRINT": "Sprint"
+		},
+		"actionTypes": {
+			"USER_STATUS_CHANGED": "User status changed",
+			"USER_ROLE_CHANGED": "User role changed",
+			"BILLING_PLAN_UPDATED": "Billing plan updated",
+			"BILLING_PRICE_VERSION_CREATED": "Billing price version created",
+			"TEMPLATE_CATEGORY_CREATED": "Template category created",
+			"TEMPLATE_CATEGORY_UPDATED": "Template category updated",
+			"TEMPLATE_CATEGORY_STATUS_CHANGED": "Template category status changed",
+			"MARKETPLACE_COMMISSION_UPDATED": "Marketplace commission updated",
+			"TEMPLATE_PURCHASE_RECONCILED": "Template purchase reconciled",
+			"PUBLISHED_SITE_DISABLED": "Published site disabled",
+			"PUBLISHED_SITE_RESTORED": "Published site restored",
+			"SESSION_REVOKED": "Session revoked",
+			"USER_SESSIONS_REVOKED": "User sessions revoked",
+			"JOB_RETRIED": "Job retried"
+		},
+		"targetTypes": {
+			"USER": "User",
+			"BILLING_PLAN": "Billing plan",
+			"TEMPLATE_CATEGORY": "Template category",
+			"MARKETPLACE_COMMISSION": "Marketplace commission",
+			"TEMPLATE_PURCHASE": "Template purchase",
+			"PUBLISHED_SITE": "Published site",
+			"JOB": "Job"
+		},
+		"loginReasons": {
+			"USER_NOT_FOUND": "No account with this email",
+			"WRONG_PASSWORD": "Wrong password",
+			"ACCOUNT_LOCKED": "Account locked",
+			"PASSWORD_NOT_SET": "No password (Google only)",
+			"EMAIL_NOT_VERIFIED": "Email not verified",
+			"GOOGLE_EMAIL_UNVERIFIED": "Google email not verified",
+			"GOOGLE_EMAIL_CONFLICT": "Email used by another sign-in method",
+			"GOOGLE_FAILED": "Google sign-in failed"
+		},
+		"loginMethods": {
+			"PASSWORD": "Password",
+			"GOOGLE": "Google"
+		}
+	},
+	"publishedSites": {
+		"page": {
+			"eyebrow": "Content",
+			"title": "Published sites",
+			"description": "Sites users published from their workspaces, with their pages and owners.",
+			"noPermission": "You don't have permission to view published sites."
+		},
+		"overview": {
+			"sites": "Sites",
+			"active": "Active",
+			"disabled": "Disabled",
+			"publicPages": "Public pages"
+		},
+		"status": {
+			"active": "Active",
+			"disabled": "Disabled",
+			"removed": "Removed by admin"
+		},
+		"table": {
+			"title": "Site inventory",
+			"description": "Sites users published from their workspaces.",
+			"searchPlaceholder": "Search site, page or creator...",
+			"allStatuses": "All statuses",
+			"count": "{count, plural, one {# site} other {# sites}}",
+			"site": "Site",
+			"workspace": "Workspace",
+			"creator": "Creator",
+			"publicPages": "Public pages",
+			"allowUpdates": "Allow updates",
+			"lastPublished": "Last published",
+			"created": "Created",
+			"status": "Status",
+			"loading": "Loading sites…",
+			"loadError": "Unable to load sites",
+			"empty": "No sites found.",
+			"open": "Open {name}",
+			"untitled": "Untitled",
+			"on": "On",
+			"off": "Off"
+		},
+		"detail": {
+			"back": "All published sites",
+			"loading": "Loading site…",
+			"notFound": "Site not found",
+			"loadError": "Unable to load site",
+			"wrongLink": "The link may be wrong.",
+			"retryHint": "Please try again.",
+			"workspace": "Workspace",
+			"createdBy": "Created by",
+			"allowUpdates": "Allow updates",
+			"created": "Created",
+			"disabledAt": "Disabled at",
+			"livePages": "Live pages",
+			"pagesTitle": "Published pages",
+			"pagesDescription": "Live means visitors can open the page right now.",
+			"path": "Path",
+			"page": "Page",
+			"type": "Type",
+			"status": "Status",
+			"publishedBy": "Published by",
+			"published": "Published",
+			"unpublished": "Unpublished",
+			"empty": "No published pages.",
+			"direct": "Direct",
+			"inherited": "Inherited",
+			"withSubpages": " + subpages",
+			"live": "Live",
+			"notLive": "Not live",
+			"notLiveReasons": {
+				"SITE_DISABLED": "Site disabled",
+				"UNPUBLISHED": "Unpublished",
+				"PAGE_IN_TRASH": "Page in trash",
+				"NOT_REACHABLE": "Not reachable"
+			}
+		},
+		"moderation": {
+			"title": "Moderation",
+			"removedDescription": "This site was removed by an admin. Lifting the removal lets the owner publish it again; it stays offline until they do.",
+			"activeDescription": "Remove this site if it breaks the content rules.",
+			"lifting": "Lifting…",
+			"lift": "Lift removal",
+			"removeSite": "Remove site",
+			"removedBy": "Removed by",
+			"removedAt": "Removed at",
+			"reason": "Reason",
+			"liftError": "Unable to lift removal",
+			"dialogTitle": "Remove {name}",
+			"dialogDescription": "Visitors will no longer be able to open this site, and the owner cannot publish it again until an admin lifts the removal.",
+			"reasonLength": "{length, number} / {max, number} characters, at least {min, number}.",
+			"removeError": "Unable to remove site",
+			"removing": "Removing…"
+		}
+	},
+	"templates": {
+		"page": {
+			"eyebrow": "Content",
+			"title": "Templates",
+			"description": "Templates creators publish on the marketplace and the categories that group them.",
+			"tabs": {
+				"templates": "Templates",
+				"categories": "Categories"
+			},
+			"noTemplatePermission": "You don't have permission to view marketplace templates.",
+			"noCategoryPermission": "You don't have permission to view template categories.",
+			"loadingCategories": "Loading categories…",
+			"categoriesLoadError": "Unable to load categories"
+		},
+		"overview": {
+			"listings": "Listings",
+			"draftCount": "{count, number} draft",
+			"published": "Published",
+			"publishedDetail": "Visible on the marketplace",
+			"paid": "Paid",
+			"freeCount": "{count, number} free",
+			"totalSales": "Total sales",
+			"totalSalesDetail": "Paid purchases, all time"
+		},
+		"status": {
+			"PUBLISHED": "Published",
+			"DRAFT": "Draft"
+		},
+		"offer": {
+			"FREE": "Free",
+			"PAID": "Paid"
+		},
+		"table": {
+			"title": "Marketplace templates",
+			"description": "Templates creators listed on the marketplace, with engagement and sales.",
+			"searchPlaceholder": "Search template or creator...",
+			"allStatuses": "All statuses",
+			"filterByPrice": "Filter by price",
+			"allPrices": "All prices",
+			"filterByCategory": "Filter by category",
+			"allCategories": "All categories",
+			"count": "{count, plural, one {# template} other {# templates}}",
+			"template": "Template",
+			"creator": "Creator",
+			"workspace": "Workspace",
+			"categories": "Categories",
+			"status": "Status",
+			"price": "Price",
+			"engagement": "Engagement",
+			"sales": "Sales",
+			"published": "Published",
+			"loading": "Loading templates…",
+			"loadError": "Unable to load templates",
+			"empty": "No templates found.",
+			"likes": "Likes",
+			"reviews": "Reviews",
+			"purchases": "{count, plural, one {# purchase} other {# purchases}}"
+		},
+		"categories": {
+			"cards": {
+				"categories": "Categories",
+				"active": "Active",
+				"inactive": "Inactive"
+			},
+			"title": "Template categories",
+			"description": "Users pick these categories when they publish a template.",
+			"newCategory": "New category",
+			"searchPlaceholder": "Search name or slug...",
+			"allStatuses": "All statuses",
+			"active": "Active",
+			"inactive": "Inactive",
+			"count": "{count, plural, one {# category} other {# categories}}",
+			"category": "Category",
+			"descriptionColumn": "Description",
+			"sortOrder": "Sort order",
+			"status": "Status",
+			"updated": "Updated",
+			"empty": "No categories found.",
+			"edit": "Edit",
+			"activate": "Activate",
+			"deactivate": "Deactivate"
+		},
+		"categoryDialog": {
+			"editTitle": "Edit category",
+			"newTitle": "New category",
+			"description": "Categories group templates on the marketplace.",
+			"name": "Name",
+			"slug": "Slug",
+			"slugPlaceholder": "Leave empty to generate from name",
+			"descriptionLabel": "Description",
+			"sortOrder": "Sort order",
+			"saveError": "Unable to save category",
+			"slugTaken": "This slug is already used",
+			"saveChanges": "Save changes",
+			"create": "Create"
+		},
+		"statusDialog": {
+			"activateTitle": "Activate {name}?",
+			"deactivateTitle": "Deactivate {name}?",
+			"activateDescription": "The category will be shown on the marketplace again.",
+			"deactivateDescription": "The category will be hidden from the marketplace. Templates keep their category.",
+			"error": "Unable to change status",
+			"activate": "Activate",
+			"deactivate": "Deactivate"
+		}
 	}
 }

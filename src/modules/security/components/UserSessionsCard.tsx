@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LogOut } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +17,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { TablePagination } from "@/shared/components/TablePagination";
 
 import { useAdminSessions } from "../hooks";
@@ -25,7 +27,7 @@ import {
 	type RevokeTarget,
 	type RevokeUser,
 } from "./RevokeSessionDialog";
-import { describeUserAgent } from "../utils/describe-user-agent";
+import { useSecurityLabels } from "../utils/use-security-labels";
 
 const PAGE_SIZE = 20;
 
@@ -35,6 +37,10 @@ interface UserSessionsCardProps {
 }
 
 export function UserSessionsCard({ user, canRevoke }: UserSessionsCardProps) {
+	const t = useTranslations("security");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const labels = useSecurityLabels();
 	const [page, setPage] = useState(1);
 	const [revokeTarget, setRevokeTarget] = useState<RevokeTarget | null>(null);
 	const query = useAdminSessions({ userId: user.id, page, limit: PAGE_SIZE });
@@ -47,10 +53,10 @@ export function UserSessionsCard({ user, canRevoke }: UserSessionsCardProps) {
 			<CardHeader className='border-b py-4'>
 				<div className='flex flex-wrap items-start justify-between gap-3'>
 					<div>
-						<CardTitle>Open sessions</CardTitle>
+						<CardTitle>{t("sessions.title")}</CardTitle>
 
 						<CardDescription>
-							Devices of this user that can still refresh their access.
+							{t("sessions.userDescription")}
 						</CardDescription>
 					</div>
 
@@ -64,7 +70,7 @@ export function UserSessionsCard({ user, canRevoke }: UserSessionsCardProps) {
 							onClick={() => setRevokeTarget({ kind: "user", user })}
 						>
 							<LogOut className='size-4' />
-							Sign out all
+							{t("signOutAll")}
 						</Button>
 					) : null}
 				</div>
@@ -74,14 +80,14 @@ export function UserSessionsCard({ user, canRevoke }: UserSessionsCardProps) {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-40 pl-6'>Device</TableHead>
-							<TableHead className='min-w-32'>IP address</TableHead>
-							<TableHead className='min-w-40'>Last active</TableHead>
+							<TableHead className='min-w-40 pl-6'>{t("columns.device")}</TableHead>
+							<TableHead className='min-w-32'>{t("columns.ipAddress")}</TableHead>
+							<TableHead className='min-w-40'>{t("columns.lastActive")}</TableHead>
 							<TableHead className={canRevoke ? "min-w-40" : "min-w-40 pr-6"}>
-								Expires
+								{t("columns.expires")}
 							</TableHead>
 							{canRevoke ? (
-								<TableHead className='pr-6 text-right'>Actions</TableHead>
+								<TableHead className='pr-6 text-right'>{t("columns.actions")}</TableHead>
 							) : null}
 						</TableRow>
 					</TableHeader>
@@ -90,38 +96,36 @@ export function UserSessionsCard({ user, canRevoke }: UserSessionsCardProps) {
 						{query.isPending ? (
 							<TableRow>
 								<TableCell colSpan={columnCount} className='h-28 text-center text-muted-foreground'>
-									Loading sessions…
+									{t("sessions.loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
 							<TableRow>
 								<TableCell colSpan={columnCount} className='h-28 text-center text-rose-600'>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load sessions"}
+									{errorText(query.error, t("sessions.loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
 							<TableRow>
 								<TableCell colSpan={columnCount} className='h-28 text-center text-muted-foreground'>
-									No open sessions.
+									{t("sessions.empty")}
 								</TableCell>
 							</TableRow>
 						) : (
 							items.map((session) => (
 								<TableRow key={session.id}>
 									<TableCell className='pl-6 text-sm' title={session.userAgent ?? undefined}>
-										{describeUserAgent(session.userAgent)}
+										{labels.userAgent(session.userAgent)}
 									</TableCell>
 
 									<TableCell className='font-mono text-xs'>
 										{session.ipAddress ?? (
-											<span className='font-sans text-muted-foreground'>Unknown</span>
+											<span className='font-sans text-muted-foreground'>{t("unknown")}</span>
 										)}
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(session.lastActiveAt)}
+										{format.dateTime(session.lastActiveAt)}
 									</TableCell>
 
 									<TableCell
@@ -131,7 +135,7 @@ export function UserSessionsCard({ user, canRevoke }: UserSessionsCardProps) {
 												: "pr-6 text-xs text-muted-foreground"
 										}
 									>
-										{formatDateTime(session.expiresAt)}
+										{format.dateTime(session.expiresAt)}
 									</TableCell>
 
 									{canRevoke ? (
@@ -142,7 +146,7 @@ export function UserSessionsCard({ user, canRevoke }: UserSessionsCardProps) {
 												variant='outline'
 												onClick={() => setRevokeTarget({ kind: "session", session })}
 											>
-												Revoke
+												{t("revoke")}
 											</Button>
 										</TableCell>
 									) : null}

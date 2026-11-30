@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Search, X } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,7 +25,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { TablePagination } from "@/shared/components/TablePagination";
 
 import { useAdminActions } from "../hooks";
@@ -34,6 +36,7 @@ import {
 	type AdminActionType,
 } from "../types";
 import { describeAdminChanges } from "../utils/describe-admin-changes";
+import { useSecurityLabels } from "../utils/use-security-labels";
 
 const PAGE_SIZE = 20;
 
@@ -43,17 +46,17 @@ const RANGE_OPTIONS = [7, 30, 90] as const;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-function humanize(value: string) {
-	const words = value.toLowerCase().split("_").join(" ");
-
-	return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
-function targetText(action: AdminActionRecord) {
-	return action.targetLabel ?? action.targetId ?? humanize(action.targetType);
+function targetText(action: AdminActionRecord, typeLabel: string) {
+	return action.targetLabel ?? action.targetId ?? typeLabel;
 }
 
 export function AdminActionsTable() {
+	const t = useTranslations("security");
+	const tCommon = useTranslations("common");
+	const tTrend = useTranslations("trendChart");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const labels = useSecurityLabels();
 	const [page, setPage] = useState(1);
 	const [draftSearch, setDraftSearch] = useState("");
 	const [search, setSearch] = useState("");
@@ -100,22 +103,21 @@ export function AdminActionsTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>Admin actions</CardTitle>
+						<CardTitle>{t("adminActions.title")}</CardTitle>
 
 						<CardDescription>
-							Changes made by admins: account status, roles, plans, prices,
-							template categories, commission, purchase reconciliation and site removals.
+							{t("adminActions.description")}
 						</CardDescription>
 					</div>
 
 					{query.isFetching ? (
-						<span className='text-xs text-muted-foreground'>Updating…</span>
+						<span className='text-xs text-muted-foreground'>{tCommon("updating")}</span>
 					) : null}
 				</div>
 			</CardHeader>
 
 			<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:flex-wrap lg:items-center'>
-				<form onSubmit={handleSearch} className='flex max-w-md min-w-64 gap-2'>
+				<form onSubmit={handleSearch} className='flex max-w-md min-w-64 gap-2 lg:min-w-80'>
 					<div className='relative flex-1'>
 						<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
 
@@ -124,12 +126,12 @@ export function AdminActionsTable() {
 							onChange={(event) => setDraftSearch(event.target.value)}
 							maxLength={100}
 							className='pl-9'
-							placeholder='Search admin email or username...'
+							placeholder={t("adminActions.searchPlaceholder")}
 						/>
 					</div>
 
 					<Button type='submit' variant='outline'>
-						Search
+						{tCommon("search")}
 					</Button>
 				</form>
 
@@ -140,15 +142,15 @@ export function AdminActionsTable() {
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-64' aria-label='Filter by action'>
+					<SelectTrigger className='w-64' aria-label={t("adminActions.filterByAction")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value='ALL'>All actions</SelectItem>
+						<SelectItem value='ALL'>{t("adminActions.allActions")}</SelectItem>
 						{ADMIN_ACTIONS.map((action) => (
 							<SelectItem key={action} value={action}>
-								{humanize(action)}
+								{labels.adminAction(action)}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -161,14 +163,14 @@ export function AdminActionsTable() {
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-40' aria-label='Date range'>
+					<SelectTrigger className='w-40' aria-label={t("dateRange")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
 						{RANGE_OPTIONS.map((days) => (
 							<SelectItem key={days} value={String(days)}>
-								Last {days} days
+								{tTrend("lastDays", { days })}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -177,13 +179,13 @@ export function AdminActionsTable() {
 				{hasFilters ? (
 					<Button type='button' variant='ghost' onClick={clearFilters}>
 						<X className='size-4' />
-						Clear filters
+						{tCommon("clearFilters")}
 					</Button>
 				) : null}
 
 				{query.data ? (
 					<span className='text-sm text-muted-foreground lg:ml-auto'>
-						{query.data.total} {query.data.total === 1 ? "action" : "actions"}
+						{t("adminActions.count", { count: query.data.total })}
 					</span>
 				) : null}
 			</div>
@@ -192,12 +194,12 @@ export function AdminActionsTable() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-40 pl-6'>Time</TableHead>
-							<TableHead className='min-w-48'>Admin</TableHead>
-							<TableHead className='min-w-48'>Action</TableHead>
-							<TableHead className='min-w-48'>Target</TableHead>
-							<TableHead className='min-w-64'>Changes</TableHead>
-							<TableHead className='min-w-32 pr-6'>IP address</TableHead>
+							<TableHead className='min-w-40 pl-6'>{t("columns.time")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.admin")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.action")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.target")}</TableHead>
+							<TableHead className='min-w-64'>{t("columns.changes")}</TableHead>
+							<TableHead className='min-w-32 pr-6'>{t("columns.ipAddress")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -205,28 +207,26 @@ export function AdminActionsTable() {
 						{query.isPending ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
-									Loading admin actions…
+									{t("adminActions.loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-rose-600'>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load admin actions"}
+									{errorText(query.error, t("adminActions.loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
-									No admin actions in this period.
+									{t("adminActions.empty")}
 								</TableCell>
 							</TableRow>
 						) : (
 							items.map((action) => (
 								<TableRow key={action.id}>
 									<TableCell className='pl-6 text-xs text-muted-foreground'>
-										{formatDateTime(action.createdAt)}
+										{format.dateTime(action.createdAt)}
 									</TableCell>
 
 									<TableCell>
@@ -238,18 +238,18 @@ export function AdminActionsTable() {
 												</p>
 											</>
 										) : (
-											<p className='text-sm text-muted-foreground'>Deleted user</p>
+											<p className='text-sm text-muted-foreground'>{t("deletedUser")}</p>
 										)}
 									</TableCell>
 
-									<TableCell className='text-sm'>{humanize(action.action)}</TableCell>
+									<TableCell className='text-sm'>{labels.adminAction(action.action)}</TableCell>
 
 									<TableCell>
-										<p className='max-w-56 truncate text-sm' title={targetText(action)}>
-											{targetText(action)}
+										<p className='max-w-56 truncate text-sm' title={targetText(action, labels.targetType(action.targetType))}>
+											{targetText(action, labels.targetType(action.targetType))}
 										</p>
 										<p className='mt-0.5 text-[11px] text-muted-foreground'>
-											{humanize(action.targetType)}
+											{labels.targetType(action.targetType)}
 										</p>
 									</TableCell>
 
@@ -265,7 +265,7 @@ export function AdminActionsTable() {
 
 									<TableCell className='pr-6 font-mono text-xs' title={action.userAgent ?? undefined}>
 										{action.ipAddress ?? (
-											<span className='text-muted-foreground'>Unknown</span>
+											<span className='text-muted-foreground'>{t("unknown")}</span>
 										)}
 									</TableCell>
 								</TableRow>

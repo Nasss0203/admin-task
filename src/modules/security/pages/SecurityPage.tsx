@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -21,6 +22,8 @@ function isSecurityTab(value: string | null): value is SecurityTab {
 }
 
 export function SecurityPage() {
+	const t = useTranslations("security.page");
+	const tCommon = useTranslations("common");
 	const access = useAdminAccess();
 	const canRead =
 		access.data?.permissions.includes(ADMIN_PERMISSIONS.AUDIT_READ) ?? false;
@@ -36,26 +39,24 @@ export function SecurityPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Trust & system'
-				title='Audit & security'
-				description='What users did in their workspaces, which devices are signed in, who tried to sign in and what admins changed.'
+				eyebrow={t("eyebrow")}
+				title={t("title")}
+				description={t("description")}
 			/>
 
 			{access.isPending || !canRead ? (
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
-						{access.isPending
-							? "Loading…"
-							: "You don't have permission to view audit and security data."}
+						{access.isPending ? tCommon("loading") : t("noPermission")}
 					</CardContent>
 				</Card>
 			) : (
 				<Tabs value={tab} onValueChange={changeTab} className='gap-4'>
 					<TabsList>
-						<TabsTrigger value='activity'>User activity</TabsTrigger>
-						<TabsTrigger value='sessions'>Sessions</TabsTrigger>
-						<TabsTrigger value='sign-ins'>Sign-ins</TabsTrigger>
-						<TabsTrigger value='admin-actions'>Admin actions</TabsTrigger>
+						<TabsTrigger value='activity'>{t("tabs.activity")}</TabsTrigger>
+						<TabsTrigger value='sessions'>{t("tabs.sessions")}</TabsTrigger>
+						<TabsTrigger value='sign-ins'>{t("tabs.signIns")}</TabsTrigger>
+						<TabsTrigger value='admin-actions'>{t("tabs.adminActions")}</TabsTrigger>
 					</TabsList>
 
 					<TabsContent value='activity'>

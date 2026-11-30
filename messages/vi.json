@@ -388,5 +388,390 @@
 				"workspaces": "Workspace"
 			}
 		}
+	},
+	"security": {
+		"page": {
+			"eyebrow": "Bảo mật & hệ thống",
+			"title": "Nhật ký & bảo mật",
+			"description": "Người dùng đã làm gì trong workspace, thiết bị nào đang đăng nhập, ai đã thử đăng nhập và admin đã thay đổi gì.",
+			"noPermission": "Bạn không có quyền xem dữ liệu nhật ký và bảo mật.",
+			"tabs": {
+				"activity": "Hoạt động người dùng",
+				"sessions": "Phiên đăng nhập",
+				"signIns": "Lượt đăng nhập",
+				"adminActions": "Thao tác của admin"
+			}
+		},
+		"columns": {
+			"time": "Thời gian",
+			"user": "Người dùng",
+			"role": "Vai trò",
+			"action": "Hành động",
+			"page": "Trang",
+			"workspace": "Workspace",
+			"admin": "Admin",
+			"target": "Đối tượng",
+			"changes": "Thay đổi",
+			"ipAddress": "Địa chỉ IP",
+			"device": "Thiết bị",
+			"lastActive": "Hoạt động gần nhất",
+			"expires": "Hết hạn",
+			"actions": "Thao tác",
+			"account": "Tài khoản",
+			"result": "Kết quả",
+			"method": "Phương thức",
+			"firstSeen": "Lần đầu",
+			"lastSeen": "Lần cuối",
+			"tokens": "Token"
+		},
+		"dateRange": "Khoảng thời gian",
+		"unknown": "Không rõ",
+		"system": "Hệ thống",
+		"deletedUser": "Người dùng đã xoá",
+		"revoke": "Thu hồi",
+		"signOutAll": "Đăng xuất tất cả",
+		"activity": {
+			"title": "Nhật ký hoạt động",
+			"description": "Người dùng đã làm gì trong workspace: trang, cơ sở dữ liệu, bình luận, file, thành viên và teamspace.",
+			"searchPlaceholder": "Tìm người dùng hoặc workspace...",
+			"filterByObject": "Lọc theo đối tượng",
+			"allObjects": "Mọi đối tượng",
+			"workspaceFilter": "Workspace: {name}",
+			"selectedWorkspace": "đã chọn",
+			"count": "{count, plural, other {# hoạt động}}",
+			"loading": "Đang tải hoạt động…",
+			"loadError": "Không tải được hoạt động",
+			"empty": "Không có hoạt động trong khoảng thời gian này.",
+			"untitled": "Không có tiêu đề",
+			"deletedWorkspace": "Workspace đã xoá"
+		},
+		"sessions": {
+			"title": "Phiên đang mở",
+			"description": "Thiết bị đang đăng nhập và còn làm mới được quyền truy cập. Thiết bị và IP lấy từ lần đăng nhập hoặc làm mới gần nhất.",
+			"userDescription": "Thiết bị của người dùng này còn làm mới được quyền truy cập.",
+			"searchPlaceholder": "Tìm email hoặc tên người dùng...",
+			"allRoles": "Mọi vai trò",
+			"count": "{count, plural, other {# phiên}}",
+			"loading": "Đang tải phiên đăng nhập…",
+			"loadError": "Không tải được phiên đăng nhập",
+			"empty": "Không có phiên nào đang mở."
+		},
+		"overview": {
+			"openSessions": "Phiên đang mở",
+			"signedInUsers": "Người dùng đang đăng nhập",
+			"adminSessions": "Phiên của admin"
+		},
+		"revokeDialog": {
+			"sessionTitle": "Thu hồi phiên này?",
+			"userTitle": "Đăng xuất mọi phiên?",
+			"sessionDescription": "{name} sẽ không làm mới được quyền truy cập trên thiết bị này.",
+			"userDescription": "Mọi phiên đang mở của {name} sẽ bị thu hồi.",
+			"tokenNote": "Trang đang mở vẫn dùng được đến khi access token hết hạn, nên sẽ bị đăng xuất trong vòng 15 phút.",
+			"error": "Không thu hồi được phiên",
+			"revoking": "Đang thu hồi…",
+			"revokeSession": "Thu hồi phiên"
+		},
+		"signIns": {
+			"title": "Lượt đăng nhập",
+			"userTitle": "Nhật ký đăng nhập",
+			"description": "Lượt đăng nhập bằng mật khẩu và Google, thành công hay không.",
+			"descriptionSince": "Lượt đăng nhập bằng mật khẩu và Google, thành công hay không, từ {date}.",
+			"userNote": "Có cả các lượt dùng email này trước khi khớp với một tài khoản.",
+			"allNote": "Lượt đăng nhập bằng email chưa có tài khoản chỉ hiện ở đây.",
+			"searchPlaceholder": "Tìm email hoặc IP...",
+			"filterByResult": "Lọc theo kết quả",
+			"allResults": "Mọi kết quả",
+			"succeeded": "Thành công",
+			"failed": "Thất bại",
+			"count": "{count, plural, other {# lượt}}",
+			"notAnEmail": "Không phải email",
+			"loading": "Đang tải lượt đăng nhập…",
+			"loadError": "Không tải được lượt đăng nhập",
+			"empty": "Không có lượt đăng nhập trong khoảng thời gian này."
+		},
+		"adminActions": {
+			"title": "Thao tác của admin",
+			"description": "Thay đổi do admin thực hiện: trạng thái tài khoản, vai trò, gói, giá, danh mục mẫu, hoa hồng, đối soát giao dịch mua và gỡ trang.",
+			"searchPlaceholder": "Tìm email hoặc tên admin...",
+			"filterByAction": "Lọc theo hành động",
+			"allActions": "Mọi hành động",
+			"count": "{count, plural, other {# thao tác}}",
+			"loading": "Đang tải thao tác của admin…",
+			"loadError": "Không tải được thao tác của admin",
+			"empty": "Không có thao tác nào trong khoảng thời gian này."
+		},
+		"ipHistory": {
+			"title": "Lịch sử IP",
+			"description": "IP và thiết bị đã nhận token đăng nhập hoặc làm mới.",
+			"descriptionSince": "IP và thiết bị đã nhận token đăng nhập hoặc làm mới từ {date}.",
+			"loading": "Đang tải lịch sử IP…",
+			"loadError": "Không tải được lịch sử IP",
+			"empty": "Không có lượt đăng nhập trong khoảng thời gian này.",
+			"open": "Đang mở",
+			"note": "IP được ghi từ 18/11/2026. Mỗi lần đăng nhập hoặc làm mới cấp một token, nên số này tăng khi người dùng còn hoạt động."
+		},
+		"userPage": {
+			"back": "Quay lại phiên đăng nhập",
+			"loading": "Đang tải người dùng…",
+			"notFound": "Không tìm thấy người dùng",
+			"loadError": "Không tải được người dùng",
+			"wrongLink": "Có thể đường dẫn bị sai.",
+			"retryHint": "Vui lòng thử lại."
+		},
+		"userAgent": {
+			"unknown": "Không rõ",
+			"other": "Ứng dụng khác"
+		},
+		"entityTypes": {
+			"PAGE": "Trang",
+			"PAGE_BLOCK": "Khối trang",
+			"DATABASE": "Cơ sở dữ liệu",
+			"DATABASE_ROW": "Dòng cơ sở dữ liệu",
+			"COMMENT": "Bình luận",
+			"ATTACHMENT": "Tệp đính kèm",
+			"WORKSPACE": "Workspace",
+			"TEAMSPACE": "Teamspace",
+			"PROJECT": "Dự án",
+			"TASK": "Công việc",
+			"SPRINT": "Sprint"
+		},
+		"actionTypes": {
+			"USER_STATUS_CHANGED": "Đổi trạng thái người dùng",
+			"USER_ROLE_CHANGED": "Đổi vai trò người dùng",
+			"BILLING_PLAN_UPDATED": "Cập nhật gói",
+			"BILLING_PRICE_VERSION_CREATED": "Tạo phiên bản giá",
+			"TEMPLATE_CATEGORY_CREATED": "Tạo danh mục mẫu",
+			"TEMPLATE_CATEGORY_UPDATED": "Cập nhật danh mục mẫu",
+			"TEMPLATE_CATEGORY_STATUS_CHANGED": "Đổi trạng thái danh mục mẫu",
+			"MARKETPLACE_COMMISSION_UPDATED": "Cập nhật hoa hồng marketplace",
+			"TEMPLATE_PURCHASE_RECONCILED": "Đối soát giao dịch mua mẫu",
+			"PUBLISHED_SITE_DISABLED": "Gỡ trang đã xuất bản",
+			"PUBLISHED_SITE_RESTORED": "Khôi phục trang đã xuất bản",
+			"SESSION_REVOKED": "Thu hồi phiên",
+			"USER_SESSIONS_REVOKED": "Thu hồi mọi phiên của người dùng",
+			"JOB_RETRIED": "Chạy lại tác vụ nền"
+		},
+		"targetTypes": {
+			"USER": "Người dùng",
+			"BILLING_PLAN": "Gói",
+			"TEMPLATE_CATEGORY": "Danh mục mẫu",
+			"MARKETPLACE_COMMISSION": "Hoa hồng marketplace",
+			"TEMPLATE_PURCHASE": "Giao dịch mua mẫu",
+			"PUBLISHED_SITE": "Trang đã xuất bản",
+			"JOB": "Tác vụ nền"
+		},
+		"loginReasons": {
+			"USER_NOT_FOUND": "Không có tài khoản với email này",
+			"WRONG_PASSWORD": "Sai mật khẩu",
+			"ACCOUNT_LOCKED": "Tài khoản đã khoá",
+			"PASSWORD_NOT_SET": "Chưa có mật khẩu (chỉ dùng Google)",
+			"EMAIL_NOT_VERIFIED": "Email chưa xác minh",
+			"GOOGLE_EMAIL_UNVERIFIED": "Email Google chưa xác minh",
+			"GOOGLE_EMAIL_CONFLICT": "Email đã dùng cho cách đăng nhập khác",
+			"GOOGLE_FAILED": "Đăng nhập Google thất bại"
+		},
+		"loginMethods": {
+			"PASSWORD": "Mật khẩu",
+			"GOOGLE": "Google"
+		}
+	},
+	"publishedSites": {
+		"page": {
+			"eyebrow": "Nội dung",
+			"title": "Trang đã xuất bản",
+			"description": "Các site người dùng xuất bản từ workspace, kèm trang và chủ sở hữu.",
+			"noPermission": "Bạn không có quyền xem trang đã xuất bản."
+		},
+		"overview": {
+			"sites": "Site",
+			"active": "Đang hoạt động",
+			"disabled": "Đã tắt",
+			"publicPages": "Trang công khai"
+		},
+		"status": {
+			"active": "Đang hoạt động",
+			"disabled": "Đã tắt",
+			"removed": "Admin đã gỡ"
+		},
+		"table": {
+			"title": "Danh sách site",
+			"description": "Các site người dùng xuất bản từ workspace.",
+			"searchPlaceholder": "Tìm site, trang hoặc người tạo...",
+			"allStatuses": "Mọi trạng thái",
+			"count": "{count, plural, other {# site}}",
+			"site": "Site",
+			"workspace": "Workspace",
+			"creator": "Người tạo",
+			"publicPages": "Trang công khai",
+			"allowUpdates": "Cho phép cập nhật",
+			"lastPublished": "Xuất bản gần nhất",
+			"created": "Ngày tạo",
+			"status": "Trạng thái",
+			"loading": "Đang tải site…",
+			"loadError": "Không tải được site",
+			"empty": "Không tìm thấy site nào.",
+			"open": "Mở {name}",
+			"untitled": "Không có tiêu đề",
+			"on": "Bật",
+			"off": "Tắt"
+		},
+		"detail": {
+			"back": "Mọi trang đã xuất bản",
+			"loading": "Đang tải site…",
+			"notFound": "Không tìm thấy site",
+			"loadError": "Không tải được site",
+			"wrongLink": "Có thể đường dẫn bị sai.",
+			"retryHint": "Vui lòng thử lại.",
+			"workspace": "Workspace",
+			"createdBy": "Người tạo",
+			"allowUpdates": "Cho phép cập nhật",
+			"created": "Ngày tạo",
+			"disabledAt": "Thời điểm tắt",
+			"livePages": "Trang đang hiện",
+			"pagesTitle": "Trang đã xuất bản",
+			"pagesDescription": "Đang hiện nghĩa là khách mở được trang ngay lúc này.",
+			"path": "Đường dẫn",
+			"page": "Trang",
+			"type": "Loại",
+			"status": "Trạng thái",
+			"publishedBy": "Người xuất bản",
+			"published": "Ngày xuất bản",
+			"unpublished": "Ngày ngừng xuất bản",
+			"empty": "Không có trang nào được xuất bản.",
+			"direct": "Trực tiếp",
+			"inherited": "Kế thừa",
+			"withSubpages": " + trang con",
+			"live": "Đang hiện",
+			"notLive": "Không hiện",
+			"notLiveReasons": {
+				"SITE_DISABLED": "Site đã tắt",
+				"UNPUBLISHED": "Đã ngừng xuất bản",
+				"PAGE_IN_TRASH": "Trang trong thùng rác",
+				"NOT_REACHABLE": "Không truy cập được"
+			}
+		},
+		"moderation": {
+			"title": "Kiểm duyệt",
+			"removedDescription": "Admin đã gỡ site này. Bỏ gỡ thì chủ site được xuất bản lại; site vẫn ngừng hoạt động đến khi họ xuất bản.",
+			"activeDescription": "Gỡ site này nếu vi phạm quy định nội dung.",
+			"lifting": "Đang bỏ gỡ…",
+			"lift": "Bỏ gỡ",
+			"removeSite": "Gỡ site",
+			"removedBy": "Người gỡ",
+			"removedAt": "Thời điểm gỡ",
+			"reason": "Lý do",
+			"liftError": "Không bỏ gỡ được",
+			"dialogTitle": "Gỡ {name}",
+			"dialogDescription": "Khách sẽ không mở được site này, và chủ site không xuất bản lại được đến khi admin bỏ gỡ.",
+			"reasonLength": "{length, number} / {max, number} ký tự, tối thiểu {min, number}.",
+			"removeError": "Không gỡ được site",
+			"removing": "Đang gỡ…"
+		}
+	},
+	"templates": {
+		"page": {
+			"eyebrow": "Nội dung",
+			"title": "Mẫu",
+			"description": "Mẫu do người tạo đăng trên marketplace và các danh mục nhóm chúng.",
+			"tabs": {
+				"templates": "Mẫu",
+				"categories": "Danh mục"
+			},
+			"noTemplatePermission": "Bạn không có quyền xem mẫu trên marketplace.",
+			"noCategoryPermission": "Bạn không có quyền xem danh mục mẫu.",
+			"loadingCategories": "Đang tải danh mục…",
+			"categoriesLoadError": "Không tải được danh mục"
+		},
+		"overview": {
+			"listings": "Mẫu đã đăng",
+			"draftCount": "{count, number} bản nháp",
+			"published": "Đã xuất bản",
+			"publishedDetail": "Hiện trên marketplace",
+			"paid": "Trả phí",
+			"freeCount": "{count, number} miễn phí",
+			"totalSales": "Tổng doanh số",
+			"totalSalesDetail": "Lượt mua trả phí, từ trước đến nay"
+		},
+		"status": {
+			"PUBLISHED": "Đã xuất bản",
+			"DRAFT": "Bản nháp"
+		},
+		"offer": {
+			"FREE": "Miễn phí",
+			"PAID": "Trả phí"
+		},
+		"table": {
+			"title": "Mẫu trên marketplace",
+			"description": "Mẫu người tạo đăng trên marketplace, kèm lượt tương tác và doanh số.",
+			"searchPlaceholder": "Tìm mẫu hoặc người tạo...",
+			"allStatuses": "Mọi trạng thái",
+			"filterByPrice": "Lọc theo giá",
+			"allPrices": "Mọi mức giá",
+			"filterByCategory": "Lọc theo danh mục",
+			"allCategories": "Mọi danh mục",
+			"count": "{count, plural, other {# mẫu}}",
+			"template": "Mẫu",
+			"creator": "Người tạo",
+			"workspace": "Workspace",
+			"categories": "Danh mục",
+			"status": "Trạng thái",
+			"price": "Giá",
+			"engagement": "Tương tác",
+			"sales": "Doanh số",
+			"published": "Ngày xuất bản",
+			"loading": "Đang tải mẫu…",
+			"loadError": "Không tải được mẫu",
+			"empty": "Không tìm thấy mẫu nào.",
+			"likes": "Lượt thích",
+			"reviews": "Đánh giá",
+			"purchases": "{count, plural, other {# lượt mua}}"
+		},
+		"categories": {
+			"cards": {
+				"categories": "Danh mục",
+				"active": "Đang dùng",
+				"inactive": "Ngừng dùng"
+			},
+			"title": "Danh mục mẫu",
+			"description": "Người dùng chọn các danh mục này khi xuất bản mẫu.",
+			"newCategory": "Danh mục mới",
+			"searchPlaceholder": "Tìm tên hoặc slug...",
+			"allStatuses": "Mọi trạng thái",
+			"active": "Đang dùng",
+			"inactive": "Ngừng dùng",
+			"count": "{count, plural, other {# danh mục}}",
+			"category": "Danh mục",
+			"descriptionColumn": "Mô tả",
+			"sortOrder": "Thứ tự",
+			"status": "Trạng thái",
+			"updated": "Cập nhật",
+			"empty": "Không tìm thấy danh mục nào.",
+			"edit": "Sửa",
+			"activate": "Bật",
+			"deactivate": "Tắt"
+		},
+		"categoryDialog": {
+			"editTitle": "Sửa danh mục",
+			"newTitle": "Danh mục mới",
+			"description": "Danh mục dùng để nhóm mẫu trên marketplace.",
+			"name": "Tên",
+			"slug": "Slug",
+			"slugPlaceholder": "Để trống để tạo từ tên",
+			"descriptionLabel": "Mô tả",
+			"sortOrder": "Thứ tự",
+			"saveError": "Không lưu được danh mục",
+			"slugTaken": "Slug này đã được dùng",
+			"saveChanges": "Lưu thay đổi",
+			"create": "Tạo"
+		},
+		"statusDialog": {
+			"activateTitle": "Bật {name}?",
+			"deactivateTitle": "Tắt {name}?",
+			"activateDescription": "Danh mục sẽ hiện lại trên marketplace.",
+			"deactivateDescription": "Danh mục sẽ bị ẩn khỏi marketplace. Mẫu vẫn giữ danh mục của mình.",
+			"error": "Không đổi được trạng thái",
+			"activate": "Bật",
+			"deactivate": "Tắt"
+		}
 	}
 }

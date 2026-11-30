@@ -1,12 +1,14 @@
 import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { useAdminUser } from "@/modules/users/hooks";
-import { ROLE_LABELS } from "@/modules/users/utils/user-labels";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useRoleLabel } from "@/modules/users/utils/use-role-label";
 import { ApiError } from "@/shared/api";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
@@ -16,11 +18,13 @@ import { UserIpHistoryCard } from "../components/UserIpHistoryCard";
 import { UserSessionsCard } from "../components/UserSessionsCard";
 
 function BackLink() {
+	const t = useTranslations("security.userPage");
+
 	return (
 		<Button asChild variant='ghost' size='sm' className='-ml-2'>
 			<Link to='/security?tab=sessions'>
 				<ArrowLeft className='size-4' />
-				Back to sessions
+				{t("back")}
 			</Link>
 		</Button>
 	);
@@ -35,6 +39,8 @@ function MessageCard({
 	description: string;
 	onRetry?: () => void;
 }) {
+	const tCommon = useTranslations("common");
+
 	return (
 		<Card className='py-0 shadow-none'>
 			<CardContent className='space-y-4 p-10 text-center'>
@@ -45,7 +51,7 @@ function MessageCard({
 
 				{onRetry ? (
 					<Button type='button' variant='outline' onClick={onRetry}>
-						Try again
+						{tCommon("tryAgain")}
 					</Button>
 				) : null}
 			</CardContent>
@@ -54,6 +60,10 @@ function MessageCard({
 }
 
 export function UserSecurityPage() {
+	const t = useTranslations("security.userPage");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
+	const roleLabel = useRoleLabel();
 	const { userId = "" } = useParams();
 	const query = useAdminUser(userId);
 	const { data: access } = useAdminAccess();
@@ -64,7 +74,7 @@ export function UserSecurityPage() {
 		return (
 			<div className='space-y-4'>
 				<BackLink />
-				<p className='text-sm text-muted-foreground'>Loading user…</p>
+				<p className='text-sm text-muted-foreground'>{t("loading")}</p>
 			</div>
 		);
 	}
@@ -78,13 +88,9 @@ export function UserSecurityPage() {
 			<div className='space-y-4'>
 				<BackLink />
 				<MessageCard
-					title={notFound ? "User not found" : "Unable to load user"}
+					title={notFound ? t("notFound") : t("loadError")}
 					description={
-						notFound
-							? "The link may be wrong."
-							: query.error instanceof Error
-								? query.error.message
-								: "Please try again."
+						notFound ? t("wrongLink") : errorText(query.error, t("retryHint"))
 					}
 					onRetry={notFound ? undefined : () => void query.refetch()}
 				/>
@@ -107,12 +113,16 @@ export function UserSecurityPage() {
 				</div>
 
 				<Badge variant='secondary' className='font-normal'>
-					{ROLE_LABELS[user.systemRole]}
+					{roleLabel(user.systemRole)}
 				</Badge>
 
 				<StatusBadge
 					status={user.isActive ? "active" : "suspended"}
-					label={user.isActive ? "Active" : "Locked"}
+					label={
+						user.isActive
+							? tCommon("accountStatus.active")
+							: tCommon("accountStatus.locked")
+					}
 				/>
 			</div>
 

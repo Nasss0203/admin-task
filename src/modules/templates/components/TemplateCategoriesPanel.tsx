@@ -1,6 +1,8 @@
 import { FolderCheck, FolderClosed, Folders } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { useFormat } from "@/i18n/use-format";
 
 import type { AdminTemplateCategory } from "../types";
 import { TemplateCategoriesTable } from "./TemplateCategoriesTable";
@@ -18,12 +20,14 @@ export function TemplateCategoriesPanel({
 	canCreate,
 	canUpdate,
 }: TemplateCategoriesPanelProps) {
+	const t = useTranslations("templates.categories.cards");
+	const format = useFormat();
 	const activeCount = categories.filter((category) => category.is_active).length;
 
 	const cards = [
-		{ label: "Categories", value: categories.length, icon: Folders, color: "bg-blue-50 text-blue-600" },
-		{ label: "Active", value: activeCount, icon: FolderCheck, color: "bg-emerald-50 text-emerald-600" },
-		{ label: "Inactive", value: categories.length - activeCount, icon: FolderClosed, color: "bg-slate-100 text-slate-600" },
+		{ label: t("categories"), value: categories.length, icon: Folders, color: "bg-blue-50 text-blue-600" },
+		{ label: t("active"), value: activeCount, icon: FolderCheck, color: "bg-emerald-50 text-emerald-600" },
+		{ label: t("inactive"), value: categories.length - activeCount, icon: FolderClosed, color: "bg-slate-100 text-slate-600" },
 	];
 
 	return (
@@ -41,7 +45,7 @@ export function TemplateCategoriesPanel({
 							<div>
 								<p className='text-xs text-muted-foreground'>{label}</p>
 								<p className='mt-1 text-xl font-semibold'>
-									{value.toLocaleString()}
+									{format.number(value)}
 								</p>
 							</div>
 						</CardContent>

@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -7,6 +9,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 
 import { useRevokeAdminSession, useRevokeAdminUserSessions } from "../hooks";
 import type { AdminSession } from "../types";
@@ -29,6 +32,10 @@ function RevokeSessionForm({
 	target: RevokeTarget;
 	onClose: () => void;
 }) {
+	const t = useTranslations("security.revokeDialog");
+	const tSecurity = useTranslations("security");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
 	const revokeSession = useRevokeAdminSession();
 	const revokeUserSessions = useRevokeAdminUserSessions();
 	const mutation = target.kind === "session" ? revokeSession : revokeUserSessions;
@@ -47,23 +54,20 @@ function RevokeSessionForm({
 		<>
 			<DialogHeader>
 				<DialogTitle>
-					{target.kind === "session" ? "Revoke this session?" : "Sign out all sessions?"}
+					{target.kind === "session" ? t("sessionTitle") : t("userTitle")}
 				</DialogTitle>
 
 				<DialogDescription>
 					{target.kind === "session"
-						? `${user.username} can no longer refresh on this device.`
-						: `Every open session of ${user.username} will be revoked.`}{" "}
-					Pages already open stay usable until their access token expires,
-					so they are signed out within 15 minutes.
+						? t("sessionDescription", { name: user.username })
+						: t("userDescription", { name: user.username })}{" "}
+					{t("tokenNote")}
 				</DialogDescription>
 			</DialogHeader>
 
 			{mutation.isError ? (
 				<p className='text-sm text-rose-600'>
-					{mutation.error instanceof Error
-						? mutation.error.message
-						: "Unable to revoke the session"}
+					{errorText(mutation.error, t("error"))}
 				</p>
 			) : null}
 
@@ -74,7 +78,7 @@ function RevokeSessionForm({
 					disabled={mutation.isPending}
 					onClick={onClose}
 				>
-					Cancel
+					{tCommon("cancel")}
 				</Button>
 
 				<Button
@@ -84,10 +88,10 @@ function RevokeSessionForm({
 					onClick={confirm}
 				>
 					{mutation.isPending
-						? "Revoking…"
+						? t("revoking")
 						: target.kind === "session"
-							? "Revoke session"
-							: "Sign out all"}
+							? t("revokeSession")
+							: tSecurity("signOutAll")}
 				</Button>
 			</DialogFooter>
 		</>

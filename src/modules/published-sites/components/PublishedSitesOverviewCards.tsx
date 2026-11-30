@@ -1,21 +1,24 @@
 import { FileText, Globe2, GlobeLock, Layers } from "lucide-react";
+import { useTranslations } from "use-intl";
 
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 import { StatCard } from "@/shared/components/StatCard";
 
 import { useAdminPublishedSitesOverview } from "../hooks";
 
 export function PublishedSitesOverviewCards() {
+	const t = useTranslations("publishedSites.overview");
+	const format = useFormat();
 	const { data } = useAdminPublishedSitesOverview();
 
 	const count = (value: number | undefined) =>
-		value === undefined ? "—" : formatNumber(value);
+		value === undefined ? "—" : format.number(value);
 
 	const metrics = [
-		{ label: "Sites", value: count(data?.sites), icon: Layers, iconClassName: "bg-blue-50 text-blue-600" },
-		{ label: "Active", value: count(data?.active), icon: Globe2, iconClassName: "bg-emerald-50 text-emerald-600" },
-		{ label: "Disabled", value: count(data?.disabled), icon: GlobeLock, iconClassName: "bg-slate-100 text-slate-600" },
-		{ label: "Public pages", value: count(data?.publicPages), icon: FileText, iconClassName: "bg-violet-50 text-violet-600" },
+		{ label: t("sites"), value: count(data?.sites), icon: Layers, iconClassName: "bg-blue-50 text-blue-600" },
+		{ label: t("active"), value: count(data?.active), icon: Globe2, iconClassName: "bg-emerald-50 text-emerald-600" },
+		{ label: t("disabled"), value: count(data?.disabled), icon: GlobeLock, iconClassName: "bg-slate-100 text-slate-600" },
+		{ label: t("publicPages"), value: count(data?.publicPages), icon: FileText, iconClassName: "bg-violet-50 text-violet-600" },
 	];
 
 	return (

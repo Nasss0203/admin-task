@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Search, X } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -25,7 +26,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { TablePagination } from "@/shared/components/TablePagination";
 
 import { useAdminActivities } from "../hooks";
@@ -34,6 +36,8 @@ import {
 	type AdminActivity,
 	type AdminActivityEntityType,
 } from "../types";
+import { humanize } from "../utils/security-codes";
+import { useSecurityLabels } from "../utils/use-security-labels";
 
 const PAGE_SIZE = 20;
 
@@ -43,21 +47,21 @@ const RANGE_OPTIONS = [7, 30, 90] as const;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-function humanize(value: string) {
-	const words = value.toLowerCase().split("_").join(" ");
-
-	return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
-function targetLabel(activity: AdminActivity) {
+function targetLabel(activity: AdminActivity, untitled: string) {
 	if (activity.page) {
-		return activity.page.title || "Untitled";
+		return activity.page.title || untitled;
 	}
 
 	return null;
 }
 
 export function ActivityLogTable() {
+	const t = useTranslations("security");
+	const tCommon = useTranslations("common");
+	const tTrend = useTranslations("trendChart");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const labels = useSecurityLabels();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const workspaceId = searchParams.get("workspaceId") ?? undefined;
 
@@ -119,22 +123,21 @@ export function ActivityLogTable() {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>Activity log</CardTitle>
+						<CardTitle>{t("activity.title")}</CardTitle>
 
 						<CardDescription>
-							What users did in their workspaces: pages, databases, comments,
-							files, members and teamspaces.
+							{t("activity.description")}
 						</CardDescription>
 					</div>
 
 					{query.isFetching ? (
-						<span className='text-xs text-muted-foreground'>Updating…</span>
+						<span className='text-xs text-muted-foreground'>{tCommon("updating")}</span>
 					) : null}
 				</div>
 			</CardHeader>
 
 			<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:flex-wrap lg:items-center'>
-				<form onSubmit={handleSearch} className='flex max-w-md min-w-64 gap-2'>
+				<form onSubmit={handleSearch} className='flex max-w-md min-w-64 gap-2 lg:min-w-80'>
 					<div className='relative flex-1'>
 						<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
 
@@ -143,12 +146,12 @@ export function ActivityLogTable() {
 							onChange={(event) => setDraftSearch(event.target.value)}
 							maxLength={100}
 							className='pl-9'
-							placeholder='Search user email, username or workspace...'
+							placeholder={t("activity.searchPlaceholder")}
 						/>
 					</div>
 
 					<Button type='submit' variant='outline'>
-						Search
+						{tCommon("search")}
 					</Button>
 				</form>
 
@@ -159,15 +162,15 @@ export function ActivityLogTable() {
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-44' aria-label='Filter by object'>
+					<SelectTrigger className='w-44' aria-label={t("activity.filterByObject")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value='ALL'>All objects</SelectItem>
+						<SelectItem value='ALL'>{t("activity.allObjects")}</SelectItem>
 						{ACTIVITY_ENTITY_TYPES.map((type) => (
 							<SelectItem key={type} value={type}>
-								{humanize(type)}
+								{labels.entityType(type)}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -180,14 +183,14 @@ export function ActivityLogTable() {
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-40' aria-label='Date range'>
+					<SelectTrigger className='w-40' aria-label={t("dateRange")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
 						{RANGE_OPTIONS.map((days) => (
 							<SelectItem key={days} value={String(days)}>
-								Last {days} days
+								{tTrend("lastDays", { days })}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -195,7 +198,9 @@ export function ActivityLogTable() {
 
 				{workspaceId ? (
 					<Button type='button' variant='secondary' size='sm' onClick={clearWorkspace}>
-						Workspace: {workspaceName ?? "selected"}
+						{t("activity.workspaceFilter", {
+							name: workspaceName ?? t("activity.selectedWorkspace"),
+						})}
 						<X className='size-4' />
 					</Button>
 				) : null}
@@ -203,13 +208,13 @@ export function ActivityLogTable() {
 				{hasFilters ? (
 					<Button type='button' variant='ghost' onClick={clearFilters}>
 						<X className='size-4' />
-						Clear filters
+						{tCommon("clearFilters")}
 					</Button>
 				) : null}
 
 				{query.data ? (
 					<span className='text-sm text-muted-foreground lg:ml-auto'>
-						{query.data.total} {query.data.total === 1 ? "activity" : "activities"}
+						{t("activity.count", { count: query.data.total })}
 					</span>
 				) : null}
 			</div>
@@ -218,11 +223,11 @@ export function ActivityLogTable() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-40 pl-6'>Time</TableHead>
-							<TableHead className='min-w-48'>User</TableHead>
-							<TableHead className='min-w-48'>Action</TableHead>
-							<TableHead className='min-w-48'>Page</TableHead>
-							<TableHead className='min-w-40 pr-6'>Workspace</TableHead>
+							<TableHead className='min-w-40 pl-6'>{t("columns.time")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.user")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.action")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.page")}</TableHead>
+							<TableHead className='min-w-40 pr-6'>{t("columns.workspace")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -230,28 +235,26 @@ export function ActivityLogTable() {
 						{query.isPending ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
-									Loading activity…
+									{t("activity.loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-rose-600'>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load activity"}
+									{errorText(query.error, t("activity.loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
-									No activity in this period.
+									{t("activity.empty")}
 								</TableCell>
 							</TableRow>
 						) : (
 							items.map((activity) => (
 								<TableRow key={activity.id}>
 									<TableCell className='pl-6 text-xs text-muted-foreground'>
-										{formatDateTime(activity.createdAt)}
+										{format.dateTime(activity.createdAt)}
 									</TableCell>
 
 									<TableCell>
@@ -263,7 +266,7 @@ export function ActivityLogTable() {
 												</p>
 											</>
 										) : (
-											<p className='text-sm text-muted-foreground'>System</p>
+											<p className='text-sm text-muted-foreground'>{t("system")}</p>
 										)}
 									</TableCell>
 
@@ -276,8 +279,8 @@ export function ActivityLogTable() {
 										) : null}
 									</TableCell>
 
-									<TableCell className='max-w-64 truncate text-sm' title={targetLabel(activity) ?? undefined}>
-										{targetLabel(activity) ?? (
+									<TableCell className='max-w-64 truncate text-sm' title={targetLabel(activity, t("activity.untitled")) ?? undefined}>
+										{targetLabel(activity, t("activity.untitled")) ?? (
 											<span className='text-muted-foreground'>—</span>
 										)}
 									</TableCell>
@@ -287,7 +290,7 @@ export function ActivityLogTable() {
 											to={`/workspaces/${activity.workspace.id}`}
 											className='text-primary hover:underline'
 										>
-											{activity.workspace.name ?? "Deleted workspace"}
+											{activity.workspace.name ?? t("activity.deletedWorkspace")}
 										</Link>
 									</TableCell>
 								</TableRow>

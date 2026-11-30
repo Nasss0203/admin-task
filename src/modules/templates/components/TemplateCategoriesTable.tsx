@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MoreHorizontal, Plus, Search, X } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -30,7 +31,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 
 import type { AdminTemplateCategory } from "../types";
@@ -76,6 +77,9 @@ export function TemplateCategoriesTable({
 	canCreate,
 	canUpdate,
 }: TemplateCategoriesTableProps) {
+	const t = useTranslations("templates.categories");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState<StatusFilter>("ALL");
 	const [editing, setEditing] = useState<AdminTemplateCategory | null>(null);
@@ -98,24 +102,24 @@ export function TemplateCategoriesTable({
 			<CardHeader className='border-b py-4'>
 				<div className='flex flex-wrap items-start justify-between gap-4'>
 					<div>
-						<CardTitle>Template categories</CardTitle>
+						<CardTitle>{t("title")}</CardTitle>
 
 						<CardDescription>
-							Users pick these categories when they publish a template.
+							{t("description")}
 						</CardDescription>
 					</div>
 
 					<div className='flex items-center gap-3'>
 						{isFetching ? (
 							<span className='text-xs text-muted-foreground'>
-								Updating…
+								{tCommon("updating")}
 							</span>
 						) : null}
 
 						{canCreate ? (
 							<Button type='button' onClick={() => openForm(null)}>
 								<Plus className='size-4' />
-								New category
+								{t("newCategory")}
 							</Button>
 						) : null}
 					</div>
@@ -123,7 +127,7 @@ export function TemplateCategoriesTable({
 			</CardHeader>
 
 			<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center'>
-				<div className='relative max-w-md min-w-64 flex-1'>
+				<div className='relative max-w-md min-w-64 flex-1 lg:min-w-80'>
 					<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
 
 					<Input
@@ -131,7 +135,7 @@ export function TemplateCategoriesTable({
 						onChange={(event) => setSearch(event.target.value)}
 						maxLength={100}
 						className='pl-9'
-						placeholder='Search name or slug...'
+						placeholder={t("searchPlaceholder")}
 					/>
 				</div>
 
@@ -139,14 +143,14 @@ export function TemplateCategoriesTable({
 					value={status}
 					onValueChange={(value) => setStatus(value as StatusFilter)}
 				>
-					<SelectTrigger className='w-40' aria-label='Filter by status'>
+					<SelectTrigger className='w-40' aria-label={tCommon("filterByStatus")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value='ALL'>All statuses</SelectItem>
-						<SelectItem value='ACTIVE'>Active</SelectItem>
-						<SelectItem value='INACTIVE'>Inactive</SelectItem>
+						<SelectItem value='ALL'>{t("allStatuses")}</SelectItem>
+						<SelectItem value='ACTIVE'>{t("active")}</SelectItem>
+						<SelectItem value='INACTIVE'>{t("inactive")}</SelectItem>
 					</SelectContent>
 				</Select>
 
@@ -160,12 +164,12 @@ export function TemplateCategoriesTable({
 						}}
 					>
 						<X className='size-4' />
-						Clear filters
+						{tCommon("clearFilters")}
 					</Button>
 				) : null}
 
 				<span className='text-sm text-muted-foreground lg:ml-auto'>
-					{items.length} {items.length === 1 ? "category" : "categories"}
+					{t("count", { count: items.length })}
 				</span>
 			</div>
 
@@ -173,11 +177,11 @@ export function TemplateCategoriesTable({
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-56 pl-6'>Category</TableHead>
-							<TableHead className='min-w-64'>Description</TableHead>
-							<TableHead>Sort order</TableHead>
-							<TableHead>Status</TableHead>
-							<TableHead className='min-w-40'>Updated</TableHead>
+							<TableHead className='min-w-56 pl-6'>{t("category")}</TableHead>
+							<TableHead className='min-w-64'>{t("descriptionColumn")}</TableHead>
+							<TableHead>{t("sortOrder")}</TableHead>
+							<TableHead>{t("status")}</TableHead>
+							<TableHead className='min-w-40'>{t("updated")}</TableHead>
 							<TableHead className='pr-6' />
 						</TableRow>
 					</TableHeader>
@@ -189,7 +193,7 @@ export function TemplateCategoriesTable({
 									colSpan={COLUMN_COUNT}
 									className='h-32 text-center text-muted-foreground'
 								>
-									No categories found.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -213,12 +217,12 @@ export function TemplateCategoriesTable({
 									<TableCell>
 										<StatusBadge
 											status={category.is_active ? "active" : "suspended"}
-											label={category.is_active ? "Active" : "Inactive"}
+											label={category.is_active ? t("active") : t("inactive")}
 										/>
 									</TableCell>
 
 									<TableCell className='text-xs text-muted-foreground'>
-										{formatDateTime(category.updated_at)}
+										{format.dateTime(category.updated_at)}
 									</TableCell>
 
 									<TableCell className='pr-6 text-right'>
@@ -229,7 +233,7 @@ export function TemplateCategoriesTable({
 														type='button'
 														variant='ghost'
 														size='icon-sm'
-														aria-label={`Actions for ${category.name}`}
+														aria-label={tCommon("actionsFor", { name: category.name })}
 													>
 														<MoreHorizontal className='size-4' />
 													</Button>
@@ -237,14 +241,14 @@ export function TemplateCategoriesTable({
 
 												<DropdownMenuContent align='end'>
 													<DropdownMenuItem onSelect={() => openForm(category)}>
-														Edit
+														{t("edit")}
 													</DropdownMenuItem>
 
 													<DropdownMenuItem
 														variant={category.is_active ? "destructive" : "default"}
 														onSelect={() => setStatusTarget(category)}
 													>
-														{category.is_active ? "Deactivate" : "Activate"}
+														{category.is_active ? t("deactivate") : t("activate")}
 													</DropdownMenuItem>
 												</DropdownMenuContent>
 											</DropdownMenu>

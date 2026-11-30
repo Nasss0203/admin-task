@@ -18,16 +18,21 @@ function firstMatch(value: string, patterns: Array<[RegExp, string]>) {
 	return patterns.find(([pattern]) => pattern.test(value))?.[1] ?? null;
 }
 
-export function describeUserAgent(userAgent: string | null) {
+export interface UserAgentText {
+	unknown: string;
+	other: string;
+}
+
+export function describeUserAgent(userAgent: string | null, text: UserAgentText) {
 	if (!userAgent) {
-		return "Unknown";
+		return text.unknown;
 	}
 
 	const browser = firstMatch(userAgent, BROWSERS);
 	const system = firstMatch(userAgent, SYSTEMS);
 
 	if (!browser && !system) {
-		return "Other client";
+		return text.other;
 	}
 
 	return [browser, system].filter(Boolean).join(" · ");

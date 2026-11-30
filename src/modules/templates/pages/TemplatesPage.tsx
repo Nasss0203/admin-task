@@ -1,5 +1,8 @@
+import { useTranslations } from "use-intl";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
@@ -22,6 +25,9 @@ function MessageCard({ message, tone }: { message: string; tone?: "error" }) {
 }
 
 export function TemplatesPage() {
+	const t = useTranslations("templates.page");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
 	const access = useAdminAccess();
 	const permissions = access.data?.permissions ?? [];
 	const canReadTemplates = permissions.includes(ADMIN_PERMISSIONS.TEMPLATES_READ);
@@ -34,18 +40,18 @@ export function TemplatesPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='Content'
-				title='Templates'
-				description='Templates creators publish on the marketplace and the categories that group them.'
+				eyebrow={t("eyebrow")}
+				title={t("title")}
+				description={t("description")}
 			/>
 
 			{access.isPending ? (
-				<MessageCard message='Loading…' />
+				<MessageCard message={tCommon("loading")} />
 			) : (
 				<Tabs defaultValue='templates' className='gap-6'>
 					<TabsList>
-						<TabsTrigger value='templates'>Templates</TabsTrigger>
-						<TabsTrigger value='categories'>Categories</TabsTrigger>
+						<TabsTrigger value='templates'>{t("tabs.templates")}</TabsTrigger>
+						<TabsTrigger value='categories'>{t("tabs.categories")}</TabsTrigger>
 					</TabsList>
 
 					<TabsContent value='templates' className='space-y-6'>
@@ -55,23 +61,22 @@ export function TemplatesPage() {
 								<MarketplaceTemplatesTable categories={categories} />
 							</>
 						) : (
-							<MessageCard message="You don't have permission to view marketplace templates." />
+							<MessageCard message={t("noTemplatePermission")} />
 						)}
 					</TabsContent>
 
 					<TabsContent value='categories'>
 						{!canReadCategories ? (
-							<MessageCard message="You don't have permission to view template categories." />
+							<MessageCard message={t("noCategoryPermission")} />
 						) : categoriesQuery.isPending ? (
-							<MessageCard message='Loading categories…' />
+							<MessageCard message={t("loadingCategories")} />
 						) : categoriesQuery.isError ? (
 							<MessageCard
 								tone='error'
-								message={
-									categoriesQuery.error instanceof Error
-										? categoriesQuery.error.message
-										: "Unable to load categories"
-								}
+								message={errorText(
+									categoriesQuery.error,
+									t("categoriesLoadError"),
+								)}
 							/>
 						) : (
 							<TemplateCategoriesPanel

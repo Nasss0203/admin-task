@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -25,33 +26,20 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { TablePagination } from "@/shared/components/TablePagination";
 
 import { useAdminLoginAttempts } from "../hooks";
 import type { AdminLoginAttempt, LoginAttemptResult } from "../types";
-import { describeUserAgent } from "../utils/describe-user-agent";
+import { useSecurityLabels } from "../utils/use-security-labels";
 
 const PAGE_SIZE = 20;
 
-const REASON_LABELS: Record<string, string> = {
-	USER_NOT_FOUND: "No account with this email",
-	WRONG_PASSWORD: "Wrong password",
-	ACCOUNT_LOCKED: "Account locked",
-	PASSWORD_NOT_SET: "No password (Google only)",
-	EMAIL_NOT_VERIFIED: "Email not verified",
-	GOOGLE_EMAIL_UNVERIFIED: "Google email not verified",
-	GOOGLE_EMAIL_CONFLICT: "Email used by another sign-in method",
-	GOOGLE_FAILED: "Google sign-in failed",
-};
-
-const METHOD_LABELS: Record<string, string> = {
-	PASSWORD: "Password",
-	GOOGLE: "Google",
-};
-
 function AttemptAccount({ attempt }: { attempt: AdminLoginAttempt }) {
+	const t = useTranslations("security.signIns");
+
 	if (attempt.user) {
 		return (
 			<>
@@ -71,11 +59,16 @@ function AttemptAccount({ attempt }: { attempt: AdminLoginAttempt }) {
 	return attempt.attemptedEmail ? (
 		<span className='font-mono text-xs'>{attempt.attemptedEmail}</span>
 	) : (
-		<span className='text-sm text-muted-foreground'>Not an email</span>
+		<span className='text-sm text-muted-foreground'>{t("notAnEmail")}</span>
 	);
 }
 
 export function LoginAttemptsTable({ userId }: { userId?: string }) {
+	const t = useTranslations("security");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const labels = useSecurityLabels();
 	const forUser = userId !== undefined;
 	const columnCount = forUser ? 5 : 6;
 	const [page, setPage] = useState(1);
@@ -113,26 +106,27 @@ export function LoginAttemptsTable({ userId }: { userId?: string }) {
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>{forUser ? "Sign-in log" : "Sign-in attempts"}</CardTitle>
+						<CardTitle>{forUser ? t("signIns.userTitle") : t("signIns.title")}</CardTitle>
 
 						<CardDescription>
-							Password and Google sign-ins, successful or not
-							{query.data ? `, since ${formatDateTime(query.data.since)}` : ""}.
-							{forUser
-								? " Attempts with this email before an account matched are included."
-								: " Attempts on emails without an account only show here."}
+							{query.data
+								? t("signIns.descriptionSince", {
+										date: format.dateTime(query.data.since),
+									})
+								: t("signIns.description")}{" "}
+							{forUser ? t("signIns.userNote") : t("signIns.allNote")}
 						</CardDescription>
 					</div>
 
 					{query.isFetching ? (
-						<span className='text-xs text-muted-foreground'>Updating…</span>
+						<span className='text-xs text-muted-foreground'>{tCommon("updating")}</span>
 					) : null}
 				</div>
 			</CardHeader>
 
 			<div className='flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center'>
 				{forUser ? null : (
-					<form onSubmit={handleSearch} className='flex max-w-md min-w-64 gap-2'>
+					<form onSubmit={handleSearch} className='flex max-w-md min-w-64 gap-2 lg:min-w-80'>
 						<div className='relative flex-1'>
 							<Search className='absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
 
@@ -141,12 +135,12 @@ export function LoginAttemptsTable({ userId }: { userId?: string }) {
 								onChange={(event) => setDraftSearch(event.target.value)}
 								maxLength={100}
 								className='pl-9'
-								placeholder='Search email or IP...'
+								placeholder={t("signIns.searchPlaceholder")}
 							/>
 						</div>
 
 						<Button type='submit' variant='outline'>
-							Search
+							{tCommon("search")}
 						</Button>
 					</form>
 				)}
@@ -158,27 +152,27 @@ export function LoginAttemptsTable({ userId }: { userId?: string }) {
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-40' aria-label='Filter by result'>
+					<SelectTrigger className='w-40' aria-label={t("signIns.filterByResult")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value='ALL'>All results</SelectItem>
-						<SelectItem value='SUCCESS'>Succeeded</SelectItem>
-						<SelectItem value='FAILED'>Failed</SelectItem>
+						<SelectItem value='ALL'>{t("signIns.allResults")}</SelectItem>
+						<SelectItem value='SUCCESS'>{t("signIns.succeeded")}</SelectItem>
+						<SelectItem value='FAILED'>{t("signIns.failed")}</SelectItem>
 					</SelectContent>
 				</Select>
 
 				{hasFilters ? (
 					<Button type='button' variant='ghost' onClick={clearFilters}>
 						<X className='size-4' />
-						Clear filters
+						{tCommon("clearFilters")}
 					</Button>
 				) : null}
 
 				{query.data ? (
 					<span className='text-sm text-muted-foreground lg:ml-auto'>
-						{query.data.total} {query.data.total === 1 ? "attempt" : "attempts"}
+						{t("signIns.count", { count: query.data.total })}
 					</span>
 				) : null}
 			</div>
@@ -187,14 +181,14 @@ export function LoginAttemptsTable({ userId }: { userId?: string }) {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-40 pl-6'>Time</TableHead>
+							<TableHead className='min-w-40 pl-6'>{t("columns.time")}</TableHead>
 							{forUser ? null : (
-								<TableHead className='min-w-56'>Account</TableHead>
+								<TableHead className='min-w-56'>{t("columns.account")}</TableHead>
 							)}
-							<TableHead className='min-w-48'>Result</TableHead>
-							<TableHead className='min-w-24'>Method</TableHead>
-							<TableHead className='min-w-32'>IP address</TableHead>
-							<TableHead className='min-w-40 pr-6'>Device</TableHead>
+							<TableHead className='min-w-48'>{t("columns.result")}</TableHead>
+							<TableHead className='min-w-24'>{t("columns.method")}</TableHead>
+							<TableHead className='min-w-32'>{t("columns.ipAddress")}</TableHead>
+							<TableHead className='min-w-40 pr-6'>{t("columns.device")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -202,28 +196,26 @@ export function LoginAttemptsTable({ userId }: { userId?: string }) {
 						{query.isPending ? (
 							<TableRow>
 								<TableCell colSpan={columnCount} className='h-32 text-center text-muted-foreground'>
-									Loading sign-in attempts…
+									{t("signIns.loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
 							<TableRow>
 								<TableCell colSpan={columnCount} className='h-32 text-center text-rose-600'>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load sign-in attempts"}
+									{errorText(query.error, t("signIns.loadError"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
 							<TableRow>
 								<TableCell colSpan={columnCount} className='h-32 text-center text-muted-foreground'>
-									No sign-in attempts in this period.
+									{t("signIns.empty")}
 								</TableCell>
 							</TableRow>
 						) : (
 							items.map((attempt) => (
 								<TableRow key={attempt.id}>
 									<TableCell className='pl-6 text-xs text-muted-foreground'>
-										{formatDateTime(attempt.createdAt)}
+										{format.dateTime(attempt.createdAt)}
 									</TableCell>
 
 									{forUser ? null : (
@@ -236,28 +228,32 @@ export function LoginAttemptsTable({ userId }: { userId?: string }) {
 										<div className='flex flex-col items-start gap-1'>
 											<StatusBadge
 												status={attempt.result === "SUCCESS" ? "active" : "failed"}
-												label={attempt.result === "SUCCESS" ? "Succeeded" : "Failed"}
+												label={
+													attempt.result === "SUCCESS"
+														? t("signIns.succeeded")
+														: t("signIns.failed")
+												}
 											/>
 											{attempt.reason ? (
 												<span className='text-xs text-muted-foreground'>
-													{REASON_LABELS[attempt.reason] ?? attempt.reason}
+													{labels.loginReason(attempt.reason)}
 												</span>
 											) : null}
 										</div>
 									</TableCell>
 
 									<TableCell className='text-sm'>
-										{METHOD_LABELS[attempt.method] ?? attempt.method}
+										{labels.loginMethod(attempt.method)}
 									</TableCell>
 
 									<TableCell className='font-mono text-xs'>
 										{attempt.ipAddress ?? (
-											<span className='font-sans text-muted-foreground'>Unknown</span>
+											<span className='font-sans text-muted-foreground'>{t("unknown")}</span>
 										)}
 									</TableCell>
 
 									<TableCell className='pr-6 text-sm' title={attempt.userAgent ?? undefined}>
-										{describeUserAgent(attempt.userAgent)}
+										{labels.userAgent(attempt.userAgent)}
 									</TableCell>
 								</TableRow>
 							))
