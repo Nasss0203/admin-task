@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,10 +25,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import {
-	formatDateTime,
-	formatNumber,
-} from "@/modules/billing/utils/billing-formatters";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { StatusBadge } from "@/shared/components/StatusBadge";
 import { TablePagination } from "@/shared/components/TablePagination";
 
@@ -37,11 +36,8 @@ import {
 	type AiGenerationStatus,
 	type AiPeriodDays,
 } from "../types";
-import {
-	describeCapability,
-	describeGenerationStatus,
-	generationBadgeStatus,
-} from "../utils/ai-labels";
+import { generationBadgeStatus } from "../utils/ai-labels";
+import { useAiLabels } from "../utils/use-ai-labels";
 
 const PAGE_SIZE = 20;
 
@@ -54,6 +50,11 @@ export function AiGenerationsTable({
 	days: AiPeriodDays;
 	capabilities: string[];
 }) {
+	const t = useTranslations("ai.generations");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const labels = useAiLabels();
 	const [page, setPage] = useState(1);
 	const [status, setStatus] = useState<AiGenerationStatus | "ALL">("ALL");
 	const [capability, setCapability] = useState("ALL");
@@ -80,14 +81,12 @@ export function AiGenerationsTable({
 			<CardHeader className='border-b py-4'>
 				<div className='flex items-start justify-between gap-4'>
 					<div>
-						<CardTitle>AI requests</CardTitle>
-						<CardDescription>
-							One row per generation. Prompts and AI answers are never shown here.
-						</CardDescription>
+						<CardTitle>{t("title")}</CardTitle>
+						<CardDescription>{t("description")}</CardDescription>
 					</div>
 
 					{query.isFetching ? (
-						<span className='text-xs text-muted-foreground'>Updating…</span>
+						<span className='text-xs text-muted-foreground'>{tCommon("updating")}</span>
 					) : null}
 				</div>
 			</CardHeader>
@@ -100,15 +99,15 @@ export function AiGenerationsTable({
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-40' aria-label='Filter by status'>
+					<SelectTrigger className='w-40' aria-label={tCommon("filterByStatus")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value='ALL'>All statuses</SelectItem>
+						<SelectItem value='ALL'>{t("allStatuses")}</SelectItem>
 						{AI_GENERATION_STATUSES.map((value) => (
 							<SelectItem key={value} value={value}>
-								{describeGenerationStatus(value)}
+								{labels.generationStatus(value)}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -121,15 +120,15 @@ export function AiGenerationsTable({
 						setPage(1);
 					}}
 				>
-					<SelectTrigger className='w-48' aria-label='Filter by feature'>
+					<SelectTrigger className='w-48' aria-label={t("filterByFeature")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
-						<SelectItem value='ALL'>All features</SelectItem>
+						<SelectItem value='ALL'>{t("allFeatures")}</SelectItem>
 						{capabilities.map((value) => (
 							<SelectItem key={value} value={value}>
-								{describeCapability(value)}
+								{labels.capability(value)}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -138,14 +137,13 @@ export function AiGenerationsTable({
 				{hasFilters ? (
 					<Button type='button' variant='ghost' onClick={clearFilters}>
 						<X className='size-4' />
-						Clear filters
+						{tCommon("clearFilters")}
 					</Button>
 				) : null}
 
 				{query.data ? (
 					<span className='text-sm text-muted-foreground lg:ml-auto'>
-						{formatNumber(query.data.total)}{" "}
-						{query.data.total === 1 ? "request" : "requests"}
+						{t("count", { count: query.data.total })}
 					</span>
 				) : null}
 			</div>
@@ -154,13 +152,13 @@ export function AiGenerationsTable({
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-40 pl-6'>Time</TableHead>
-							<TableHead className='min-w-36'>Feature</TableHead>
-							<TableHead className='min-w-48'>Status</TableHead>
-							<TableHead className='min-w-40'>Workspace</TableHead>
-							<TableHead className='min-w-48'>User</TableHead>
-							<TableHead className='min-w-36'>Model</TableHead>
-							<TableHead className='min-w-20 pr-6 text-right'>Tokens</TableHead>
+							<TableHead className='min-w-40 pl-6'>{t("columns.time")}</TableHead>
+							<TableHead className='min-w-36'>{t("columns.feature")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.status")}</TableHead>
+							<TableHead className='min-w-40'>{t("columns.workspace")}</TableHead>
+							<TableHead className='min-w-48'>{t("columns.user")}</TableHead>
+							<TableHead className='min-w-36'>{t("columns.model")}</TableHead>
+							<TableHead className='min-w-20 pr-6 text-right'>{t("columns.tokens")}</TableHead>
 						</TableRow>
 					</TableHeader>
 
@@ -168,39 +166,37 @@ export function AiGenerationsTable({
 						{query.isPending ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
-									Loading AI requests…
+									{t("loading")}
 								</TableCell>
 							</TableRow>
 						) : query.isError ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-rose-600'>
-									{query.error instanceof Error
-										? query.error.message
-										: "Unable to load AI requests"}
+									{errorText(query.error, t("loadFailed"))}
 								</TableCell>
 							</TableRow>
 						) : items.length === 0 ? (
 							<TableRow>
 								<TableCell colSpan={COLUMN_COUNT} className='h-32 text-center text-muted-foreground'>
-									No AI requests in this period.
+									{t("empty")}
 								</TableCell>
 							</TableRow>
 						) : (
 							items.map((generation) => (
 								<TableRow key={generation.id}>
 									<TableCell className='pl-6 text-xs text-muted-foreground'>
-										{formatDateTime(generation.createdAt)}
+										{format.dateTime(generation.createdAt)}
 									</TableCell>
 
 									<TableCell className='text-sm'>
-										{describeCapability(generation.capability)}
+										{labels.capability(generation.capability)}
 									</TableCell>
 
 									<TableCell>
 										<div className='flex max-w-72 flex-col items-start gap-1'>
 											<StatusBadge
 												status={generationBadgeStatus(generation.status)}
-												label={describeGenerationStatus(generation.status)}
+												label={labels.generationStatus(generation.status)}
 											/>
 											{generation.errorCode ? (
 												<span className='font-mono text-[11px] text-rose-600'>
@@ -224,7 +220,7 @@ export function AiGenerationsTable({
 												to={`/workspaces/${generation.workspace.id}`}
 												className='underline-offset-4 hover:underline'
 											>
-												{generation.workspace.name ?? "Deleted workspace"}
+												{generation.workspace.name ?? t("deletedWorkspace")}
 											</Link>
 										) : (
 											<span className='text-muted-foreground'>—</span>
@@ -236,7 +232,7 @@ export function AiGenerationsTable({
 											to={`/security/users/${generation.user.id}`}
 											className='text-sm underline-offset-4 hover:underline'
 										>
-											{generation.user.username ?? "Unknown user"}
+											{generation.user.username ?? t("unknownUser")}
 										</Link>
 										{generation.user.email ? (
 											<p className='mt-0.5 font-mono text-[11px] text-muted-foreground'>
@@ -261,7 +257,7 @@ export function AiGenerationsTable({
 									</TableCell>
 
 									<TableCell className='pr-6 text-right text-sm tabular-nums'>
-										{formatNumber(generation.totalTokens)}
+										{format.number(generation.totalTokens)}
 									</TableCell>
 								</TableRow>
 							))

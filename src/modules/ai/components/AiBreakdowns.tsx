@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import {
 	Card,
@@ -8,13 +9,10 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import {
-	formatCurrency,
-	formatNumber,
-} from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 
 import type { AdminAiOverview } from "../types";
-import { describeAskStatus, describeCapability } from "../utils/ai-labels";
+import { useAiLabels } from "../utils/use-ai-labels";
 
 interface BreakdownRow {
 	key: string;
@@ -65,18 +63,22 @@ function BreakdownCard({
 }
 
 export function AiBreakdowns({ data }: { data: AdminAiOverview }) {
+	const t = useTranslations("ai.breakdowns");
+	const format = useFormat();
+	const labels = useAiLabels();
+
 	const capabilityRows = data.byCapability.map((row) => ({
 		key: row.capability,
-		label: describeCapability(row.capability),
-		value: formatNumber(row.total),
-		detail: row.failed > 0 ? `${formatNumber(row.failed)} failed` : "No failures",
+		label: labels.capability(row.capability),
+		value: format.number(row.total),
+		detail: row.failed > 0 ? t("failedCount", { count: row.failed }) : t("noFailures"),
 	}));
 
 	const modelRows = data.byModel.map((row) => ({
 		key: `${row.provider}/${row.model}`,
 		label: <span className='font-mono text-xs'>{row.model}</span>,
-		value: `${formatNumber(row.totalTokens)} tokens`,
-		detail: `${row.provider} · ${formatNumber(row.requests)} calls`,
+		value: t("tokens", { count: row.totalTokens }),
+		detail: t("providerCalls", { provider: row.provider, count: row.requests }),
 	}));
 
 	const workspaceRows = data.topWorkspaces.map((row) => ({
@@ -86,74 +88,74 @@ export function AiBreakdowns({ data }: { data: AdminAiOverview }) {
 				to={`/workspaces/${row.workspaceId}`}
 				className='underline-offset-4 hover:underline'
 			>
-				{row.name ?? "Deleted workspace"}
+				{row.name ?? t("deletedWorkspace")}
 			</Link>
 		) : (
-			<span className='text-muted-foreground'>No workspace</span>
+			<span className='text-muted-foreground'>{t("noWorkspace")}</span>
 		),
-		value: formatNumber(row.generations),
-		detail: `${formatNumber(row.totalTokens)} tokens`,
+		value: format.number(row.generations),
+		detail: t("tokens", { count: row.totalTokens }),
 	}));
 
 	const errorRows = data.topErrors.map((row) => ({
 		key: row.errorCode,
 		label: <span className='font-mono text-xs'>{row.errorCode}</span>,
-		value: formatNumber(row.count),
+		value: format.number(row.count),
 	}));
 
 	const askRows = data.askEvents.map((row) => ({
 		key: row.status,
-		label: describeAskStatus(row.status),
-		value: formatNumber(row.count),
+		label: labels.askStatus(row.status),
+		value: format.number(row.count),
 	}));
 
 	const costRows = data.cost.tracked
 		? data.cost.totals.map((row) => ({
 				key: row.currency ?? "unknown",
-				label: row.currency ?? "Unknown currency",
+				label: row.currency ?? t("unknownCurrency"),
 				value: row.currency
-					? formatCurrency(row.amount, row.currency)
-					: formatNumber(row.amount),
+					? format.currency(row.amount, row.currency)
+					: format.number(row.amount),
 			}))
 		: [];
 
 	return (
 		<div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
 			<BreakdownCard
-				title='By feature'
-				description='Requests per AI feature.'
+				title={t("byFeature.title")}
+				description={t("byFeature.description")}
 				rows={capabilityRows}
-				empty='No requests in this period.'
+				empty={t("byFeature.empty")}
 			/>
 			<BreakdownCard
-				title='By model'
-				description='Tokens recorded per model.'
+				title={t("byModel.title")}
+				description={t("byModel.description")}
 				rows={modelRows}
-				empty='No token usage recorded.'
+				empty={t("byModel.empty")}
 			/>
 			<BreakdownCard
-				title='Top workspaces'
-				description='The 5 workspaces with the most requests.'
+				title={t("topWorkspaces.title")}
+				description={t("topWorkspaces.description")}
 				rows={workspaceRows}
-				empty='No workspace used AI in this period.'
+				empty={t("topWorkspaces.empty")}
 			/>
 			<BreakdownCard
-				title='Top errors'
-				description='Error codes of failed requests.'
+				title={t("topErrors.title")}
+				description={t("topErrors.description")}
 				rows={errorRows}
-				empty='No errors in this period.'
+				empty={t("topErrors.empty")}
 			/>
 			<BreakdownCard
-				title='Ask AI outcomes'
-				description='How Ask AI requests were handled.'
+				title={t("ask.title")}
+				description={t("ask.description")}
 				rows={askRows}
-				empty='No Ask AI requests in this period.'
+				empty={t("ask.empty")}
 			/>
 			<BreakdownCard
-				title='Estimated cost'
-				description='Summed from the cost the provider reported.'
+				title={t("cost.title")}
+				description={t("cost.description")}
 				rows={costRows}
-				empty='Not tracked: the current models do not report a cost.'
+				empty={t("cost.empty")}
 			/>
 		</div>
 	);

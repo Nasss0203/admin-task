@@ -5,7 +5,6 @@ import test from "node:test";
 process.env.TZ = "America/Los_Angeles";
 
 const { createFormatters, EMPTY_VALUE } = await import("../src/i18n/format.ts");
-const billing = await import("../src/modules/billing/utils/billing-formatters.ts");
 
 const NBSP = "\u00a0";
 
@@ -36,19 +35,29 @@ test("formats VND without decimals and other currencies with two", () => {
 });
 
 test("vi output matches the old billing formatters", () => {
-	for (const [amount, currency] of [
-		[99000, "vnd"],
-		[0, "VND"],
-		[12.5, "usd"],
-		[1999.999, "USD"],
+	// Captured by running the removed billing-formatters at 6a38365 (Node v22.22.2, ICU 78.2).
+	for (const [amount, currency, expected] of [
+		[99_000, "vnd", "99.000\u00a0\u20ab"],
+		[0, "VND", "0\u00a0\u20ab"],
+		[12.5, "usd", "12,50\u00a0US$"],
+		[1999.999, "USD", "2.000,00\u00a0US$"],
 	] as const) {
-		assert.equal(vi.currency(amount, currency), billing.formatCurrency(amount, currency));
+		assert.equal(vi.currency(amount, currency), expected);
 	}
-	for (const value of [0, 1, 1234.5, 1_000_000]) {
-		assert.equal(vi.number(value), billing.formatNumber(value));
+	for (const [value, expected] of [
+		[0, "0"],
+		[1, "1"],
+		[1234.5, "1.234,5"],
+		[1_000_000, "1.000.000"],
+	] as const) {
+		assert.equal(vi.number(value), expected);
 	}
-	for (const amount of [0, 1_500_000, 2_345_678_901]) {
-		assert.equal(vi.compactCurrency(amount, "VND"), billing.formatCompactCurrency(amount, "VND"));
+	for (const [amount, expected] of [
+		[0, "0 \u20ab"],
+		[1_500_000, "1,5 triệu \u20ab"],
+		[2_345_678_901, "2,35 tỷ \u20ab"],
+	] as const) {
+		assert.equal(vi.compactCurrency(amount, "VND"), expected);
 	}
 });
 
@@ -61,7 +70,8 @@ test("returns the empty value for null, empty and invalid dates", () => {
 		assert.equal(formatter.dateRange(null, null), EMPTY_VALUE);
 		assert.equal(formatter.utcDay("bad"), EMPTY_VALUE);
 	}
-	assert.equal(billing.formatDateTime("not-a-date"), EMPTY_VALUE);
+	// The removed formatDateTime("not-a-date") returned "\u2014" at 6a38365.
+	assert.equal(EMPTY_VALUE, "\u2014");
 });
 
 test("formats date and time in the given timezone", () => {

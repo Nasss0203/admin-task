@@ -1175,5 +1175,310 @@
 			"confirm": "Confirm",
 			"updateFailed": "Unable to update commission rate"
 		}
+	},
+	"jobs": {
+		"description": "How many jobs wait, run or failed in each BullMQ queue. Failed jobs can be retried one at a time; nothing can be removed from here.",
+		"checked": "Checked {time}",
+		"refresh": "Refresh",
+		"loadFailed": "Unable to load job queues",
+		"noPermission": "You don't have permission to view background jobs.",
+		"summary": {
+			"waiting": "Waiting",
+			"waitingHint": "Jobs ready to run",
+			"running": "Running",
+			"runningHint": "Jobs being processed now",
+			"scheduled": "Scheduled",
+			"scheduledHint": "Retries and timed jobs",
+			"failed": "Failed (kept)",
+			"failedHint": "Failures still stored in Redis"
+		},
+		"queueNames": {
+			"billing-subscription-expiry": {
+				"label": "Subscription expiry",
+				"description": "Reminds owners and downgrades expired plans"
+			},
+			"google-calendar-sync": {
+				"label": "Google Calendar sync",
+				"description": "Syncs connected Google calendars"
+			},
+			"slack-delivery": {
+				"label": "Slack notifications",
+				"description": "Sends notifications to Slack"
+			},
+			"slack-unfurl": {
+				"label": "Slack link previews",
+				"description": "Shows page previews for links posted in Slack"
+			},
+			"template-thumbnail": {
+				"label": "Template thumbnails",
+				"description": "Renders preview images for templates"
+			}
+		},
+		"queues": {
+			"title": "Queues",
+			"description": "Jobs currently stored in each BullMQ queue. *Completed only counts the jobs still kept: each queue deletes finished jobs on its own schedule, so it is not the total number of jobs that ran.",
+			"columns": {
+				"queue": "Queue",
+				"state": "State",
+				"waiting": "Waiting",
+				"active": "Running",
+				"delayed": "Scheduled",
+				"failed": "Failed",
+				"completed": "Completed*"
+			},
+			"paused": "Paused",
+			"active": "Active",
+			"repeats": "Repeats"
+		},
+		"failures": {
+			"title": "Failed jobs",
+			"description": "Failed jobs still kept by the queue, newest first. Only the error message is shown; job data is never sent to the admin app.",
+			"queue": "Queue",
+			"queueOption": "{queue} ({count, number})",
+			"loadFailed": "Unable to load failed jobs",
+			"loading": "Loading failed jobs…",
+			"empty": "No failed jobs are stored in this queue.",
+			"columns": {
+				"failedAt": "Failed at",
+				"job": "Job",
+				"tries": "Tries",
+				"error": "Error"
+			},
+			"noError": "No error message",
+			"retry": "Retry"
+		},
+		"retry": {
+			"title": "Retry this job?",
+			"description": "{job} (#{id}) goes back to the waiting list of {queue} and runs again with the same data. If it already did part of its work, that part may run twice.",
+			"failed": "Unable to retry the job",
+			"retrying": "Retrying…",
+			"confirm": "Retry job"
+		}
+	},
+	"notifications": {
+		"description": "How many in-app notifications users received, how many they read and whether Slack delivery worked. Notification content is never shown.",
+		"noPermission": "You don't have permission to view notification statistics.",
+		"loadFailed": "Unable to load notification statistics",
+		"period": "Period",
+		"lastDays": "Last {days, number} days",
+		"since": "Since {date} (UTC)",
+		"overview": {
+			"sent": "Notifications sent",
+			"archived": "{count, number} archived by receivers",
+			"readRate": "Read rate",
+			"readUnread": "{read, number} read · {unread, number} unread",
+			"receivers": "Receivers",
+			"receiversHint": "Users who got at least one notification",
+			"slackFailures": "Slack delivery failures",
+			"slackTotal": "{count, number} Slack deliveries"
+		},
+		"daily": {
+			"title": "Notifications per day",
+			"description": "Each bar is one day (UTC): how many in-app notifications were sent and how many of them have been read. Hover a bar for the exact numbers.",
+			"read": "Read",
+			"unread": "Unread",
+			"empty": "No notifications in this period.",
+			"summary": "{total, plural, one {# notification} other {# notifications}} on {activeDays, number} of {days, plural, one {# day} other {# days}}, {read, number} read.",
+			"chartLabel": "Notifications per day: {total} sent, {read} read",
+			"tooltipTotal": "{count, plural, one {# notification} other {# notifications}}",
+			"tooltipRead": "{count, number} read",
+			"tooltipUnread": "{count, number} unread"
+		},
+		"breakdowns": {
+			"readOfType": "{count, number} read · {type}",
+			"deletedWorkspace": "Deleted workspace",
+			"noWorkspace": "No workspace",
+			"unknownError": "Unknown error",
+			"tries": "{count, plural, one {# try} other {# tries}}",
+			"emptyPeriod": "No notifications in this period.",
+			"byType": {
+				"title": "By type",
+				"description": "Notifications per event type."
+			},
+			"bySender": {
+				"title": "By sender",
+				"description": "Whether a user action or the system triggered it."
+			},
+			"topWorkspaces": {
+				"title": "Top workspaces",
+				"description": "The 5 workspaces with the most notifications."
+			},
+			"slack": {
+				"title": "Slack deliveries",
+				"description": "Notifications forwarded to Slack.",
+				"empty": "No Slack deliveries in this period."
+			},
+			"slackFailures": {
+				"title": "Recent Slack failures",
+				"description": "The last 10 failed Slack deliveries. Message content is never shown.",
+				"empty": "No Slack failures in this period."
+			},
+			"email": {
+				"title": "Email",
+				"description": "Emails sent for invites, password resets and similar events.",
+				"empty": "Not tracked: emails are sent directly and no delivery log is kept."
+			}
+		},
+		"types": {
+			"system": {
+				"announcement": "System announcement",
+				"maintenance": "System maintenance"
+			},
+			"account": {
+				"security": "Account security",
+				"password_changed": "Password changed",
+				"email_verified": "Email verified"
+			},
+			"workspace": {
+				"invite": "Workspace invite",
+				"invite_accepted": "Workspace invite accepted",
+				"member_joined": "Member joined workspace",
+				"member_removed": "Member removed from workspace",
+				"limit_request_approved": "Limit request approved",
+				"limit_request_rejected": "Limit request rejected",
+				"limit_grant_revoked": "Approved limit revoked"
+			},
+			"teamspace": {
+				"invitation_received": "Teamspace invitation",
+				"ownership_transferred": "Teamspace ownership transferred"
+			},
+			"page": {
+				"access": {
+					"requested": "Page access requested",
+					"approved": "Page access approved",
+					"rejected": "Page access rejected"
+				},
+				"edit": {
+					"requested": "Page edit requested",
+					"approved": "Page edit approved",
+					"rejected": "Page edit rejected"
+				},
+				"mentioned": "Mentioned in a page"
+			},
+			"comment": {
+				"mentioned": "Mentioned in a comment",
+				"replied": "Reply to a comment"
+			}
+		},
+		"senders": {
+			"USER": "Sent by a user",
+			"SYSTEM": "Sent by the system"
+		},
+		"slackStatuses": {
+			"SENT": "Delivered",
+			"FAILED": "Failed"
+		}
+	},
+	"ai": {
+		"description": "How often AI features ran, how many tokens they used and why they failed. Prompt and answer content is never shown.",
+		"noPermission": "You don't have permission to view AI statistics.",
+		"loadFailed": "Unable to load AI statistics",
+		"period": "Period",
+		"lastDays": "Last {days, number} days",
+		"since": "Since {date} (UTC)",
+		"overview": {
+			"requests": "AI requests",
+			"processing": "{count, number} still processing",
+			"requestsHint": "Generations started in this period",
+			"successRate": "Success rate",
+			"succeededOf": "{succeeded} of {finished, number} finished",
+			"tokens": "Tokens used",
+			"tokenSplit": "{prompt, number} prompt · {completion, number} completion",
+			"failed": "Failed requests",
+			"mostCommon": "Most common: {code}",
+			"noErrors": "No errors"
+		},
+		"daily": {
+			"title": "AI requests per day",
+			"description": "Each bar is one day (UTC): how many AI requests were started and how many of them failed. Hover a bar for the exact numbers.",
+			"succeeded": "Succeeded",
+			"failed": "Failed",
+			"empty": "No AI requests in this period.",
+			"summary": "{total, plural, one {# request} other {# requests}} on {activeDays, number} of {days, plural, one {# day} other {# days}}, {failed, number} failed.",
+			"chartLabel": "AI requests per day: {total} requests, {failed} failed",
+			"tooltipTotal": "{count, plural, one {# request} other {# requests}}",
+			"tooltipSucceeded": "{count, number} succeeded",
+			"tooltipFailed": "{count, number} failed"
+		},
+		"breakdowns": {
+			"failedCount": "{count, number} failed",
+			"noFailures": "No failures",
+			"tokens": "{count, plural, one {# token} other {# tokens}}",
+			"providerCalls": "{provider} · {count, plural, one {# call} other {# calls}}",
+			"deletedWorkspace": "Deleted workspace",
+			"noWorkspace": "No workspace",
+			"unknownCurrency": "Unknown currency",
+			"byFeature": {
+				"title": "By feature",
+				"description": "Requests per AI feature.",
+				"empty": "No requests in this period."
+			},
+			"byModel": {
+				"title": "By model",
+				"description": "Tokens recorded per model.",
+				"empty": "No token usage recorded."
+			},
+			"topWorkspaces": {
+				"title": "Top workspaces",
+				"description": "The 5 workspaces with the most requests.",
+				"empty": "No workspace used AI in this period."
+			},
+			"topErrors": {
+				"title": "Top errors",
+				"description": "Error codes of failed requests.",
+				"empty": "No errors in this period."
+			},
+			"ask": {
+				"title": "Ask AI outcomes",
+				"description": "How Ask AI requests were handled.",
+				"empty": "No Ask AI requests in this period."
+			},
+			"cost": {
+				"title": "Estimated cost",
+				"description": "Summed from the cost the provider reported.",
+				"empty": "Not tracked: the current models do not report a cost."
+			}
+		},
+		"generations": {
+			"title": "AI requests",
+			"description": "One row per generation. Prompts and AI answers are never shown here.",
+			"filterByFeature": "Filter by feature",
+			"allStatuses": "All statuses",
+			"allFeatures": "All features",
+			"count": "{count, plural, one {# request} other {# requests}}",
+			"columns": {
+				"time": "Time",
+				"feature": "Feature",
+				"status": "Status",
+				"workspace": "Workspace",
+				"user": "User",
+				"model": "Model",
+				"tokens": "Tokens"
+			},
+			"loading": "Loading AI requests…",
+			"loadFailed": "Unable to load AI requests",
+			"empty": "No AI requests in this period.",
+			"deletedWorkspace": "Deleted workspace",
+			"unknownUser": "Unknown user"
+		},
+		"capabilities": {
+			"GENERATE_PAGE_COMPOSITION": "Generate page",
+			"GENERATE_PAGE_MODIFICATION_PLAN": "Edit page",
+			"writing": {
+				"improve": "Improve writing"
+			}
+		},
+		"statuses": {
+			"PROCESSING": "Processing",
+			"COMPLETED": "Completed",
+			"APPLIED": "Applied",
+			"DISCARDED": "Discarded",
+			"FAILED": "Failed"
+		},
+		"askStatuses": {
+			"GENERATION_CREATED": "Draft created",
+			"NEEDS_CLARIFICATION": "Needed clarification",
+			"ERROR": "Error"
+		}
 	}
 }

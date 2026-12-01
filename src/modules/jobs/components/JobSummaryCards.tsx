@@ -1,40 +1,47 @@
 import { CalendarClock, Clock3, LoaderCircle, TriangleAlert } from "lucide-react";
+import { useTranslations } from "use-intl";
 
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 import { StatCard } from "@/shared/components/StatCard";
 
 import type { AdminQueueSnapshot } from "../types";
 
 export function JobSummaryCards({ queues }: { queues: AdminQueueSnapshot[] | undefined }) {
+	const t = useTranslations("jobs.summary");
+	const format = useFormat();
 	const sum = (pick: (queue: AdminQueueSnapshot) => number) =>
-		queues ? formatNumber(queues.reduce((total, queue) => total + pick(queue), 0)) : "—";
+		queues ? format.number(queues.reduce((total, queue) => total + pick(queue), 0)) : "—";
 
 	const metrics = [
 		{
-			label: "Waiting",
+			id: "waiting",
+			label: t("waiting"),
 			value: sum((queue) => queue.counts.waiting + queue.counts.prioritized),
-			detail: "Jobs ready to run",
+			detail: t("waitingHint"),
 			icon: Clock3,
 			iconClassName: "bg-amber-50 text-amber-600",
 		},
 		{
-			label: "Running",
+			id: "running",
+			label: t("running"),
 			value: sum((queue) => queue.counts.active),
-			detail: "Jobs being processed now",
+			detail: t("runningHint"),
 			icon: LoaderCircle,
 			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
-			label: "Scheduled",
+			id: "scheduled",
+			label: t("scheduled"),
 			value: sum((queue) => queue.counts.delayed),
-			detail: "Retries and timed jobs",
+			detail: t("scheduledHint"),
 			icon: CalendarClock,
 			iconClassName: "bg-violet-50 text-violet-600",
 		},
 		{
-			label: "Failed (kept)",
+			id: "failed",
+			label: t("failed"),
 			value: sum((queue) => queue.counts.failed),
-			detail: "Failures still stored in Redis",
+			detail: t("failedHint"),
 			icon: TriangleAlert,
 			iconClassName: "bg-rose-50 text-rose-600",
 		},
@@ -42,8 +49,8 @@ export function JobSummaryCards({ queues }: { queues: AdminQueueSnapshot[] | und
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{metrics.map((metric) => (
-				<StatCard key={metric.label} {...metric} />
+			{metrics.map(({ id, ...metric }) => (
+				<StatCard key={id} {...metric} />
 			))}
 		</div>
 	);

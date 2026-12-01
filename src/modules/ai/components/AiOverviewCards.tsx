@@ -1,18 +1,18 @@
 import { Bot, CircleCheck, Coins, TriangleAlert } from "lucide-react";
+import { useTranslations } from "use-intl";
 
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 import { StatCard } from "@/shared/components/StatCard";
 
 import type { AdminAiOverview } from "../types";
 
-function formatRate(rate: number | null | undefined): string {
-	if (rate === null || rate === undefined) return "—";
-	return `${(rate * 100).toFixed(1)}%`;
-}
-
 export function AiOverviewCards({ data }: { data: AdminAiOverview | undefined }) {
+	const t = useTranslations("ai.overview");
+	const format = useFormat();
 	const count = (value: number | undefined) =>
-		value === undefined ? "—" : formatNumber(value);
+		value === undefined ? "—" : format.number(value);
+	const rate = (value: number | null | undefined) =>
+		value === null || value === undefined ? "—" : format.percent(value * 100, 1);
 
 	const generations = data?.generations;
 	const finished = generations
@@ -21,39 +21,49 @@ export function AiOverviewCards({ data }: { data: AdminAiOverview | undefined })
 
 	const metrics = [
 		{
-			label: "AI requests",
+			id: "requests",
+			label: t("requests"),
 			value: count(generations?.total),
 			detail: generations?.processing
-				? `${formatNumber(generations.processing)} still processing`
-				: "Generations started in this period",
+				? t("processing", { count: generations.processing })
+				: t("requestsHint"),
 			icon: Bot,
 			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
-			label: "Success rate",
-			value: formatRate(generations?.successRate),
+			id: "successRate",
+			label: t("successRate"),
+			value: rate(generations?.successRate),
 			detail:
 				finished === undefined
 					? ""
-					: `${count(generations?.succeeded)} of ${formatNumber(finished)} finished`,
+					: t("succeededOf", {
+							succeeded: count(generations?.succeeded),
+							finished,
+						}),
 			icon: CircleCheck,
 			iconClassName: "bg-emerald-50 text-emerald-600",
 		},
 		{
-			label: "Tokens used",
+			id: "tokens",
+			label: t("tokens"),
 			value: count(data?.tokens.total),
 			detail: data
-				? `${formatNumber(data.tokens.prompt)} prompt · ${formatNumber(data.tokens.completion)} completion`
+				? t("tokenSplit", {
+						prompt: data.tokens.prompt,
+						completion: data.tokens.completion,
+					})
 				: "",
 			icon: Coins,
 			iconClassName: "bg-violet-50 text-violet-600",
 		},
 		{
-			label: "Failed requests",
+			id: "failed",
+			label: t("failed"),
 			value: count(generations?.failed),
 			detail: data?.topErrors[0]
-				? `Most common: ${data.topErrors[0].errorCode}`
-				: "No errors",
+				? t("mostCommon", { code: data.topErrors[0].errorCode })
+				: t("noErrors"),
 			icon: TriangleAlert,
 			iconClassName: "bg-rose-50 text-rose-600",
 		},
@@ -61,8 +71,8 @@ export function AiOverviewCards({ data }: { data: AdminAiOverview | undefined })
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{metrics.map((metric) => (
-				<StatCard key={metric.label} {...metric} />
+			{metrics.map(({ id, ...metric }) => (
+				<StatCard key={id} {...metric} />
 			))}
 		</div>
 	);

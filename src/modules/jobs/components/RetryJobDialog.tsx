@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -7,9 +9,10 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 
 import { useRetryAdminFailedJob } from "../hooks";
-import { describeQueue } from "../utils/queue-labels";
+import { useDescribeQueue } from "../utils/use-queue-label";
 
 export interface RetryJobTarget {
 	queue: string;
@@ -29,25 +32,29 @@ function RetryJobForm({
 	target: RetryJobTarget;
 	onClose: () => void;
 }) {
+	const t = useTranslations("jobs.retry");
+	const tCommon = useTranslations("common");
+	const errorText = useApiErrorMessage();
+	const describeQueue = useDescribeQueue();
 	const retry = useRetryAdminFailedJob();
 
 	return (
 		<>
 			<DialogHeader>
-				<DialogTitle>Retry this job?</DialogTitle>
+				<DialogTitle>{t("title")}</DialogTitle>
 
 				<DialogDescription>
-					{target.jobName} (#{target.jobId}) goes back to the waiting list of{" "}
-					{describeQueue(target.queue).label} and runs again with the same data.
-					If it already did part of its work, that part may run twice.
+					{t("description", {
+						job: target.jobName,
+						id: target.jobId,
+						queue: describeQueue(target.queue).label,
+					})}
 				</DialogDescription>
 			</DialogHeader>
 
 			{retry.isError ? (
 				<p className='text-sm text-rose-600'>
-					{retry.error instanceof Error
-						? retry.error.message
-						: "Unable to retry the job"}
+					{errorText(retry.error, t("failed"))}
 				</p>
 			) : null}
 
@@ -58,7 +65,7 @@ function RetryJobForm({
 					disabled={retry.isPending}
 					onClick={onClose}
 				>
-					Cancel
+					{tCommon("cancel")}
 				</Button>
 
 				<Button
@@ -71,7 +78,7 @@ function RetryJobForm({
 						)
 					}
 				>
-					{retry.isPending ? "Retrying…" : "Retry job"}
+					{retry.isPending ? t("retrying") : t("confirm")}
 				</Button>
 			</DialogFooter>
 		</>

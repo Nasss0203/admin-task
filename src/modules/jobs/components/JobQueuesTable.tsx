@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 import { Badge } from "@/components/ui/badge";
 import {
 	Card,
@@ -13,40 +15,40 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 
 import type { AdminQueueSnapshot } from "../types";
-import { describeQueue } from "../utils/queue-labels";
+import { useDescribeQueue } from "../utils/use-queue-label";
 
 const COUNT_COLUMNS = [
-	{ key: "waiting", label: "Waiting" },
-	{ key: "active", label: "Running" },
-	{ key: "delayed", label: "Scheduled" },
-	{ key: "failed", label: "Failed" },
-	{ key: "completed", label: "Completed*" },
+	"waiting",
+	"active",
+	"delayed",
+	"failed",
+	"completed",
 ] as const;
 
 export function JobQueuesTable({ queues }: { queues: AdminQueueSnapshot[] }) {
+	const t = useTranslations("jobs.queues");
+	const format = useFormat();
+	const describeQueue = useDescribeQueue();
+
 	return (
 		<Card className='gap-0 py-0 shadow-none'>
 			<CardHeader className='border-b py-4'>
-				<CardTitle>Queues</CardTitle>
-				<CardDescription>
-					Jobs currently stored in each BullMQ queue. *Completed only counts the
-					jobs still kept: each queue deletes finished jobs on its own schedule,
-					so it is not the total number of jobs that ran.
-				</CardDescription>
+				<CardTitle>{t("title")}</CardTitle>
+				<CardDescription>{t("description")}</CardDescription>
 			</CardHeader>
 
 			<div className='overflow-x-auto'>
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className='min-w-64 pl-6'>Queue</TableHead>
-							<TableHead className='min-w-28'>State</TableHead>
+							<TableHead className='min-w-64 pl-6'>{t("columns.queue")}</TableHead>
+							<TableHead className='min-w-28'>{t("columns.state")}</TableHead>
 							{COUNT_COLUMNS.map((column) => (
-								<TableHead key={column.key} className='min-w-20 text-right last:pr-6'>
-									{column.label}
+								<TableHead key={column} className='min-w-20 text-right last:pr-6'>
+									{t(`columns.${column}`)}
 								</TableHead>
 							))}
 						</TableRow>
@@ -68,24 +70,24 @@ export function JobQueuesTable({ queues }: { queues: AdminQueueSnapshot[] }) {
 									<TableCell>
 										<div className='flex flex-wrap gap-1'>
 											{queue.paused ? (
-												<Badge variant='destructive'>Paused</Badge>
+												<Badge variant='destructive'>{t("paused")}</Badge>
 											) : (
-												<Badge variant='secondary'>Active</Badge>
+												<Badge variant='secondary'>{t("active")}</Badge>
 											)}
 											{queue.schedulers > 0 ? (
-												<Badge variant='outline'>Repeats</Badge>
+												<Badge variant='outline'>{t("repeats")}</Badge>
 											) : null}
 										</div>
 									</TableCell>
 									{COUNT_COLUMNS.map((column) => {
-										const value = queue.counts[column.key];
+										const value = queue.counts[column];
 
 										return (
 											<TableCell
-												key={column.key}
-												className={`text-right tabular-nums last:pr-6 ${column.key === "failed" && value > 0 ? "font-medium text-rose-600" : ""}`}
+												key={column}
+												className={`text-right tabular-nums last:pr-6 ${column === "failed" && value > 0 ? "font-medium text-rose-600" : ""}`}
 											>
-												{formatNumber(value)}
+												{format.number(value)}
 											</TableCell>
 										);
 									})}

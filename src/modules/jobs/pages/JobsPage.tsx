@@ -1,9 +1,11 @@
 import { LoaderCircle, RefreshCw } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminAccess } from "@/modules/auth/hooks";
-import { formatDateTime } from "@/modules/billing/utils/billing-formatters";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
@@ -12,25 +14,33 @@ import { JobQueuesTable } from "../components/JobQueuesTable";
 import { JobSummaryCards } from "../components/JobSummaryCards";
 import { useAdminJobQueues } from "../hooks";
 
-const PAGE_HEADER = {
-	eyebrow: "SaaS & operations",
-	title: "Background jobs",
-	description:
-		"How many jobs wait, run or failed in each BullMQ queue. Failed jobs can be retried one at a time; nothing can be removed from here.",
-};
+function usePageHeader() {
+	const t = useTranslations("jobs");
+	const tNav = useTranslations("navigation");
+
+	return {
+		eyebrow: tNav("groups.operations"),
+		title: tNav("items.jobs"),
+		description: t("description"),
+	};
+}
 
 function JobsContent() {
+	const t = useTranslations("jobs");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const pageHeader = usePageHeader();
 	const queues = useAdminJobQueues();
 
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				{...PAGE_HEADER}
+				{...pageHeader}
 				actions={
 					<>
 						{queues.data ? (
 							<span className='text-xs text-muted-foreground'>
-								Checked {formatDateTime(queues.data.checkedAt)}
+								{t("checked", { time: format.dateTime(queues.data.checkedAt) })}
 							</span>
 						) : null}
 						<Button
@@ -43,7 +53,7 @@ function JobsContent() {
 							) : (
 								<RefreshCw className='size-4' />
 							)}
-							Refresh
+							{t("refresh")}
 						</Button>
 					</>
 				}
@@ -52,9 +62,7 @@ function JobsContent() {
 			{queues.isError ? (
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center text-sm text-rose-600'>
-						{queues.error instanceof Error
-							? queues.error.message
-							: "Unable to load job queues"}
+						{errorText(queues.error, t("loadFailed"))}
 					</CardContent>
 				</Card>
 			) : (
@@ -74,6 +82,9 @@ function JobsContent() {
 }
 
 export function JobsPage() {
+	const t = useTranslations("jobs");
+	const tCommon = useTranslations("common");
+	const pageHeader = usePageHeader();
 	const access = useAdminAccess();
 	const canRead =
 		access.data?.permissions.includes(ADMIN_PERMISSIONS.JOBS_READ) ?? false;
@@ -81,13 +92,11 @@ export function JobsPage() {
 	if (access.isPending || !canRead) {
 		return (
 			<div className='space-y-6'>
-				<PageHeader {...PAGE_HEADER} />
+				<PageHeader {...pageHeader} />
 
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
-						{access.isPending
-							? "Loading…"
-							: "You don't have permission to view background jobs."}
+						{access.isPending ? tCommon("loading") : t("noPermission")}
 					</CardContent>
 				</Card>
 			</div>

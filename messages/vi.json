@@ -1175,5 +1175,310 @@
 			"confirm": "Xác nhận",
 			"updateFailed": "Không cập nhật được mức hoa hồng"
 		}
+	},
+	"jobs": {
+		"description": "Số tác vụ đang chờ, đang chạy hoặc lỗi trong từng hàng đợi BullMQ. Có thể chạy lại từng tác vụ lỗi; không xoá được gì từ đây.",
+		"checked": "Kiểm tra lúc {time}",
+		"refresh": "Làm mới",
+		"loadFailed": "Không tải được hàng đợi tác vụ",
+		"noPermission": "Bạn không có quyền xem tác vụ nền.",
+		"summary": {
+			"waiting": "Đang chờ",
+			"waitingHint": "Tác vụ sẵn sàng chạy",
+			"running": "Đang chạy",
+			"runningHint": "Tác vụ đang được xử lý",
+			"scheduled": "Đã hẹn giờ",
+			"scheduledHint": "Lần thử lại và tác vụ hẹn giờ",
+			"failed": "Lỗi (còn lưu)",
+			"failedHint": "Lỗi còn lưu trong Redis"
+		},
+		"queueNames": {
+			"billing-subscription-expiry": {
+				"label": "Hết hạn gói",
+				"description": "Nhắc chủ sở hữu và hạ gói đã hết hạn"
+			},
+			"google-calendar-sync": {
+				"label": "Đồng bộ Google Calendar",
+				"description": "Đồng bộ các lịch Google đã kết nối"
+			},
+			"slack-delivery": {
+				"label": "Thông báo Slack",
+				"description": "Gửi thông báo sang Slack"
+			},
+			"slack-unfurl": {
+				"label": "Xem trước liên kết Slack",
+				"description": "Hiện bản xem trước trang cho liên kết gửi trong Slack"
+			},
+			"template-thumbnail": {
+				"label": "Ảnh thu nhỏ mẫu",
+				"description": "Tạo ảnh xem trước cho mẫu"
+			}
+		},
+		"queues": {
+			"title": "Hàng đợi",
+			"description": "Tác vụ đang lưu trong từng hàng đợi BullMQ. *Cột Hoàn tất chỉ đếm tác vụ còn lưu: mỗi hàng đợi tự xoá tác vụ đã xong theo lịch riêng, nên đây không phải tổng số tác vụ đã chạy.",
+			"columns": {
+				"queue": "Hàng đợi",
+				"state": "Trạng thái",
+				"waiting": "Đang chờ",
+				"active": "Đang chạy",
+				"delayed": "Hẹn giờ",
+				"failed": "Lỗi",
+				"completed": "Hoàn tất*"
+			},
+			"paused": "Tạm dừng",
+			"active": "Hoạt động",
+			"repeats": "Lặp lại"
+		},
+		"failures": {
+			"title": "Tác vụ lỗi",
+			"description": "Tác vụ lỗi hàng đợi còn lưu, mới nhất trước. Chỉ hiện thông báo lỗi; dữ liệu tác vụ không bao giờ được gửi tới trang quản trị.",
+			"queue": "Hàng đợi",
+			"queueOption": "{queue} ({count, number})",
+			"loadFailed": "Không tải được tác vụ lỗi",
+			"loading": "Đang tải tác vụ lỗi…",
+			"empty": "Hàng đợi này không lưu tác vụ lỗi nào.",
+			"columns": {
+				"failedAt": "Lỗi lúc",
+				"job": "Tác vụ",
+				"tries": "Số lần chạy",
+				"error": "Lỗi"
+			},
+			"noError": "Không có thông báo lỗi",
+			"retry": "Chạy lại"
+		},
+		"retry": {
+			"title": "Chạy lại tác vụ này?",
+			"description": "{job} (#{id}) được đưa lại vào danh sách chờ của {queue} và chạy lại với cùng dữ liệu. Nếu tác vụ đã làm được một phần, phần đó có thể chạy hai lần.",
+			"failed": "Không chạy lại được tác vụ",
+			"retrying": "Đang chạy lại…",
+			"confirm": "Chạy lại tác vụ"
+		}
+	},
+	"notifications": {
+		"description": "Số thông báo trong ứng dụng người dùng nhận được, số đã đọc và việc gửi sang Slack có thành công không. Nội dung thông báo không bao giờ được hiển thị.",
+		"noPermission": "Bạn không có quyền xem thống kê thông báo.",
+		"loadFailed": "Không tải được thống kê thông báo",
+		"period": "Khoảng thời gian",
+		"lastDays": "{days, number} ngày qua",
+		"since": "Từ {date} (UTC)",
+		"overview": {
+			"sent": "Thông báo đã gửi",
+			"archived": "{count, number} đã được người nhận lưu trữ",
+			"readRate": "Tỷ lệ đã đọc",
+			"readUnread": "{read, number} đã đọc · {unread, number} chưa đọc",
+			"receivers": "Người nhận",
+			"receiversHint": "Người dùng nhận ít nhất một thông báo",
+			"slackFailures": "Gửi Slack lỗi",
+			"slackTotal": "{count, number} lượt gửi Slack"
+		},
+		"daily": {
+			"title": "Thông báo mỗi ngày",
+			"description": "Mỗi cột là một ngày (UTC): số thông báo trong ứng dụng đã gửi và số đã được đọc. Rê chuột lên cột để xem số chính xác.",
+			"read": "Đã đọc",
+			"unread": "Chưa đọc",
+			"empty": "Không có thông báo nào trong khoảng này.",
+			"summary": "{total, number} thông báo trong {activeDays, number}/{days, number} ngày, {read, number} đã đọc.",
+			"chartLabel": "Thông báo mỗi ngày: {total, number} đã gửi, {read, number} đã đọc",
+			"tooltipTotal": "{count, number} thông báo",
+			"tooltipRead": "{count, number} đã đọc",
+			"tooltipUnread": "{count, number} chưa đọc"
+		},
+		"breakdowns": {
+			"readOfType": "{count, number} đã đọc · {type}",
+			"deletedWorkspace": "Workspace đã xoá",
+			"noWorkspace": "Không thuộc workspace",
+			"unknownError": "Lỗi không rõ",
+			"tries": "{count, number} lần thử",
+			"emptyPeriod": "Không có thông báo nào trong khoảng này.",
+			"byType": {
+				"title": "Theo loại",
+				"description": "Số thông báo theo loại sự kiện."
+			},
+			"bySender": {
+				"title": "Theo người gửi",
+				"description": "Do thao tác của người dùng hay do hệ thống tạo ra."
+			},
+			"topWorkspaces": {
+				"title": "Workspace nhiều nhất",
+				"description": "5 workspace có nhiều thông báo nhất."
+			},
+			"slack": {
+				"title": "Gửi sang Slack",
+				"description": "Thông báo được chuyển tiếp sang Slack.",
+				"empty": "Không có lượt gửi Slack nào trong khoảng này."
+			},
+			"slackFailures": {
+				"title": "Lỗi Slack gần đây",
+				"description": "10 lượt gửi Slack lỗi gần nhất. Nội dung tin nhắn không bao giờ được hiển thị.",
+				"empty": "Không có lỗi Slack nào trong khoảng này."
+			},
+			"email": {
+				"title": "Email",
+				"description": "Email gửi khi mời, đặt lại mật khẩu và các sự kiện tương tự.",
+				"empty": "Không theo dõi: email được gửi trực tiếp và không lưu nhật ký gửi."
+			}
+		},
+		"types": {
+			"system": {
+				"announcement": "Thông báo hệ thống",
+				"maintenance": "Bảo trì hệ thống"
+			},
+			"account": {
+				"security": "Bảo mật tài khoản",
+				"password_changed": "Đã đổi mật khẩu",
+				"email_verified": "Đã xác minh email"
+			},
+			"workspace": {
+				"invite": "Lời mời vào workspace",
+				"invite_accepted": "Đã nhận lời mời vào workspace",
+				"member_joined": "Thành viên tham gia workspace",
+				"member_removed": "Thành viên bị xoá khỏi workspace",
+				"limit_request_approved": "Yêu cầu nâng giới hạn được duyệt",
+				"limit_request_rejected": "Yêu cầu nâng giới hạn bị từ chối",
+				"limit_grant_revoked": "Giới hạn đã duyệt bị thu hồi"
+			},
+			"teamspace": {
+				"invitation_received": "Lời mời vào teamspace",
+				"ownership_transferred": "Chuyển quyền sở hữu teamspace"
+			},
+			"page": {
+				"access": {
+					"requested": "Yêu cầu quyền xem trang",
+					"approved": "Quyền xem trang được duyệt",
+					"rejected": "Quyền xem trang bị từ chối"
+				},
+				"edit": {
+					"requested": "Yêu cầu quyền sửa trang",
+					"approved": "Quyền sửa trang được duyệt",
+					"rejected": "Quyền sửa trang bị từ chối"
+				},
+				"mentioned": "Được nhắc trong trang"
+			},
+			"comment": {
+				"mentioned": "Được nhắc trong bình luận",
+				"replied": "Trả lời bình luận"
+			}
+		},
+		"senders": {
+			"USER": "Do người dùng gửi",
+			"SYSTEM": "Do hệ thống gửi"
+		},
+		"slackStatuses": {
+			"SENT": "Đã gửi",
+			"FAILED": "Lỗi"
+		}
+	},
+	"ai": {
+		"description": "Tần suất chạy các tính năng AI, số token đã dùng và lý do lỗi. Nội dung câu lệnh và câu trả lời không bao giờ được hiển thị.",
+		"noPermission": "Bạn không có quyền xem thống kê AI.",
+		"loadFailed": "Không tải được thống kê AI",
+		"period": "Khoảng thời gian",
+		"lastDays": "{days, number} ngày qua",
+		"since": "Từ {date} (UTC)",
+		"overview": {
+			"requests": "Yêu cầu AI",
+			"processing": "{count, number} đang xử lý",
+			"requestsHint": "Lượt tạo bắt đầu trong khoảng này",
+			"successRate": "Tỷ lệ thành công",
+			"succeededOf": "{succeeded}/{finished, number} lượt đã xong",
+			"tokens": "Token đã dùng",
+			"tokenSplit": "{prompt, number} đầu vào · {completion, number} đầu ra",
+			"failed": "Yêu cầu lỗi",
+			"mostCommon": "Hay gặp nhất: {code}",
+			"noErrors": "Không có lỗi"
+		},
+		"daily": {
+			"title": "Yêu cầu AI mỗi ngày",
+			"description": "Mỗi cột là một ngày (UTC): số yêu cầu AI đã bắt đầu và số bị lỗi. Rê chuột lên cột để xem số chính xác.",
+			"succeeded": "Thành công",
+			"failed": "Lỗi",
+			"empty": "Không có yêu cầu AI nào trong khoảng này.",
+			"summary": "{total, number} yêu cầu trong {activeDays, number}/{days, number} ngày, {failed, number} lỗi.",
+			"chartLabel": "Yêu cầu AI mỗi ngày: {total, number} yêu cầu, {failed, number} lỗi",
+			"tooltipTotal": "{count, number} yêu cầu",
+			"tooltipSucceeded": "{count, number} thành công",
+			"tooltipFailed": "{count, number} lỗi"
+		},
+		"breakdowns": {
+			"failedCount": "{count, number} lỗi",
+			"noFailures": "Không có lỗi",
+			"tokens": "{count, number} token",
+			"providerCalls": "{provider} · {count, number} lượt gọi",
+			"deletedWorkspace": "Workspace đã xoá",
+			"noWorkspace": "Không thuộc workspace",
+			"unknownCurrency": "Không rõ tiền tệ",
+			"byFeature": {
+				"title": "Theo tính năng",
+				"description": "Số yêu cầu theo tính năng AI.",
+				"empty": "Không có yêu cầu nào trong khoảng này."
+			},
+			"byModel": {
+				"title": "Theo model",
+				"description": "Số token ghi nhận theo model.",
+				"empty": "Chưa ghi nhận token nào."
+			},
+			"topWorkspaces": {
+				"title": "Workspace nhiều nhất",
+				"description": "5 workspace có nhiều yêu cầu nhất.",
+				"empty": "Không workspace nào dùng AI trong khoảng này."
+			},
+			"topErrors": {
+				"title": "Lỗi hay gặp",
+				"description": "Mã lỗi của các yêu cầu lỗi.",
+				"empty": "Không có lỗi nào trong khoảng này."
+			},
+			"ask": {
+				"title": "Kết quả Ask AI",
+				"description": "Cách các yêu cầu Ask AI được xử lý.",
+				"empty": "Không có yêu cầu Ask AI nào trong khoảng này."
+			},
+			"cost": {
+				"title": "Chi phí ước tính",
+				"description": "Cộng từ chi phí nhà cung cấp báo về.",
+				"empty": "Không theo dõi: các model hiện tại không báo chi phí."
+			}
+		},
+		"generations": {
+			"title": "Yêu cầu AI",
+			"description": "Mỗi dòng là một lượt tạo. Câu lệnh và câu trả lời của AI không bao giờ hiện ở đây.",
+			"filterByFeature": "Lọc theo tính năng",
+			"allStatuses": "Mọi trạng thái",
+			"allFeatures": "Mọi tính năng",
+			"count": "{count, number} yêu cầu",
+			"columns": {
+				"time": "Thời gian",
+				"feature": "Tính năng",
+				"status": "Trạng thái",
+				"workspace": "Workspace",
+				"user": "Người dùng",
+				"model": "Model",
+				"tokens": "Token"
+			},
+			"loading": "Đang tải yêu cầu AI…",
+			"loadFailed": "Không tải được yêu cầu AI",
+			"empty": "Không có yêu cầu AI nào trong khoảng này.",
+			"deletedWorkspace": "Workspace đã xoá",
+			"unknownUser": "Người dùng không rõ"
+		},
+		"capabilities": {
+			"GENERATE_PAGE_COMPOSITION": "Tạo trang",
+			"GENERATE_PAGE_MODIFICATION_PLAN": "Sửa trang",
+			"writing": {
+				"improve": "Cải thiện văn bản"
+			}
+		},
+		"statuses": {
+			"PROCESSING": "Đang xử lý",
+			"COMPLETED": "Hoàn tất",
+			"APPLIED": "Đã áp dụng",
+			"DISCARDED": "Đã bỏ",
+			"FAILED": "Lỗi"
+		},
+		"askStatuses": {
+			"GENERATION_CREATED": "Đã tạo bản nháp",
+			"NEEDS_CLARIFICATION": "Cần làm rõ",
+			"ERROR": "Lỗi"
+		}
 	}
 }

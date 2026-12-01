@@ -1,55 +1,59 @@
 import { Bell, MailCheck, MessageSquareWarning, Users } from "lucide-react";
+import { useTranslations } from "use-intl";
 
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 import { StatCard } from "@/shared/components/StatCard";
 
 import type { AdminNotificationOverview } from "../types";
-
-function formatRate(rate: number | null | undefined): string {
-	if (rate === null || rate === undefined) return "—";
-	return `${(rate * 100).toFixed(1)}%`;
-}
 
 export function NotificationOverviewCards({
 	data,
 }: {
 	data: AdminNotificationOverview | undefined;
 }) {
+	const t = useTranslations("notifications.overview");
+	const format = useFormat();
 	const count = (value: number | undefined) =>
-		value === undefined ? "—" : formatNumber(value);
+		value === undefined ? "—" : format.number(value);
+	const rate = (value: number | null | undefined) =>
+		value === null || value === undefined ? "—" : format.percent(value * 100, 1);
 
 	const notifications = data?.notifications;
 
 	const metrics = [
 		{
-			label: "Notifications sent",
+			id: "sent",
+			label: t("sent"),
 			value: count(notifications?.total),
 			detail: notifications
-				? `${formatNumber(notifications.archived)} archived by receivers`
+				? t("archived", { count: notifications.archived })
 				: "",
 			icon: Bell,
 			iconClassName: "bg-blue-50 text-blue-600",
 		},
 		{
-			label: "Read rate",
-			value: formatRate(notifications?.readRate),
+			id: "readRate",
+			label: t("readRate"),
+			value: rate(notifications?.readRate),
 			detail: notifications
-				? `${formatNumber(notifications.read)} read · ${formatNumber(notifications.unread)} unread`
+				? t("readUnread", { read: notifications.read, unread: notifications.unread })
 				: "",
 			icon: MailCheck,
 			iconClassName: "bg-emerald-50 text-emerald-600",
 		},
 		{
-			label: "Receivers",
+			id: "receivers",
+			label: t("receivers"),
 			value: count(notifications?.receivers),
-			detail: "Users who got at least one notification",
+			detail: t("receiversHint"),
 			icon: Users,
 			iconClassName: "bg-violet-50 text-violet-600",
 		},
 		{
-			label: "Slack delivery failures",
+			id: "slackFailures",
+			label: t("slackFailures"),
 			value: count(data?.slack.failed),
-			detail: data ? `${formatNumber(data.slack.total)} Slack deliveries` : "",
+			detail: data ? t("slackTotal", { count: data.slack.total }) : "",
 			icon: MessageSquareWarning,
 			iconClassName: "bg-rose-50 text-rose-600",
 		},
@@ -57,8 +61,8 @@ export function NotificationOverviewCards({
 
 	return (
 		<div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-			{metrics.map((metric) => (
-				<StatCard key={metric.label} {...metric} />
+			{metrics.map(({ id, ...metric }) => (
+				<StatCard key={id} {...metric} />
 			))}
 		</div>
 	);

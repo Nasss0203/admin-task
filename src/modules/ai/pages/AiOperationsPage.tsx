@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { useFormatter, useTranslations } from "use-intl";
 
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -8,6 +9,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
 import { useAdminAccess } from "@/modules/auth/hooks";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
@@ -29,6 +31,10 @@ function toPeriodDays(value: string | null): AiPeriodDays {
 }
 
 function AiOperationsContent() {
+	const t = useTranslations("ai");
+	const tCommon = useTranslations("common");
+	const formatter = useFormatter();
+	const errorText = useApiErrorMessage();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const days = toPeriodDays(searchParams.get("days"));
 	const overview = useAdminAiOverview(days);
@@ -41,14 +47,14 @@ function AiOperationsContent() {
 		<div className='space-y-4'>
 			<div className='flex flex-wrap items-center gap-3'>
 				<Select value={String(days)} onValueChange={changeDays}>
-					<SelectTrigger className='w-40' aria-label='Period'>
+					<SelectTrigger className='w-40' aria-label={t("period")}>
 						<SelectValue />
 					</SelectTrigger>
 
 					<SelectContent>
 						{AI_PERIOD_DAYS.map((value) => (
 							<SelectItem key={value} value={String(value)}>
-								Last {value} days
+								{t("lastDays", { days: value })}
 							</SelectItem>
 						))}
 					</SelectContent>
@@ -56,28 +62,26 @@ function AiOperationsContent() {
 
 				{overview.data ? (
 					<span className='text-sm text-muted-foreground'>
-						Since{" "}
-						{new Date(overview.data.since).toLocaleDateString("en-GB", {
-							day: "numeric",
-							month: "short",
-							year: "numeric",
-							timeZone: "UTC",
-						})}{" "}
-						(UTC)
+						{t("since", {
+							date: formatter.dateTime(new Date(overview.data.since), {
+								day: "numeric",
+								month: "short",
+								year: "numeric",
+								timeZone: "UTC",
+							}),
+						})}
 					</span>
 				) : null}
 
 				{overview.isFetching ? (
-					<span className='text-xs text-muted-foreground'>Updating…</span>
+					<span className='text-xs text-muted-foreground'>{tCommon("updating")}</span>
 				) : null}
 			</div>
 
 			{overview.isError ? (
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center text-sm text-rose-600'>
-						{overview.error instanceof Error
-							? overview.error.message
-							: "Unable to load AI statistics"}
+						{errorText(overview.error, t("loadFailed"))}
 					</CardContent>
 				</Card>
 			) : (
@@ -103,6 +107,9 @@ function AiOperationsContent() {
 }
 
 export function AiOperationsPage() {
+	const t = useTranslations("ai");
+	const tCommon = useTranslations("common");
+	const tNav = useTranslations("navigation");
 	const access = useAdminAccess();
 	const canRead =
 		access.data?.permissions.includes(ADMIN_PERMISSIONS.AI_READ) ?? false;
@@ -110,17 +117,15 @@ export function AiOperationsPage() {
 	return (
 		<div className='space-y-6'>
 			<PageHeader
-				eyebrow='SaaS & operations'
-				title='AI operations'
-				description='How often AI features ran, how many tokens they used and why they failed. Prompt and answer content is never shown.'
+				eyebrow={tNav("groups.operations")}
+				title={tNav("items.ai")}
+				description={t("description")}
 			/>
 
 			{access.isPending || !canRead ? (
 				<Card className='py-0 shadow-none'>
 					<CardContent className='p-10 text-center text-sm text-muted-foreground'>
-						{access.isPending
-							? "Loading…"
-							: "You don't have permission to view AI statistics."}
+						{access.isPending ? tCommon("loading") : t("noPermission")}
 					</CardContent>
 				</Card>
 			) : (

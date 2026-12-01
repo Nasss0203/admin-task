@@ -1,5 +1,6 @@
 import { RotateCcw } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,14 +25,15 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
 import { useAdminAccess } from "@/modules/auth/hooks";
-import { formatDateTime, formatNumber } from "@/modules/billing/utils/billing-formatters";
 import { TablePagination } from "@/shared/components/TablePagination";
 import { ADMIN_PERMISSIONS } from "@/shared/permissions";
 
 import { FAILED_JOBS_PAGE_SIZE, useAdminFailedJobs } from "../hooks";
 import type { AdminQueueSnapshot } from "../types";
-import { describeQueue } from "../utils/queue-labels";
+import { useDescribeQueue } from "../utils/use-queue-label";
 import { RetryJobDialog, type RetryJobTarget } from "./RetryJobDialog";
 
 function defaultQueue(queues: AdminQueueSnapshot[]): string | null {
@@ -39,6 +41,10 @@ function defaultQueue(queues: AdminQueueSnapshot[]): string | null {
 }
 
 export function JobFailuresTable({ queues }: { queues: AdminQueueSnapshot[] }) {
+	const t = useTranslations("jobs.failures");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
+	const describeQueue = useDescribeQueue();
 	const [selectedQueue, setSelectedQueue] = useState<string | null>(null);
 	const [page, setPage] = useState(1);
 	const [retryTarget, setRetryTarget] = useState<RetryJobTarget | null>(null);
@@ -59,22 +65,22 @@ export function JobFailuresTable({ queues }: { queues: AdminQueueSnapshot[] }) {
 		<Card className='gap-0 py-0 shadow-none'>
 			<CardHeader className='flex flex-row flex-wrap items-start justify-between gap-3 border-b py-4'>
 				<div className='min-w-0'>
-					<CardTitle>Failed jobs</CardTitle>
-					<CardDescription>
-						Failed jobs still kept by the queue, newest first. Only the error
-						message is shown; job data is never sent to the admin app.
-					</CardDescription>
+					<CardTitle>{t("title")}</CardTitle>
+					<CardDescription>{t("description")}</CardDescription>
 				</div>
 
 				{queue ? (
 					<Select value={queue} onValueChange={changeQueue}>
-						<SelectTrigger className='w-60' aria-label='Queue'>
+						<SelectTrigger className='w-60' aria-label={t("queue")}>
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
 							{queues.map((item) => (
 								<SelectItem key={item.name} value={item.name}>
-									{describeQueue(item.name).label} ({formatNumber(item.counts.failed)})
+									{t("queueOption", {
+										queue: describeQueue(item.name).label,
+										count: item.counts.failed,
+									})}
 								</SelectItem>
 							))}
 						</SelectContent>
@@ -84,17 +90,15 @@ export function JobFailuresTable({ queues }: { queues: AdminQueueSnapshot[] }) {
 
 			{failed.isError ? (
 				<CardContent className='p-5 text-sm text-rose-600'>
-					{failed.error instanceof Error
-						? failed.error.message
-						: "Unable to load failed jobs"}
+					{errorText(failed.error, t("loadFailed"))}
 				</CardContent>
 			) : failed.isPending ? (
 				<CardContent className='p-5 text-sm text-muted-foreground'>
-					Loading failed jobs…
+					{t("loading")}
 				</CardContent>
 			) : jobs.length === 0 ? (
 				<CardContent className='p-5 text-sm text-muted-foreground'>
-					No failed jobs are stored in this queue.
+					{t("empty")}
 				</CardContent>
 			) : (
 				<>
@@ -102,10 +106,10 @@ export function JobFailuresTable({ queues }: { queues: AdminQueueSnapshot[] }) {
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead className='min-w-40 pl-6'>Failed at</TableHead>
-									<TableHead className='min-w-48'>Job</TableHead>
-									<TableHead className='min-w-20 text-right'>Tries</TableHead>
-									<TableHead className='min-w-72'>Error</TableHead>
+									<TableHead className='min-w-40 pl-6'>{t("columns.failedAt")}</TableHead>
+									<TableHead className='min-w-48'>{t("columns.job")}</TableHead>
+									<TableHead className='min-w-20 text-right'>{t("columns.tries")}</TableHead>
+									<TableHead className='min-w-72'>{t("columns.error")}</TableHead>
 									{canRetry ? <TableHead className='pr-6' /> : null}
 								</TableRow>
 							</TableHeader>
@@ -114,7 +118,7 @@ export function JobFailuresTable({ queues }: { queues: AdminQueueSnapshot[] }) {
 								{jobs.map((job, index) => (
 									<TableRow key={job.id ?? `${job.name}-${index}`}>
 										<TableCell className='pl-6 whitespace-nowrap'>
-											{formatDateTime(job.failedAt)}
+											{format.dateTime(job.failedAt)}
 										</TableCell>
 										<TableCell>
 											<div className='font-mono text-xs'>{job.name}</div>
@@ -123,10 +127,10 @@ export function JobFailuresTable({ queues }: { queues: AdminQueueSnapshot[] }) {
 											) : null}
 										</TableCell>
 										<TableCell className='text-right tabular-nums'>
-											{formatNumber(job.attemptsMade)}
+											{format.number(job.attemptsMade)}
 										</TableCell>
 										<TableCell className='max-w-md text-xs whitespace-normal break-words text-rose-600'>
-											{job.failedReason ?? "No error message"}
+											{job.failedReason ?? t("noError")}
 										</TableCell>
 										{canRetry ? (
 											<TableCell className='pr-6 text-right'>
@@ -143,7 +147,7 @@ export function JobFailuresTable({ queues }: { queues: AdminQueueSnapshot[] }) {
 														}
 													>
 														<RotateCcw className='size-4' />
-														Retry
+														{t("retry")}
 													</Button>
 												) : null}
 											</TableCell>

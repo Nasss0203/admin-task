@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { useTranslations } from "use-intl";
 
 import {
 	Card,
@@ -8,10 +9,10 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { formatNumber } from "@/modules/billing/utils/billing-formatters";
+import { useFormat } from "@/i18n/use-format";
 
 import type { AdminNotificationOverview } from "../types";
-import { describeNotificationType } from "../utils/notification-labels";
+import { useNotificationLabels } from "../utils/use-notification-labels";
 
 interface BreakdownRow {
 	key: string;
@@ -61,32 +62,26 @@ function BreakdownCard({
 	);
 }
 
-const SENDER_LABELS: Record<string, string> = {
-	USER: "Sent by a user",
-	SYSTEM: "Sent by the system",
-};
-
-const SLACK_STATUS_LABELS: Record<string, string> = {
-	SENT: "Delivered",
-	FAILED: "Failed",
-};
-
 export function NotificationBreakdowns({
 	data,
 }: {
 	data: AdminNotificationOverview;
 }) {
+	const t = useTranslations("notifications.breakdowns");
+	const format = useFormat();
+	const labels = useNotificationLabels();
+
 	const typeRows = data.byType.map((row) => ({
 		key: row.type,
-		label: describeNotificationType(row.type),
-		value: formatNumber(row.total),
-		detail: `${formatNumber(row.read)} read · ${row.type}`,
+		label: labels.type(row.type),
+		value: format.number(row.total),
+		detail: t("readOfType", { count: row.read, type: row.type }),
 	}));
 
 	const senderRows = data.bySender.map((row) => ({
 		key: row.senderType,
-		label: SENDER_LABELS[row.senderType] ?? row.senderType,
-		value: formatNumber(row.total),
+		label: labels.sender(row.senderType),
+		value: format.number(row.total),
 	}));
 
 	const workspaceRows = data.topWorkspaces.map((row) => ({
@@ -96,66 +91,66 @@ export function NotificationBreakdowns({
 				to={`/workspaces/${row.workspaceId}`}
 				className='underline-offset-4 hover:underline'
 			>
-				{row.name ?? "Deleted workspace"}
+				{row.name ?? t("deletedWorkspace")}
 			</Link>
 		) : (
-			<span className='text-muted-foreground'>No workspace</span>
+			<span className='text-muted-foreground'>{t("noWorkspace")}</span>
 		),
-		value: formatNumber(row.total),
+		value: format.number(row.total),
 	}));
 
 	const slackStatusRows = data.slack.byStatus.map((row) => ({
 		key: row.status,
-		label: SLACK_STATUS_LABELS[row.status] ?? row.status,
-		value: formatNumber(row.count),
+		label: labels.slackStatus(row.status),
+		value: format.number(row.count),
 	}));
 
 	const slackFailureRows = data.slack.recentFailures.map((row, index) => ({
 		key: `${row.createdAt}-${index}`,
 		label: (
-			<span className='font-mono text-xs'>{row.error ?? "Unknown error"}</span>
+			<span className='font-mono text-xs'>{row.error ?? t("unknownError")}</span>
 		),
-		value: `${formatNumber(row.attempts)} tries`,
-		detail: `${describeNotificationType(row.notificationType)} · ${new Date(row.createdAt).toLocaleString("en-GB")}`,
+		value: t("tries", { count: row.attempts }),
+		detail: `${labels.type(row.notificationType)} · ${format.dateTime(row.createdAt)}`,
 	}));
 
 	return (
 		<div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
 			<BreakdownCard
-				title='By type'
-				description='Notifications per event type.'
+				title={t("byType.title")}
+				description={t("byType.description")}
 				rows={typeRows}
-				empty='No notifications in this period.'
+				empty={t("emptyPeriod")}
 			/>
 			<BreakdownCard
-				title='By sender'
-				description='Whether a user action or the system triggered it.'
+				title={t("bySender.title")}
+				description={t("bySender.description")}
 				rows={senderRows}
-				empty='No notifications in this period.'
+				empty={t("emptyPeriod")}
 			/>
 			<BreakdownCard
-				title='Top workspaces'
-				description='The 5 workspaces with the most notifications.'
+				title={t("topWorkspaces.title")}
+				description={t("topWorkspaces.description")}
 				rows={workspaceRows}
-				empty='No notifications in this period.'
+				empty={t("emptyPeriod")}
 			/>
 			<BreakdownCard
-				title='Slack deliveries'
-				description='Notifications forwarded to Slack.'
+				title={t("slack.title")}
+				description={t("slack.description")}
 				rows={slackStatusRows}
-				empty='No Slack deliveries in this period.'
+				empty={t("slack.empty")}
 			/>
 			<BreakdownCard
-				title='Recent Slack failures'
-				description='The last 10 failed Slack deliveries. Message content is never shown.'
+				title={t("slackFailures.title")}
+				description={t("slackFailures.description")}
 				rows={slackFailureRows}
-				empty='No Slack failures in this period.'
+				empty={t("slackFailures.empty")}
 			/>
 			<BreakdownCard
-				title='Email'
-				description='Emails sent for invites, password resets and similar events.'
+				title={t("email.title")}
+				description={t("email.description")}
 				rows={[]}
-				empty='Not tracked: emails are sent directly and no delivery log is kept.'
+				empty={t("email.empty")}
 			/>
 		</div>
 	);
