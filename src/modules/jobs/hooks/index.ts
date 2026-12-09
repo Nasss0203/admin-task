@@ -26,6 +26,7 @@ export function useAdminJobQueues() {
 		queryFn: () => jobsApi.getQueues(),
 		staleTime: 10_000,
 		retry: false,
+		refetchInterval: 30_000,
 	});
 }
 
@@ -36,6 +37,7 @@ export function useAdminFailedJobs(queue: string | null, page: number) {
 		enabled: queue !== null,
 		placeholderData: keepPreviousData,
 		retry: false,
+		refetchInterval: 30_000,
 	});
 }
 
