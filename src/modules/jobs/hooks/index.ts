@@ -8,17 +8,11 @@ import {
 import { adminActionsQueryKeys } from "@/modules/security/hooks";
 
 import { jobsApi } from "../api";
+import { jobsQueryKeys } from "./jobs-query-keys";
+
+export { jobsQueryKeys } from "./jobs-query-keys";
 
 export const FAILED_JOBS_PAGE_SIZE = 20;
-
-export const jobsQueryKeys = {
-	all: ["admin", "jobs"] as const,
-
-	queues: () => [...jobsQueryKeys.all, "queues"] as const,
-
-	failed: (queue: string, page: number) =>
-		[...jobsQueryKeys.all, "failed", queue, page] as const,
-};
 
 export function useAdminJobQueues() {
 	return useQuery({
@@ -26,7 +20,7 @@ export function useAdminJobQueues() {
 		queryFn: () => jobsApi.getQueues(),
 		staleTime: 10_000,
 		retry: false,
-		refetchInterval: 30_000,
+		refetchInterval: 120_000,
 	});
 }
 
@@ -37,7 +31,7 @@ export function useAdminFailedJobs(queue: string | null, page: number) {
 		enabled: queue !== null,
 		placeholderData: keepPreviousData,
 		retry: false,
-		refetchInterval: 30_000,
+		refetchInterval: 120_000,
 	});
 }
 

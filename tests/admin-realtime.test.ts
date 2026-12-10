@@ -59,6 +59,7 @@ const cases: Array<[string, unknown[][]]> = [
 		],
 	],
 	["notifications", [["admin", "notifications"]]],
+	["jobs", [["admin", "jobs"]]],
 ];
 
 for (const [kind, keys] of cases) {

@@ -1,6 +1,7 @@
 import { accessControlQueryKeys } from "../../modules/access-control/hooks/access-control-query-keys.ts";
 import { billingQueryKeys } from "../../modules/billing/hooks/billing-query-keys.ts";
 import { dashboardQueryKeys } from "../../modules/dashboard/hooks/dashboard-query-keys.ts";
+import { jobsQueryKeys } from "../../modules/jobs/hooks/jobs-query-keys.ts";
 import { notificationsQueryKeys } from "../../modules/notifications/hooks/notifications-query-keys.ts";
 import { publishedSitesQueryKeys } from "../../modules/published-sites/hooks/published-sites-query-keys.ts";
 import {
@@ -39,6 +40,7 @@ const QUERY_KEYS_BY_KIND: Readonly<Record<string, QueryKeys>> = {
 	],
 	"published-sites": [publishedSitesQueryKeys.all, dashboardQueryKeys.all],
 	notifications: [notificationsQueryKeys.all],
+	jobs: [jobsQueryKeys.all],
 };
 
 export function queryKeysForAdminChange(kind: unknown): QueryKeys {
