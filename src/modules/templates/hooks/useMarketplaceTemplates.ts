@@ -3,14 +3,9 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { marketplaceTemplatesApi } from "../api";
 import type { AdminMarketplaceTemplateListParams } from "../types";
 
-export const marketplaceTemplatesQueryKeys = {
-	all: ["admin", "templates"] as const,
+import { marketplaceTemplatesQueryKeys } from "./templates-query-keys";
 
-	overview: () => [...marketplaceTemplatesQueryKeys.all, "overview"] as const,
-
-	list: (params: AdminMarketplaceTemplateListParams) =>
-		[...marketplaceTemplatesQueryKeys.all, "list", params] as const,
-};
+export { marketplaceTemplatesQueryKeys } from "./templates-query-keys";
 
 export function useAdminTemplatesOverview() {
 	return useQuery({

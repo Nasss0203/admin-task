@@ -13,27 +13,17 @@ import type {
 	AdminSessionListParams,
 } from "../types";
 
-export const activityLogQueryKeys = {
-	all: ["admin", "activities"] as const,
+import {
+	activityLogQueryKeys,
+	adminActionsQueryKeys,
+	sessionsQueryKeys,
+} from "./security-query-keys";
 
-	list: (params: AdminActivityListParams) =>
-		[...activityLogQueryKeys.all, "list", params] as const,
-};
-
-export const sessionsQueryKeys = {
-	all: ["admin", "sessions"] as const,
-
-	overview: () => [...sessionsQueryKeys.all, "overview"] as const,
-
-	list: (params: AdminSessionListParams) =>
-		[...sessionsQueryKeys.all, "list", params] as const,
-
-	ipHistory: (userId: string) =>
-		[...sessionsQueryKeys.all, "ip-history", userId] as const,
-
-	loginAttempts: (params: AdminLoginAttemptListParams) =>
-		[...sessionsQueryKeys.all, "login-attempts", params] as const,
-};
+export {
+	activityLogQueryKeys,
+	adminActionsQueryKeys,
+	sessionsQueryKeys,
+} from "./security-query-keys";
 
 export function useAdminActivities(params: AdminActivityListParams) {
 	return useQuery({
@@ -106,13 +96,6 @@ export function useRevokeAdminUserSessions() {
 		onSuccess: refresh,
 	});
 }
-
-export const adminActionsQueryKeys = {
-	all: ["admin", "audit-actions"] as const,
-
-	list: (params: AdminActionListParams) =>
-		[...adminActionsQueryKeys.all, "list", params] as const,
-};
 
 export function useAdminActions(params: AdminActionListParams) {
 	return useQuery({

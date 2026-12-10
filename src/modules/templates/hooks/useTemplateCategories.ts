@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { templateCategoriesApi } from "../api";
 import type { TemplateCategoryInput } from "../types";
 
-export const templateCategoriesQueryKeys = {
-	list: () => ["admin", "template-categories", "list"] as const,
-};
+import { templateCategoriesQueryKeys } from "./templates-query-keys";
+
+export { templateCategoriesQueryKeys } from "./templates-query-keys";
 
 export function useAdminTemplateCategories(enabled = true) {
 	return useQuery({

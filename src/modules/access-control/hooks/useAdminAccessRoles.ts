@@ -2,9 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 
 import { accessControlApi } from "../api";
 
-export const accessControlQueryKeys = {
-	roles: () => ["admin", "access", "roles"] as const,
-};
+import { accessControlQueryKeys } from "./access-control-query-keys";
+
+export { accessControlQueryKeys } from "./access-control-query-keys";
 
 export function useAdminAccessRoles() {
 	return useQuery({
