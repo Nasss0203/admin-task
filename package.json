@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test tests/auth.test.ts tests/billing-provider.test.ts tests/plan-pricing.test.ts tests/i18n-messages.test.ts tests/i18n-locale.test.ts tests/i18n-api-error.test.ts tests/i18n-format.test.ts tests/i18n-admin-labels.test.ts tests/i18n-security-sites-templates.test.ts tests/i18n-billing.test.ts tests/i18n-jobs-notifications-ai.test.ts tests/admin-realtime.test.ts",
+    "test:coverage": "node --experimental-strip-types --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info tests/auth.test.ts tests/billing-provider.test.ts tests/plan-pricing.test.ts tests/i18n-messages.test.ts tests/i18n-locale.test.ts tests/i18n-api-error.test.ts tests/i18n-format.test.ts tests/i18n-admin-labels.test.ts tests/i18n-security-sites-templates.test.ts tests/i18n-billing.test.ts tests/i18n-jobs-notifications-ai.test.ts tests/admin-realtime.test.ts",
     "test:e2e": "node e2e/run.mjs",
     "typecheck": "tsc -b",
     "preview": "vite preview"
