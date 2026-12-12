@@ -30,3 +30,4 @@ docs
 .env.local
 .vercel
 /lcov.info
+/coverage
