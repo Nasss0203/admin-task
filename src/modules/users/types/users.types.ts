@@ -46,6 +46,17 @@ export interface AdminUserStatusResult {
   updatedAt: string;
 }
 
+export type InvitableSystemRole = Exclude<SystemRole, "USER">;
+
+export interface AdminInvitationResult {
+  id: string;
+  email: string;
+  username: string;
+  systemRole: SystemRole;
+  activationExpiresAt: string;
+  invitationSent: boolean;
+}
+
 export interface AdminUserRoleResult {
   id: string;
   systemRole: SystemRole;

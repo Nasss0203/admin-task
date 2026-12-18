@@ -45,6 +45,8 @@ import { useAdminUsers } from "../hooks";
 import type { AdminUserSummary, SystemRole } from "../types";
 import { useRoleLabel } from "../utils/use-role-label";
 import { SYSTEM_ROLES } from "../utils/user-labels";
+import { isPendingAdminInvitation } from "../utils/admin-invitation";
+import { ResendInvitationDialog } from "./AdminInvitationDialogs";
 import { UserDetailDialog } from "./UserDetailDialog";
 import { UserRoleDialog } from "./UserRoleDialog";
 import { UserStatusDialog } from "./UserStatusDialog";
@@ -73,6 +75,9 @@ export function UsersTable() {
 		null,
 	);
 	const [roleTarget, setRoleTarget] = useState<AdminUserSummary | null>(null);
+	const [resendTarget, setResendTarget] = useState<AdminUserSummary | null>(
+		null,
+	);
 
 	const { data: access } = useAdminAccess();
 	const permissions = access?.permissions ?? [];
@@ -348,6 +353,17 @@ export function UsersTable() {
 															</DropdownMenuItem>
 														) : null}
 
+														{canUpdateRole &&
+														isPendingAdminInvitation(user) ? (
+															<DropdownMenuItem
+																onSelect={() =>
+																	setResendTarget(user)
+																}
+															>
+																{t("resendInvitation")}
+															</DropdownMenuItem>
+														) : null}
+
 														{canUpdateStatus ? (
 															<DropdownMenuItem
 																variant={
@@ -396,6 +412,13 @@ export function UsersTable() {
 				user={statusTarget}
 				onOpenChange={(open) => {
 					if (!open) setStatusTarget(null);
+				}}
+			/>
+
+			<ResendInvitationDialog
+				user={resendTarget}
+				onOpenChange={(open) => {
+					if (!open) setResendTarget(null);
 				}}
 			/>
 

@@ -191,3 +191,91 @@ describe("user details", () => {
 		expect(await screen.findByText("User was removed")).toBeInTheDocument();
 	});
 });
+
+describe("administrator invitations", () => {
+	const invitation = {
+		id: "user-new",
+		email: "new.admin@example.test",
+		username: "new.admin",
+		systemRole: "SUPER_ADMIN",
+		activationExpiresAt: "2026-12-20T10:00:00.000Z",
+		invitationSent: true,
+	};
+
+	it("invites a new administrator with the chosen role", async () => {
+		const { user } = await renderApp("/users");
+		await rowOf("lan@example.test");
+		fakeApi.on("POST /admin/users/invitations", invitation);
+
+		await user.click(screen.getByRole("button", { name: "Invite administrator" }));
+		const form = await dialog();
+		await user.type(form.getByLabelText("Email"), " new.admin@example.test ");
+		await choose(user, form.getByRole("combobox", { name: "System role" }), "Super admin");
+		await user.click(form.getByRole("button", { name: "Send invitation" }));
+
+		expect(await screen.findByRole("status")).toHaveTextContent(
+			"Invitation sent to new.admin@example.test",
+		);
+		expect(fakeApi.lastRequest("POST /admin/users/invitations")?.body).toEqual({
+			email: "new.admin@example.test",
+			systemRole: "SUPER_ADMIN",
+		});
+	});
+
+	it("shows why an invitation was refused", async () => {
+		const { user } = await renderApp("/users");
+		await rowOf("lan@example.test");
+		fakeApi.fail(
+			"POST /admin/users/invitations",
+			409,
+			"An account with this email already exists",
+			"USER_ALREADY_EXISTS",
+		);
+
+		await user.click(screen.getByRole("button", { name: "Invite administrator" }));
+		const form = await dialog();
+		await user.type(form.getByLabelText("Email"), "lan@example.test");
+		await user.click(form.getByRole("button", { name: "Send invitation" }));
+
+		expect(
+			await form.findByText(/already exists/i),
+		).toBeInTheDocument();
+		expect(screen.queryByRole("status")).not.toBeInTheDocument();
+	});
+
+	it("resends the invitation of an administrator who has not activated", async () => {
+		const { user } = await renderApp("/users");
+		await rowOf("minh@example.test");
+		fakeApi.on("POST /admin/users/user-minh/invitations/resend", {
+			...invitation,
+			id: "user-minh",
+			email: "minh@example.test",
+		});
+
+		await openRowMenu(user, "Minh", "Resend invitation");
+		await user.click((await dialog()).getByRole("button", { name: "Resend" }));
+
+		expect(await screen.findByRole("status")).toHaveTextContent(
+			"Invitation sent to minh@example.test",
+		);
+		expect(
+			fakeApi.requests("POST /admin/users/user-minh/invitations/resend"),
+		).toHaveLength(1);
+	});
+
+	it("hides invitations from admins who cannot change roles", async () => {
+		const { user } = await renderApp("/users", {
+			systemRole: "SYSTEM_ADMIN",
+			permissions: [ADMIN_PERMISSIONS.USERS_READ],
+		});
+		await rowOf("minh@example.test");
+
+		expect(
+			screen.queryByRole("button", { name: "Invite administrator" }),
+		).not.toBeInTheDocument();
+		await user.click(screen.getByRole("button", { name: "Actions for Minh" }));
+		expect(
+			screen.queryByRole("menuitem", { name: "Resend invitation" }),
+		).not.toBeInTheDocument();
+	});
+});

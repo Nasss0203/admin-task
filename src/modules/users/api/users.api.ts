@@ -1,12 +1,14 @@
 import { apiClient } from "@/shared/api";
 
 import type {
+  AdminInvitationResult,
   AdminUserDetail,
   AdminUserList,
   AdminUserListParams,
   AdminUserRoleResult,
   AdminUserStatusResult,
   AdminUserWorkspaceList,
+  InvitableSystemRole,
   SystemRole,
 } from "../types";
 
@@ -48,6 +50,22 @@ export const usersApi = {
     return apiClient.patch<AdminUserRoleResult>(
       `/admin/users/${encodeURIComponent(userId)}/role`,
       { systemRole },
+    );
+  },
+
+  inviteAdmin(
+    email: string,
+    systemRole: InvitableSystemRole,
+  ): Promise<AdminInvitationResult> {
+    return apiClient.post<AdminInvitationResult>("/admin/users/invitations", {
+      email,
+      systemRole,
+    });
+  },
+
+  resendInvitation(userId: string): Promise<AdminInvitationResult> {
+    return apiClient.post<AdminInvitationResult>(
+      `/admin/users/${encodeURIComponent(userId)}/invitations/resend`,
     );
   },
 };
