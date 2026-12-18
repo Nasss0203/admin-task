@@ -192,7 +192,8 @@
 			"unverified": "Unverified",
 			"viewDetails": "View details",
 			"lockAccount": "Lock account",
-			"unlockAccount": "Unlock account"
+			"unlockAccount": "Unlock account",
+			"resendInvitation": "Resend invitation"
 		},
 		"detail": {
 			"title": "User details",
@@ -236,6 +237,25 @@
 			"lockDescription": "{name} will be signed out and cannot sign in until the account is unlocked.",
 			"unlockDescription": "{name} will be able to sign in again.",
 			"saveError": "Unable to update account status"
+		},
+		"inviteButton": "Invite administrator",
+		"inviteDialog": {
+			"title": "Invite administrator",
+			"description": "We email an activation link. The person sets their own password; the link expires in 72 hours.",
+			"emailLabel": "Email",
+			"roleLabel": "System role",
+			"submit": "Send invitation",
+			"sending": "Sending...",
+			"error": "Unable to send the invitation",
+			"sent": "Invitation sent to {email}. The link expires {expiresAt}.",
+			"notSent": "The account for {email} was created but the email could not be sent. Use Resend invitation from the user list."
+		},
+		"resendDialog": {
+			"title": "Resend invitation",
+			"description": "Send a new activation link to {email}. The previous link will stop working.",
+			"submit": "Resend",
+			"sending": "Sending...",
+			"error": "Unable to resend the invitation"
 		}
 	},
 	"workspaces": {
@@ -538,6 +558,8 @@
 		"actionTypes": {
 			"USER_STATUS_CHANGED": "User status changed",
 			"USER_ROLE_CHANGED": "User role changed",
+			"ADMIN_INVITED": "Admin invited",
+			"ADMIN_INVITATION_RESENT": "Admin invitation resent",
 			"BILLING_PLAN_UPDATED": "Billing plan updated",
 			"BILLING_PRICE_VERSION_CREATED": "Billing price version created",
 			"TEMPLATE_CATEGORY_CREATED": "Template category created",

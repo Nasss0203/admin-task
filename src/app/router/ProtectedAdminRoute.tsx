@@ -3,7 +3,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useTranslations } from "use-intl";
 
 import { Button } from "@/components/ui/button";
-import { useAdminAccess } from "@/modules/auth/hooks";
+import { useAdminAccess, useLogout } from "@/modules/auth/hooks";
 import { getAuthRouteDecision } from "@/modules/auth/services/auth-route";
 import { useAuthStore } from "@/modules/auth/store/auth-store";
 import { ApiError } from "@/shared/api";
@@ -11,6 +11,8 @@ import { ApiError } from "@/shared/api";
 export function ProtectedAdminRoute() {
 	const t = useTranslations("access");
 	const tCommon = useTranslations("common");
+	const tLayout = useTranslations("layout");
+	const logoutMutation = useLogout();
 	const location = useLocation();
 	const { accessToken, isBootstrapped } = useAuthStore();
 	const authRouteDecision = getAuthRouteDecision({
@@ -78,15 +80,23 @@ export function ProtectedAdminRoute() {
 							: t("failedDescription")}
 					</p>
 
-					{!isForbidden && (
+					<div className='mt-5 flex justify-center gap-2'>
+						{!isForbidden && (
+							<Button type='button' onClick={() => void refetch()}>
+								{tCommon("tryAgain")}
+							</Button>
+						)}
 						<Button
 							type='button'
-							className='mt-5'
-							onClick={() => void refetch()}
+							variant='outline'
+							disabled={logoutMutation.isPending}
+							onClick={() => logoutMutation.mutate()}
 						>
-							{tCommon("tryAgain")}
+							{logoutMutation.isPending
+								? tLayout("signingOut")
+								: tLayout("signOut")}
 						</Button>
-					)}
+					</div>
 				</div>
 			</div>
 		);

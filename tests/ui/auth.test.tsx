@@ -58,6 +58,17 @@ describe("sign in", () => {
 		expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
 	});
 
+	it("lets a refused account sign out from the access denied screen", async () => {
+		const { user } = await renderApp("/", { accessFailure: 403 });
+		await screen.findByText("Access denied");
+		fakeApi.on("POST /auth/logout", null);
+
+		await user.click(screen.getByRole("button", { name: "Sign out" }));
+
+		expect(await screen.findByText("Sign in to Taskmanly")).toBeInTheDocument();
+		expect(fakeApi.requests("POST /auth/logout")).toHaveLength(1);
+	});
+
 	it("lets the admin retry when access could not be verified", async () => {
 		const { user } = await renderApp("/", { accessFailure: 500 });
 		const retry = await screen.findByRole("button", { name: "Try again" });
