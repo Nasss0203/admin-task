@@ -14,7 +14,9 @@ function apiError(code: string | undefined, message: string, statusCode = 400) {
 test("translates only the agreed codes", () => {
 	assert.deepEqual([...TRANSLATED_API_ERROR_CODES].sort(), [
 		"AUTH_INVALID_CREDENTIALS",
+		"EMAIL_VERIFICATION_EXPIRED",
 		"INVALID_RESPONSE",
+		"INVALID_VERIFICATION_TOKEN",
 		"NETWORK_ERROR",
 		"UNKNOWN_ERROR",
 		"USER_ALREADY_EXISTS",
