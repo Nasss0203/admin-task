@@ -25,6 +25,9 @@
 		"api": {
 			"AUTH_INVALID_CREDENTIALS": "Invalid credentials",
 			"USER_INACTIVE": "User is inactive",
+			"USER_ALREADY_EXISTS": "This account name is already used. Choose another one.",
+			"INVALID_VERIFICATION_TOKEN": "This link is incorrect or has already been used.",
+			"EMAIL_VERIFICATION_EXPIRED": "This link has expired.",
 			"NETWORK_ERROR": "Cannot connect to the server",
 			"UNKNOWN_ERROR": "An unexpected error occurred",
 			"INVALID_RESPONSE": "The server returned an invalid response"
@@ -86,7 +89,31 @@
 		"submitting": "Signing in...",
 		"failed": "Unable to sign in. Please try again.",
 		"sessionTitle": "Protected administrator session",
-		"auditNotice": "Sign-in attempts and privileged activity are recorded in the audit log."
+		"auditNotice": "Sign-in attempts and privileged activity are recorded in the audit log.",
+		"activated": "Your account is active. Sign in with the password you just set."
+	},
+	"activation": {
+		"title": "Activate your administrator account",
+		"description": "Set a password for the account below. You will use this account to sign in to the admin console.",
+		"account": "Sign-in account",
+		"password": "Password",
+		"confirmPassword": "Confirm password",
+		"passwordHint": "8–100 characters with a lowercase letter, an uppercase letter, a number and a special character.",
+		"passwordMin": "Password needs at least 8 characters.",
+		"passwordMax": "Password cannot be longer than 100 characters.",
+		"passwordLower": "Password needs at least 1 lowercase letter.",
+		"passwordUpper": "Password needs at least 1 uppercase letter.",
+		"passwordNumber": "Password needs at least 1 number.",
+		"passwordSpecial": "Password needs at least 1 special character.",
+		"passwordMismatch": "Passwords do not match.",
+		"submit": "Activate account",
+		"submitting": "Activating...",
+		"failed": "Could not activate your account. Please try again.",
+		"checking": "Checking your link...",
+		"invalidTitle": "This link cannot be used",
+		"invalidDescription": "This activation link is incorrect, has expired or was already used. If you have set a password, sign in. Otherwise, ask a Super Admin to resend the invitation.",
+		"backToLogin": "Go to sign in",
+		"checkFailedTitle": "Could not check the link"
 	},
 	"pagination": {
 		"label": "Pagination",
@@ -205,6 +232,7 @@
 			"email": "Email",
 			"verified": "Verified",
 			"notVerified": "Not verified",
+			"contactEmail": "Contact email",
 			"joined": "Joined",
 			"lastUpdated": "Last updated",
 			"userId": "User ID",
@@ -242,17 +270,20 @@
 		"inviteDialog": {
 			"title": "Invite administrator",
 			"description": "We email an activation link. The person sets their own password; the link expires in 72 hours.",
-			"emailLabel": "Email",
+			"emailLabel": "Invitation email",
+			"accountLabel": "Sign-in account",
+			"accountRule": "Use 3–50 characters: lowercase letters, digits, dots and hyphens.",
+			"accountHint": "Keep it or leave it empty to let the system create one. A taken name gets -2, -3.",
 			"roleLabel": "System role",
 			"submit": "Send invitation",
 			"sending": "Sending...",
 			"error": "Unable to send the invitation",
-			"sent": "Invitation sent to {email}. The link expires {expiresAt}.",
+			"sent": "Invitation sent to {contactEmail}. Sign-in account: {email}. The link expires {expiresAt}.",
 			"notSent": "The account for {email} was created but the email could not be sent. Use Resend invitation from the user list."
 		},
 		"resendDialog": {
 			"title": "Resend invitation",
-			"description": "Send a new activation link to {email}. The previous link will stop working.",
+			"description": "Send a new activation link for {email} to {contactEmail}. The previous link will stop working.",
 			"submit": "Resend",
 			"sending": "Sending...",
 			"error": "Unable to resend the invitation"

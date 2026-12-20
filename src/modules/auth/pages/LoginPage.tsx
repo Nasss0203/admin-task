@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { useTranslations } from "use-intl";
 
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,11 @@ import { useLogin } from "../hooks";
 export function LoginPage() {
 	const t = useTranslations("login");
 	const getErrorMessage = useApiErrorMessage();
-	const [email, setEmail] = useState("");
+	const location = useLocation();
+	const activatedEmail = (
+		location.state as { activatedEmail?: string } | null
+	)?.activatedEmail;
+	const [email, setEmail] = useState(activatedEmail ?? "");
 	const [password, setPassword] = useState("");
 
 	const loginMutation = useLogin();
@@ -58,6 +63,15 @@ export function LoginPage() {
 				</CardHeader>
 
 				<CardContent className='space-y-5 p-6 pt-0'>
+					{activatedEmail && (
+						<p
+							role='status'
+							className='rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm text-foreground'
+						>
+							{t("activated")}
+						</p>
+					)}
+
 					<form className='space-y-4' onSubmit={handleSubmit}>
 						<div className='space-y-2'>
 							<Label htmlFor='admin-email'>{t("email")}</Label>

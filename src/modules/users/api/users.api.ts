@@ -8,7 +8,7 @@ import type {
   AdminUserRoleResult,
   AdminUserStatusResult,
   AdminUserWorkspaceList,
-  InvitableSystemRole,
+  InviteAdminInput,
   SystemRole,
 } from "../types";
 
@@ -53,14 +53,11 @@ export const usersApi = {
     );
   },
 
-  inviteAdmin(
-    email: string,
-    systemRole: InvitableSystemRole,
-  ): Promise<AdminInvitationResult> {
-    return apiClient.post<AdminInvitationResult>("/admin/users/invitations", {
-      email,
-      systemRole,
-    });
+  inviteAdmin(input: InviteAdminInput): Promise<AdminInvitationResult> {
+    return apiClient.post<AdminInvitationResult>(
+      "/admin/users/invitations",
+      input,
+    );
   },
 
   resendInvitation(userId: string): Promise<AdminInvitationResult> {

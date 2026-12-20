@@ -25,6 +25,9 @@
 		"api": {
 			"AUTH_INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng",
 			"USER_INACTIVE": "Tài khoản đã bị vô hiệu hoá",
+			"USER_ALREADY_EXISTS": "Tên tài khoản này đã được dùng. Hãy chọn tên khác.",
+			"INVALID_VERIFICATION_TOKEN": "Liên kết không đúng hoặc đã được dùng.",
+			"EMAIL_VERIFICATION_EXPIRED": "Liên kết đã hết hạn.",
 			"NETWORK_ERROR": "Không kết nối được máy chủ",
 			"UNKNOWN_ERROR": "Đã xảy ra lỗi không mong muốn",
 			"INVALID_RESPONSE": "Máy chủ trả về dữ liệu không hợp lệ"
@@ -86,7 +89,31 @@
 		"submitting": "Đang đăng nhập...",
 		"failed": "Không đăng nhập được. Vui lòng thử lại.",
 		"sessionTitle": "Phiên quản trị được bảo vệ",
-		"auditNotice": "Các lần đăng nhập và thao tác quản trị được ghi vào nhật ký kiểm tra."
+		"auditNotice": "Các lần đăng nhập và thao tác quản trị được ghi vào nhật ký kiểm tra.",
+		"activated": "Đã kích hoạt tài khoản. Đăng nhập bằng mật khẩu vừa đặt."
+	},
+	"activation": {
+		"title": "Kích hoạt tài khoản quản trị",
+		"description": "Đặt mật khẩu cho tài khoản bên dưới. Bạn sẽ dùng tài khoản này để đăng nhập trang quản trị.",
+		"account": "Tài khoản đăng nhập",
+		"password": "Mật khẩu",
+		"confirmPassword": "Nhập lại mật khẩu",
+		"passwordHint": "8–100 ký tự, có chữ thường, chữ hoa, số và ký tự đặc biệt.",
+		"passwordMin": "Mật khẩu cần ít nhất 8 ký tự.",
+		"passwordMax": "Mật khẩu không được quá 100 ký tự.",
+		"passwordLower": "Mật khẩu cần ít nhất 1 chữ thường.",
+		"passwordUpper": "Mật khẩu cần ít nhất 1 chữ hoa.",
+		"passwordNumber": "Mật khẩu cần ít nhất 1 chữ số.",
+		"passwordSpecial": "Mật khẩu cần ít nhất 1 ký tự đặc biệt.",
+		"passwordMismatch": "Mật khẩu nhập lại không khớp.",
+		"submit": "Kích hoạt tài khoản",
+		"submitting": "Đang kích hoạt...",
+		"failed": "Không kích hoạt được tài khoản. Vui lòng thử lại.",
+		"checking": "Đang kiểm tra liên kết...",
+		"invalidTitle": "Liên kết không dùng được",
+		"invalidDescription": "Liên kết kích hoạt không đúng, đã hết hạn hoặc đã được dùng. Nếu bạn đã đặt mật khẩu, hãy đăng nhập. Nếu chưa, nhờ Super Admin gửi lại lời mời.",
+		"backToLogin": "Tới trang đăng nhập",
+		"checkFailedTitle": "Chưa kiểm tra được liên kết"
 	},
 	"pagination": {
 		"label": "Phân trang",
@@ -205,6 +232,7 @@
 			"email": "Email",
 			"verified": "Đã xác minh",
 			"notVerified": "Chưa xác minh",
+			"contactEmail": "Email nhận thư",
 			"joined": "Ngày tham gia",
 			"lastUpdated": "Cập nhật lần cuối",
 			"userId": "ID người dùng",
@@ -242,17 +270,20 @@
 		"inviteDialog": {
 			"title": "Mời quản trị viên",
 			"description": "Hệ thống gửi link kích hoạt qua email. Người được mời tự đặt mật khẩu; link hết hạn sau 72 giờ.",
-			"emailLabel": "Email",
+			"emailLabel": "Email nhận lời mời",
+			"accountLabel": "Tài khoản đăng nhập",
+			"accountRule": "Dùng 3–50 ký tự: chữ thường, số, dấu chấm và gạch nối.",
+			"accountHint": "Giữ nguyên hoặc để trống để hệ thống tự tạo. Nếu tên tự tạo bị trùng, hệ thống thêm -2, -3.",
 			"roleLabel": "Vai trò hệ thống",
 			"submit": "Gửi lời mời",
 			"sending": "Đang gửi...",
 			"error": "Không gửi được lời mời",
-			"sent": "Đã gửi lời mời tới {email}. Link hết hạn lúc {expiresAt}.",
+			"sent": "Đã gửi lời mời tới {contactEmail}. Tài khoản đăng nhập: {email}. Link hết hạn lúc {expiresAt}.",
 			"notSent": "Đã tạo tài khoản cho {email} nhưng chưa gửi được email. Dùng \"Gửi lại lời mời\" trong danh sách người dùng."
 		},
 		"resendDialog": {
 			"title": "Gửi lại lời mời",
-			"description": "Gửi link kích hoạt mới tới {email}. Link cũ sẽ không dùng được nữa.",
+			"description": "Gửi link kích hoạt mới cho tài khoản {email} tới {contactEmail}. Link cũ sẽ không dùng được nữa.",
 			"submit": "Gửi lại",
 			"sending": "Đang gửi...",
 			"error": "Không gửi lại được lời mời"

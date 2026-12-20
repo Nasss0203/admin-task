@@ -21,6 +21,17 @@ export const router = createBrowserRouter([
 					};
 				},
 			},
+			{
+				path: "/activate-admin",
+				lazy: async () => {
+					const module =
+						await import("@/modules/auth/pages/ActivateAdminPage");
+
+					return {
+						Component: module.ActivateAdminPage,
+					};
+				},
+			},
 		],
 	},
 
