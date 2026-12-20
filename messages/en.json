@@ -1,0 +1,1506 @@
+{
+	"common": {
+		"close": "Close",
+		"tryAgain": "Try again",
+		"cancel": "Cancel",
+		"search": "Search",
+		"clearFilters": "Clear filters",
+		"updating": "Updating…",
+		"saving": "Saving…",
+		"loading": "Loading…",
+		"filterByStatus": "Filter by status",
+		"filterByRole": "Filter by role",
+		"actionsFor": "Actions for {name}",
+		"changeRole": "Change role",
+		"platform": "Platform",
+		"accountStatus": {
+			"active": "Active",
+			"locked": "Locked"
+		}
+	},
+	"localeSwitcher": {
+		"label": "Language"
+	},
+	"errors": {
+		"api": {
+			"AUTH_INVALID_CREDENTIALS": "Invalid credentials",
+			"USER_INACTIVE": "User is inactive",
+			"NETWORK_ERROR": "Cannot connect to the server",
+			"UNKNOWN_ERROR": "An unexpected error occurred",
+			"INVALID_RESPONSE": "The server returned an invalid response"
+		},
+		"fallback": "Something went wrong. Please try again."
+	},
+	"layout": {
+		"tagline": "Platform control center",
+		"navigationLabel": "Admin navigation",
+		"openNavigation": "Open navigation",
+		"administrator": "Administrator",
+		"adminAccount": "Admin account",
+		"adminFallbackName": "Admin",
+		"signOut": "Sign out",
+		"signingOut": "Signing out..."
+	},
+	"navigation": {
+		"groups": {
+			"overview": "Overview",
+			"platform": "Platform",
+			"content": "Content",
+			"operations": "SaaS & operations",
+			"trust": "Trust & system"
+		},
+		"items": {
+			"dashboard": "Dashboard",
+			"users": "Users",
+			"workspaces": "Workspaces",
+			"publishedSites": "Published sites",
+			"templates": "Templates",
+			"billing": "Plans & billing",
+			"requests": "Requests",
+			"marketplace": "Marketplace",
+			"ai": "AI operations",
+			"notifications": "Notifications",
+			"jobs": "Background jobs",
+			"security": "Audit & security",
+			"accessControl": "Access control"
+		}
+	},
+	"access": {
+		"verifying": "Verifying administrator access...",
+		"loadingWorkspace": "Loading admin workspace...",
+		"deniedTitle": "Access denied",
+		"deniedDescription": "Your account does not have permission to access the administrator area.",
+		"failedTitle": "Unable to verify access",
+		"failedDescription": "The server could not verify your administrator access. Please try again."
+	},
+	"login": {
+		"badge": "Restricted admin access",
+		"title": "Sign in to Taskmanly",
+		"subtitle": "Use your authorized organization account to access the control center.",
+		"cardTitle": "Administrator sign in",
+		"email": "Work email",
+		"emailPlaceholder": "name@company.com",
+		"password": "Password",
+		"passwordPlaceholder": "Enter your password",
+		"submit": "Continue securely",
+		"submitting": "Signing in...",
+		"failed": "Unable to sign in. Please try again.",
+		"sessionTitle": "Protected administrator session",
+		"auditNotice": "Sign-in attempts and privileged activity are recorded in the audit log."
+	},
+	"pagination": {
+		"label": "Pagination",
+		"summary": "Showing {first, number}–{last, number} of {total, plural, one {# record} other {# records}}",
+		"previous": "Previous",
+		"next": "Next",
+		"page": "Page {page, number}"
+	},
+	"trendChart": {
+		"period": "Period",
+		"lastDays": "Last {days, plural, one {# day} other {# days}}",
+		"chartLabel": "{title}, last {days, plural, one {# day} other {# days}} (UTC)",
+		"utcDay": "{day} (UTC)",
+		"loadFailed": "Unable to load the chart"
+	},
+	"dashboard": {
+		"title": "Admin dashboard",
+		"descriptionLoading": "Loading the latest Taskmanly platform statistics.",
+		"descriptionError": "Overview of the Taskmanly platform.",
+		"description": "Overview of users, workspaces, content, and storage across the Taskmanly platform.",
+		"loadingMetrics": "Loading dashboard metrics",
+		"loadErrorTitle": "Unable to load dashboard",
+		"loadError": "Unable to load dashboard data.",
+		"updated": "Updated {time}",
+		"updatedUnknown": "Updated Unknown",
+		"refresh": "Refresh",
+		"refreshing": "Refreshing...",
+		"keyMetrics": "Key metrics",
+		"stats": {
+			"totalUsers": "Total users",
+			"activeRate": "{rate} active accounts",
+			"workspaces": "Workspaces",
+			"teamspacesInside": "{count, plural, one {# teamspace inside} other {# teamspaces inside}}",
+			"pages": "Pages",
+			"pagesPerWorkspace": "~{value} per workspace",
+			"storageUsed": "Storage used",
+			"filesUploaded": "{count, plural, one {# file uploaded} other {# files uploaded}}"
+		},
+		"accounts": {
+			"title": "User accounts",
+			"description": "Access status of registered accounts.",
+			"totalLabel": "accounts",
+			"active": "Active",
+			"inactive": "Inactive"
+		},
+		"workspaces": {
+			"title": "Workspaces",
+			"description": "Active versus archived workspaces.",
+			"totalLabel": "workspaces",
+			"active": "Active",
+			"archived": "Archived",
+			"teamspaces": "Teamspaces"
+		},
+		"segmentShare": "{label}: {percent}",
+		"content": {
+			"title": "Content & storage",
+			"description": "What users have created and uploaded.",
+			"pages": "Pages",
+			"pagesHint": "Created across the platform",
+			"attachments": "Attachments",
+			"attachmentsHint": "Files uploaded",
+			"storage": "Storage",
+			"storageHint": "Avg. {size} per file"
+		},
+		"trend": {
+			"title": "Platform growth",
+			"description": "New users and workspaces (left axis) and new pages (right axis) per day, UTC. Deleted users and pages are not counted.",
+			"newUsers": "New users",
+			"newWorkspaces": "New workspaces",
+			"newPages": "New pages",
+			"summary": "{users, plural, one {# new user} other {# new users}} · {workspaces, plural, one {# new workspace} other {# new workspaces}} · {pages, plural, one {# new page} other {# new pages}} in the last {days, plural, one {# day} other {# days}}"
+		}
+	},
+	"users": {
+		"title": "Users",
+		"description": "Accounts, system roles and status across the platform.",
+		"roles": {
+			"USER": "User",
+			"SYSTEM_ADMIN": "System admin",
+			"SUPER_ADMIN": "Super admin"
+		},
+		"overview": {
+			"totalUsers": "Total users",
+			"active": "Active",
+			"locked": "Locked",
+			"newIn30Days": "New in 30 days",
+			"inLast7Days": "{count, number} in the last 7 days"
+		},
+		"table": {
+			"title": "All users",
+			"description": "Accounts, system roles and status.",
+			"searchPlaceholder": "Search email or username...",
+			"allStatuses": "All statuses",
+			"allRoles": "All roles",
+			"count": "{count, plural, one {# user} other {# users}}",
+			"user": "User",
+			"role": "Role",
+			"status": "Status",
+			"joined": "Joined",
+			"loading": "Loading users…",
+			"loadError": "Unable to load users",
+			"empty": "No users found.",
+			"unverified": "Unverified",
+			"viewDetails": "View details",
+			"lockAccount": "Lock account",
+			"unlockAccount": "Unlock account",
+			"resendInvitation": "Resend invitation"
+		},
+		"detail": {
+			"title": "User details",
+			"description": "Account information from the platform database.",
+			"loading": "Loading user…",
+			"loadError": "Unable to load user",
+			"role": "Role",
+			"status": "Status",
+			"email": "Email",
+			"verified": "Verified",
+			"notVerified": "Not verified",
+			"joined": "Joined",
+			"lastUpdated": "Last updated",
+			"userId": "User ID",
+			"security": "Security"
+		},
+		"workspaces": {
+			"title": "Workspaces",
+			"showing": "Showing {shown, number} of {total, number}",
+			"total": "{total, number} total",
+			"loadError": "Unable to load workspaces",
+			"empty": "Not a member of any workspace",
+			"joinedOn": "Joined {date}",
+			"lastOpenedOn": "Last opened {date}",
+			"neverOpened": "Never opened",
+			"guest": "Guest",
+			"owner": "Owner",
+			"member": "Member",
+			"inTrash": "In trash"
+		},
+		"roleDialog": {
+			"title": "Change system role",
+			"current": "{name} is currently {role}.",
+			"roleLabel": "System role",
+			"saveError": "Unable to update system role",
+			"save": "Save role"
+		},
+		"statusDialog": {
+			"lockTitle": "Lock account",
+			"unlockTitle": "Unlock account",
+			"lockDescription": "{name} will be signed out and cannot sign in until the account is unlocked.",
+			"unlockDescription": "{name} will be able to sign in again.",
+			"saveError": "Unable to update account status"
+		},
+		"inviteButton": "Invite administrator",
+		"inviteDialog": {
+			"title": "Invite administrator",
+			"description": "We email an activation link. The person sets their own password; the link expires in 72 hours.",
+			"emailLabel": "Email",
+			"roleLabel": "System role",
+			"submit": "Send invitation",
+			"sending": "Sending...",
+			"error": "Unable to send the invitation",
+			"sent": "Invitation sent to {email}. The link expires {expiresAt}.",
+			"notSent": "The account for {email} was created but the email could not be sent. Use Resend invitation from the user list."
+		},
+		"resendDialog": {
+			"title": "Resend invitation",
+			"description": "Send a new activation link to {email}. The previous link will stop working.",
+			"submit": "Resend",
+			"sending": "Sending...",
+			"error": "Unable to resend the invitation"
+		}
+	},
+	"workspaces": {
+		"title": "Workspaces",
+		"description": "Workspaces, owners and membership across the platform.",
+		"overview": {
+			"active": "Active workspaces",
+			"inTrash": "In trash",
+			"teamspaces": "Teamspaces",
+			"pages": "Pages"
+		},
+		"table": {
+			"title": "All workspaces",
+			"description": "Workspaces, owners and members.",
+			"searchPlaceholder": "Search name, slug or owner...",
+			"statusActive": "Active",
+			"statusTrashed": "In trash",
+			"statusAll": "All",
+			"count": "{count, plural, one {# workspace} other {# workspaces}}",
+			"workspace": "Workspace",
+			"owner": "Owner",
+			"members": "Members",
+			"created": "Created",
+			"loading": "Loading workspaces…",
+			"loadError": "Unable to load workspaces",
+			"empty": "No workspaces found.",
+			"inTrash": "In trash",
+			"view": "View workspace"
+		},
+		"detail": {
+			"back": "All workspaces",
+			"loading": "Loading workspace…",
+			"notFound": "Workspace not found",
+			"loadError": "Unable to load workspace",
+			"wrongLink": "The link may be wrong.",
+			"tryAgain": "Please try again.",
+			"owner": "Owner {name} ({email})",
+			"noOwner": "No owner",
+			"createdBy": "Created by {id}",
+			"createdOn": "Created {date}",
+			"inTrashSince": "In trash since {date}",
+			"inTrashSinceBy": "In trash since {date} by {name} ({email})",
+			"viewActivity": "View activity"
+		},
+		"usage": {
+			"loading": "Loading usage…",
+			"loadError": "Unable to load usage",
+			"noPeriod": "No billing period",
+			"publicPagesAllowed": "Public pages allowed",
+			"publicPagesNotAllowed": "Public pages not allowed",
+			"usedOfLimit": "{label} used of plan limit",
+			"meters": {
+				"MAX_MEMBERS": "Members",
+				"MAX_TEAMSPACES": "Teamspaces",
+				"MAX_STORAGE_MB": "Storage",
+				"AI_REQUESTS_MONTHLY": "AI requests"
+			},
+			"hints": {
+				"MAX_MEMBERS": "Includes pending invites",
+				"AI_REQUESTS_MONTHLY": "This period"
+			}
+		},
+		"tabs": {
+			"members": "Members ({count, number})",
+			"teamspaces": "Teamspaces ({count, number})",
+			"pages": "Pages",
+			"loadError": "Unable to load data",
+			"memberCount": "{count, plural, one {# member} other {# members}}",
+			"teamspaceCount": "{count, plural, one {# teamspace} other {# teamspaces}}",
+			"pageCount": "{count, plural, one {# page} other {# pages}}",
+			"memberSearch": "Search email or username...",
+			"member": "Member",
+			"role": "Role",
+			"account": "Account",
+			"joined": "Joined",
+			"lastOpened": "Last opened",
+			"membersEmpty": "No members found.",
+			"owner": "Owner",
+			"memberRole": "Member",
+			"teamspaceSearch": "Search teamspace name...",
+			"teamspace": "Teamspace",
+			"visibility": "Visibility",
+			"membersColumn": "Members",
+			"pagesColumn": "Pages",
+			"created": "Created",
+			"teamspacesEmpty": "This workspace has no teamspaces.",
+			"visibilities": {
+				"OPEN": "Open",
+				"CLOSED": "Closed",
+				"PRIVATE": "Private"
+			},
+			"pageSearch": "Search page title...",
+			"filterByTeamspace": "Filter by teamspace",
+			"allTeamspaces": "All teamspaces",
+			"page": "Page",
+			"updated": "Updated",
+			"pagesEmpty": "No pages found.",
+			"untitled": "Untitled",
+			"subPage": "Sub-page",
+			"noTeamspace": "No teamspace"
+		}
+	},
+	"accessControl": {
+		"eyebrow": "Trust & system",
+		"title": "Access control",
+		"description": "Admin accounts and the permissions each system role grants.",
+		"tabs": {
+			"admins": "Admin accounts",
+			"roles": "Roles & permissions"
+		},
+		"overview": {
+			"superAdmins": "Super admins",
+			"systemAdmins": "System admins",
+			"yourPermissions": "Your permissions",
+			"permissionRatio": "{own, number} / {total, number}"
+		},
+		"admins": {
+			"title": "Admin accounts",
+			"description": "Accounts with a system admin role.",
+			"superAdmins": "Super admins",
+			"systemAdmins": "System admins",
+			"admin": "Admin",
+			"account": "Account",
+			"created": "Created",
+			"loading": "Loading admins…",
+			"loadError": "Unable to load admins",
+			"empty": "No admins with this role.",
+			"you": "You"
+		},
+		"roles": {
+			"loading": "Loading roles…",
+			"loadError": "Unable to load roles",
+			"yourRole": "Your role",
+			"permissionCount": "{count, plural, one {# permission} other {# permissions}}",
+			"granted": "You have this permission",
+			"notGranted": "You do not have this permission",
+			"areas": {
+				"access": "Access",
+				"ai": "AI",
+				"audit": "Audit",
+				"billing": "Billing",
+				"dashboard": "Dashboard",
+				"jobs": "Jobs",
+				"notifications": "Notifications",
+				"sessions": "Sessions",
+				"sites": "Sites",
+				"template-categories": "Template categories",
+				"templates": "Templates",
+				"users": "Users",
+				"workspaces": "Workspaces"
+			}
+		}
+	},
+	"security": {
+		"page": {
+			"eyebrow": "Trust & system",
+			"title": "Audit & security",
+			"description": "What users did in their workspaces, which devices are signed in, who tried to sign in and what admins changed.",
+			"noPermission": "You don't have permission to view audit and security data.",
+			"tabs": {
+				"activity": "User activity",
+				"sessions": "Sessions",
+				"signIns": "Sign-ins",
+				"adminActions": "Admin actions"
+			}
+		},
+		"columns": {
+			"time": "Time",
+			"user": "User",
+			"role": "Role",
+			"action": "Action",
+			"page": "Page",
+			"workspace": "Workspace",
+			"admin": "Admin",
+			"target": "Target",
+			"changes": "Changes",
+			"ipAddress": "IP address",
+			"device": "Device",
+			"lastActive": "Last active",
+			"expires": "Expires",
+			"actions": "Actions",
+			"account": "Account",
+			"result": "Result",
+			"method": "Method",
+			"firstSeen": "First seen",
+			"lastSeen": "Last seen",
+			"tokens": "Tokens"
+		},
+		"dateRange": "Date range",
+		"unknown": "Unknown",
+		"system": "System",
+		"deletedUser": "Deleted user",
+		"revoke": "Revoke",
+		"signOutAll": "Sign out all",
+		"activity": {
+			"title": "Activity log",
+			"description": "What users did in their workspaces: pages, databases, comments, files, members and teamspaces.",
+			"searchPlaceholder": "Search users or workspaces...",
+			"filterByObject": "Filter by object",
+			"allObjects": "All objects",
+			"workspaceFilter": "Workspace: {name}",
+			"selectedWorkspace": "selected",
+			"count": "{count, plural, one {# activity} other {# activities}}",
+			"loading": "Loading activity…",
+			"loadError": "Unable to load activity",
+			"empty": "No activity in this period.",
+			"untitled": "Untitled",
+			"deletedWorkspace": "Deleted workspace"
+		},
+		"sessions": {
+			"title": "Open sessions",
+			"description": "Signed-in devices that can still refresh their access. Device and IP come from the latest sign-in or refresh.",
+			"userDescription": "Devices of this user that can still refresh their access.",
+			"searchPlaceholder": "Search email or username...",
+			"allRoles": "All roles",
+			"count": "{count, plural, one {# session} other {# sessions}}",
+			"loading": "Loading sessions…",
+			"loadError": "Unable to load sessions",
+			"empty": "No open sessions."
+		},
+		"overview": {
+			"openSessions": "Open sessions",
+			"signedInUsers": "Signed-in users",
+			"adminSessions": "Admin sessions"
+		},
+		"revokeDialog": {
+			"sessionTitle": "Revoke this session?",
+			"userTitle": "Sign out all sessions?",
+			"sessionDescription": "{name} can no longer refresh on this device.",
+			"userDescription": "Every open session of {name} will be revoked.",
+			"tokenNote": "Pages already open stay usable until their access token expires, so they are signed out within 15 minutes.",
+			"error": "Unable to revoke the session",
+			"revoking": "Revoking…",
+			"revokeSession": "Revoke session"
+		},
+		"signIns": {
+			"title": "Sign-in attempts",
+			"userTitle": "Sign-in log",
+			"description": "Password and Google sign-ins, successful or not.",
+			"descriptionSince": "Password and Google sign-ins, successful or not, since {date}.",
+			"userNote": "Attempts with this email before an account matched are included.",
+			"allNote": "Attempts on emails without an account only show here.",
+			"searchPlaceholder": "Search email or IP...",
+			"filterByResult": "Filter by result",
+			"allResults": "All results",
+			"succeeded": "Succeeded",
+			"failed": "Failed",
+			"count": "{count, plural, one {# attempt} other {# attempts}}",
+			"notAnEmail": "Not an email",
+			"loading": "Loading sign-in attempts…",
+			"loadError": "Unable to load sign-in attempts",
+			"empty": "No sign-in attempts in this period."
+		},
+		"adminActions": {
+			"title": "Admin actions",
+			"description": "Changes made by admins: account status, roles, plans, prices, template categories, commission, purchase reconciliation and site removals.",
+			"searchPlaceholder": "Search admin email or name...",
+			"filterByAction": "Filter by action",
+			"allActions": "All actions",
+			"count": "{count, plural, one {# action} other {# actions}}",
+			"loading": "Loading admin actions…",
+			"loadError": "Unable to load admin actions",
+			"empty": "No admin actions in this period."
+		},
+		"ipHistory": {
+			"title": "IP history",
+			"description": "IPs and devices that received a sign-in or refresh token.",
+			"descriptionSince": "IPs and devices that received a sign-in or refresh token since {date}.",
+			"loading": "Loading IP history…",
+			"loadError": "Unable to load IP history",
+			"empty": "No sign-ins in this period.",
+			"open": "Open",
+			"note": "IP is recorded from 18 Nov 2026. Each sign-in or refresh issues a token, so the count grows while the user stays active."
+		},
+		"userPage": {
+			"back": "Back to sessions",
+			"loading": "Loading user…",
+			"notFound": "User not found",
+			"loadError": "Unable to load user",
+			"wrongLink": "The link may be wrong.",
+			"retryHint": "Please try again."
+		},
+		"userAgent": {
+			"unknown": "Unknown",
+			"other": "Other client"
+		},
+		"entityTypes": {
+			"PAGE": "Page",
+			"PAGE_BLOCK": "Page block",
+			"DATABASE": "Database",
+			"DATABASE_ROW": "Database row",
+			"COMMENT": "Comment",
+			"ATTACHMENT": "Attachment",
+			"WORKSPACE": "Workspace",
+			"TEAMSPACE": "Teamspace",
+			"PROJECT": "Project",
+			"TASK": "Task",
+			"SPRINT": "Sprint"
+		},
+		"actionTypes": {
+			"USER_STATUS_CHANGED": "User status changed",
+			"USER_ROLE_CHANGED": "User role changed",
+			"ADMIN_INVITED": "Admin invited",
+			"ADMIN_INVITATION_RESENT": "Admin invitation resent",
+			"BILLING_PLAN_UPDATED": "Billing plan updated",
+			"BILLING_PRICE_VERSION_CREATED": "Billing price version created",
+			"TEMPLATE_CATEGORY_CREATED": "Template category created",
+			"TEMPLATE_CATEGORY_UPDATED": "Template category updated",
+			"TEMPLATE_CATEGORY_STATUS_CHANGED": "Template category status changed",
+			"MARKETPLACE_COMMISSION_UPDATED": "Marketplace commission updated",
+			"TEMPLATE_PURCHASE_RECONCILED": "Template purchase reconciled",
+			"PUBLISHED_SITE_DISABLED": "Published site disabled",
+			"PUBLISHED_SITE_RESTORED": "Published site restored",
+			"SESSION_REVOKED": "Session revoked",
+			"USER_SESSIONS_REVOKED": "User sessions revoked",
+			"JOB_RETRIED": "Job retried"
+		},
+		"targetTypes": {
+			"USER": "User",
+			"BILLING_PLAN": "Billing plan",
+			"TEMPLATE_CATEGORY": "Template category",
+			"MARKETPLACE_COMMISSION": "Marketplace commission",
+			"TEMPLATE_PURCHASE": "Template purchase",
+			"PUBLISHED_SITE": "Published site",
+			"JOB": "Job"
+		},
+		"loginReasons": {
+			"USER_NOT_FOUND": "No account with this email",
+			"WRONG_PASSWORD": "Wrong password",
+			"ACCOUNT_LOCKED": "Account locked",
+			"PASSWORD_NOT_SET": "No password (Google only)",
+			"EMAIL_NOT_VERIFIED": "Email not verified",
+			"GOOGLE_EMAIL_UNVERIFIED": "Google email not verified",
+			"GOOGLE_EMAIL_CONFLICT": "Email used by another sign-in method",
+			"GOOGLE_FAILED": "Google sign-in failed"
+		},
+		"loginMethods": {
+			"PASSWORD": "Password",
+			"GOOGLE": "Google"
+		}
+	},
+	"publishedSites": {
+		"page": {
+			"eyebrow": "Content",
+			"title": "Published sites",
+			"description": "Sites users published from their workspaces, with their pages and owners.",
+			"noPermission": "You don't have permission to view published sites."
+		},
+		"overview": {
+			"sites": "Sites",
+			"active": "Active",
+			"disabled": "Disabled",
+			"publicPages": "Public pages"
+		},
+		"status": {
+			"active": "Active",
+			"disabled": "Disabled",
+			"removed": "Removed by admin"
+		},
+		"table": {
+			"title": "Site inventory",
+			"description": "Sites users published from their workspaces.",
+			"searchPlaceholder": "Search site, page or creator...",
+			"allStatuses": "All statuses",
+			"count": "{count, plural, one {# site} other {# sites}}",
+			"site": "Site",
+			"workspace": "Workspace",
+			"creator": "Creator",
+			"publicPages": "Public pages",
+			"allowUpdates": "Allow updates",
+			"lastPublished": "Last published",
+			"created": "Created",
+			"status": "Status",
+			"loading": "Loading sites…",
+			"loadError": "Unable to load sites",
+			"empty": "No sites found.",
+			"open": "Open {name}",
+			"untitled": "Untitled",
+			"on": "On",
+			"off": "Off"
+		},
+		"detail": {
+			"back": "All published sites",
+			"loading": "Loading site…",
+			"notFound": "Site not found",
+			"loadError": "Unable to load site",
+			"wrongLink": "The link may be wrong.",
+			"retryHint": "Please try again.",
+			"workspace": "Workspace",
+			"createdBy": "Created by",
+			"allowUpdates": "Allow updates",
+			"created": "Created",
+			"disabledAt": "Disabled at",
+			"livePages": "Live pages",
+			"pagesTitle": "Published pages",
+			"pagesDescription": "Live means visitors can open the page right now.",
+			"path": "Path",
+			"page": "Page",
+			"type": "Type",
+			"status": "Status",
+			"publishedBy": "Published by",
+			"published": "Published",
+			"unpublished": "Unpublished",
+			"empty": "No published pages.",
+			"direct": "Direct",
+			"inherited": "Inherited",
+			"withSubpages": " + subpages",
+			"live": "Live",
+			"notLive": "Not live",
+			"notLiveReasons": {
+				"SITE_DISABLED": "Site disabled",
+				"UNPUBLISHED": "Unpublished",
+				"PAGE_IN_TRASH": "Page in trash",
+				"NOT_REACHABLE": "Not reachable"
+			}
+		},
+		"moderation": {
+			"title": "Moderation",
+			"removedDescription": "This site was removed by an admin. Lifting the removal lets the owner publish it again; it stays offline until they do.",
+			"activeDescription": "Remove this site if it breaks the content rules.",
+			"lifting": "Lifting…",
+			"lift": "Lift removal",
+			"removeSite": "Remove site",
+			"removedBy": "Removed by",
+			"removedAt": "Removed at",
+			"reason": "Reason",
+			"liftError": "Unable to lift removal",
+			"dialogTitle": "Remove {name}",
+			"dialogDescription": "Visitors will no longer be able to open this site, and the owner cannot publish it again until an admin lifts the removal.",
+			"reasonLength": "{length, number} / {max, number} characters, at least {min, number}.",
+			"removeError": "Unable to remove site",
+			"removing": "Removing…"
+		}
+	},
+	"templates": {
+		"page": {
+			"eyebrow": "Content",
+			"title": "Templates",
+			"description": "Templates creators publish on the marketplace and the categories that group them.",
+			"tabs": {
+				"templates": "Templates",
+				"categories": "Categories"
+			},
+			"noTemplatePermission": "You don't have permission to view marketplace templates.",
+			"noCategoryPermission": "You don't have permission to view template categories.",
+			"loadingCategories": "Loading categories…",
+			"categoriesLoadError": "Unable to load categories"
+		},
+		"overview": {
+			"listings": "Listings",
+			"draftCount": "{count, number} draft",
+			"published": "Published",
+			"publishedDetail": "Visible on the marketplace",
+			"paid": "Paid",
+			"freeCount": "{count, number} free",
+			"totalSales": "Total sales",
+			"totalSalesDetail": "Paid purchases, all time"
+		},
+		"status": {
+			"PUBLISHED": "Published",
+			"DRAFT": "Draft"
+		},
+		"offer": {
+			"FREE": "Free",
+			"PAID": "Paid"
+		},
+		"table": {
+			"title": "Marketplace templates",
+			"description": "Templates creators listed on the marketplace, with engagement and sales.",
+			"searchPlaceholder": "Search template or creator...",
+			"allStatuses": "All statuses",
+			"filterByPrice": "Filter by price",
+			"allPrices": "All prices",
+			"filterByCategory": "Filter by category",
+			"allCategories": "All categories",
+			"count": "{count, plural, one {# template} other {# templates}}",
+			"template": "Template",
+			"creator": "Creator",
+			"workspace": "Workspace",
+			"categories": "Categories",
+			"status": "Status",
+			"price": "Price",
+			"engagement": "Engagement",
+			"sales": "Sales",
+			"published": "Published",
+			"loading": "Loading templates…",
+			"loadError": "Unable to load templates",
+			"empty": "No templates found.",
+			"likes": "Likes",
+			"reviews": "Reviews",
+			"purchases": "{count, plural, one {# purchase} other {# purchases}}"
+		},
+		"categories": {
+			"cards": {
+				"categories": "Categories",
+				"active": "Active",
+				"inactive": "Inactive"
+			},
+			"title": "Template categories",
+			"description": "Users pick these categories when they publish a template.",
+			"newCategory": "New category",
+			"searchPlaceholder": "Search name or slug...",
+			"allStatuses": "All statuses",
+			"active": "Active",
+			"inactive": "Inactive",
+			"count": "{count, plural, one {# category} other {# categories}}",
+			"category": "Category",
+			"descriptionColumn": "Description",
+			"sortOrder": "Sort order",
+			"status": "Status",
+			"updated": "Updated",
+			"empty": "No categories found.",
+			"edit": "Edit",
+			"activate": "Activate",
+			"deactivate": "Deactivate"
+		},
+		"categoryDialog": {
+			"editTitle": "Edit category",
+			"newTitle": "New category",
+			"description": "Categories group templates on the marketplace.",
+			"name": "Name",
+			"slug": "Slug",
+			"slugPlaceholder": "Leave empty to generate from name",
+			"descriptionLabel": "Description",
+			"sortOrder": "Sort order",
+			"saveError": "Unable to save category",
+			"slugTaken": "This slug is already used",
+			"saveChanges": "Save changes",
+			"create": "Create"
+		},
+		"statusDialog": {
+			"activateTitle": "Activate {name}?",
+			"deactivateTitle": "Deactivate {name}?",
+			"activateDescription": "The category will be shown on the marketplace again.",
+			"deactivateDescription": "The category will be hidden from the marketplace. Templates keep their category.",
+			"error": "Unable to change status",
+			"activate": "Activate",
+			"deactivate": "Deactivate"
+		}
+	},
+	"billing": {
+		"pages": {
+			"billingDescription": "Monitor billing revenue, workspace subscriptions, payment orders, plan prices and provider webhook events.",
+			"marketplaceDescription": "Monitor template sales, reconcile purchases that need review and manage the marketplace commission rate.",
+			"requestsDescription": "Review requests from workspaces that need more than their plan allows.",
+			"refresh": "Refresh data",
+			"refreshing": "Refreshing...",
+			"overviewFailed": "Unable to load billing overview",
+			"tabs": {
+				"subscriptions": "Subscriptions",
+				"plans": "Plans & prices",
+				"paymentOrders": "Payment orders",
+				"webhookEvents": "Webhook events",
+				"sales": "Sales",
+				"reconcile": "To reconcile",
+				"commission": "Commission rate"
+			}
+		},
+		"status": {
+			"ACTIVE": "ACTIVE",
+			"PAID": "PAID",
+			"SUCCESS": "SUCCESS",
+			"PROCESSED": "PROCESSED",
+			"PENDING": "PENDING",
+			"PAST_DUE": "PAST DUE",
+			"EXPIRED": "EXPIRED",
+			"FAILED": "FAILED",
+			"CANCELED": "CANCELED",
+			"IGNORED": "IGNORED"
+		},
+		"statusFilter": {
+			"PENDING": "Pending",
+			"PAID": "Paid",
+			"FAILED": "Failed",
+			"EXPIRED": "Expired",
+			"CANCELED": "Canceled",
+			"PROCESSED": "Processed",
+			"IGNORED": "Ignored",
+			"ACTIVE": "Active",
+			"PAST_DUE": "Past due"
+		},
+		"intervalCode": {
+			"MONTHLY": "MONTHLY",
+			"YEARLY": "YEARLY"
+		},
+		"filters": {
+			"status": "Status",
+			"provider": "Provider",
+			"allStatuses": "All statuses",
+			"allProviders": "All providers",
+			"reset": "Reset filters"
+		},
+		"columns": {
+			"provider": "Provider",
+			"workspacePlan": "Workspace & plan",
+			"workspace": "Workspace",
+			"plan": "Plan",
+			"amount": "Amount",
+			"status": "Status",
+			"order": "Order",
+			"template": "Template",
+			"buyer": "Buyer",
+			"updated": "Updated",
+			"actions": "Actions"
+		},
+		"overview": {
+			"revenue": "Paid revenue this month",
+			"revenueHint": "Revenue from paid payment orders",
+			"subscriptions": "Active subscriptions",
+			"subscriptionsHint": "Currently active workspace plans",
+			"pending": "Pending payments",
+			"pendingHint": "Pending orders that have not expired",
+			"failed": "Failed or expired",
+			"failedHint": "Payment and webhook health",
+			"failedWebhooks": "{count, plural, one {# failed webhook event} other {# failed webhook events}}"
+		},
+		"revenueTrend": {
+			"title": "Revenue per day",
+			"description": "Paid VND payment orders by payment day (left axis); paid and failed or expired orders (right axis). Days are UTC.",
+			"paidRevenue": "Paid revenue",
+			"paidOrders": "Paid orders",
+			"failedOrders": "Failed or expired orders",
+			"summary": "{revenue} from {paid, plural, one {# paid order} other {# paid orders}} · {failed, number} failed or expired in the last {days, plural, one {# day} other {# days}}"
+		},
+		"subscriptions": {
+			"title": "Subscription overview",
+			"description": "Workspace plans, billing periods and latest payment state.",
+			"searchPlaceholder": "Search workspace, plan or order code...",
+			"columns": {
+				"currentPeriod": "Current period",
+				"latestPayment": "Latest payment"
+			},
+			"loading": "Loading subscriptions…",
+			"loadFailed": "Unable to load subscriptions",
+			"empty": "No subscriptions found.",
+			"noPrice": "No price"
+		},
+		"plans": {
+			"title": "Plans & prices",
+			"description": "Review plan visibility, feature limits, and the monthly and yearly prices used for every payment method.",
+			"searchPlaceholder": "Search plan name, code or ID...",
+			"filters": {
+				"interval": "Interval",
+				"allIntervals": "All intervals",
+				"activity": "Activity",
+				"allActivity": "All activity",
+				"visibility": "Visibility",
+				"allVisibility": "All visibility",
+				"reset": "Reset filters"
+			},
+			"interval": {
+				"MONTHLY": "Monthly",
+				"YEARLY": "Yearly"
+			},
+			"active": "Active",
+			"inactive": "Inactive",
+			"public": "Public",
+			"private": "Private",
+			"columns": {
+				"plan": "Plan",
+				"availability": "Availability",
+				"monthlyPrice": "Monthly price",
+				"yearlyPrice": "Yearly price",
+				"updated": "Updated",
+				"actions": "Actions"
+			},
+			"loading": "Loading plans…",
+			"loadFailed": "Unable to load billing plans",
+			"empty": "No plans found.",
+			"noDescription": "No description",
+			"activePrices": "{count, plural, one {# active price} other {# active prices}}",
+			"manage": "Manage",
+			"noPrice": {
+				"MONTHLY": "No monthly price",
+				"YEARLY": "No yearly price"
+			},
+			"discountOff": "{discount, number}% off"
+		},
+		"manage": {
+			"title": "Manage billing plan",
+			"description": "Review and update plan information, availability and feature limits.",
+			"code": "Plan code",
+			"codeLocked": "Plan code cannot be changed.",
+			"name": "Plan name",
+			"descriptionLabel": "Description",
+			"descriptionPlaceholder": "Describe this billing plan...",
+			"activeTitle": "Active plan",
+			"activeHint": "Allows this plan to be used by the billing system.",
+			"publicTitle": "Public plan",
+			"publicHint": "Displays this plan to workspace users.",
+			"featuresTitle": "Plan features",
+			"featuresHint": "Configure the limits and capabilities included in this plan.",
+			"notConfigured": "Not configured",
+			"noFeatureDescription": "No feature description",
+			"enabled": "Enabled",
+			"disabled": "Disabled",
+			"save": "Save changes",
+			"saveFailed": "Unable to update billing plan",
+			"loading": "Loading plan details…",
+			"loadFailed": "Unable to load billing plan",
+			"errors": {
+				"nameRequired": "Plan name is required.",
+				"nameTooLong": "Plan name cannot exceed 150 characters.",
+				"descriptionTooLong": "Plan description cannot exceed 2000 characters.",
+				"featureNotNumber": "{feature} must be a non-negative whole number.",
+				"featureEmpty": "{feature} cannot be empty.",
+				"featureTooLong": "{feature} cannot exceed 1000 characters."
+			}
+		},
+		"pricing": {
+			"title": "Prices",
+			"description": "These prices apply to every payment method. The yearly price is 12 months minus the discount, rounded to the nearest {step, number} ₫. Old prices are kept for billing history.",
+			"monthlyPrice": "Monthly price (₫)",
+			"yearlyDiscount": "12-month discount (%)",
+			"yearlyPrice": "Yearly price:",
+			"update": "Update prices",
+			"updateFailed": "Unable to update prices",
+			"errors": {
+				"amount": "Monthly price must be from {min, number} to {max, number} ₫, in steps of {step, number} ₫.",
+				"discount": "Discount must be from 0% to 90%, with up to 2 decimal places.",
+				"unchanged": "Change the price or discount before saving."
+			},
+			"locked": {
+				"FREE_PLAN": "The Free plan has no price to edit.",
+				"SERVER_OUTDATED": "You can edit prices after the server is updated.",
+				"PRICES_INCOMPLETE": "To edit prices, this plan needs exactly one monthly and one yearly price in VND."
+			}
+		},
+		"orders": {
+			"title": "Payment orders",
+			"description": "Review Stripe payment attempts, amounts and effective processing status.",
+			"searchPlaceholder": "Search order code, workspace, plan or ID...",
+			"columns": {
+				"order": "Order",
+				"timeline": "Timeline"
+			},
+			"loading": "Loading payment orders…",
+			"loadFailed": "Unable to load payment orders",
+			"empty": "No payment orders found.",
+			"planPrice": "Plan price: {price}",
+			"created": "Created:",
+			"paid": "Paid:",
+			"expired": "Expired:",
+			"expires": "Expires:"
+		},
+		"webhooks": {
+			"title": "Webhook events",
+			"description": "Review Stripe webhook processing, matching and delivery results.",
+			"searchPlaceholder": "Search event ID, order code, workspace or plan...",
+			"filters": {
+				"eventType": "Event type",
+				"allEventTypes": "All event types"
+			},
+			"eventTypes": {
+				"checkoutCompleted": "Stripe checkout completed",
+				"checkoutExpired": "Stripe checkout expired"
+			},
+			"columns": {
+				"event": "Event",
+				"processing": "Processing",
+				"paymentOrder": "Payment order",
+				"timestamps": "Timestamps"
+			},
+			"loading": "Loading webhook events…",
+			"loadFailed": "Unable to load webhook events",
+			"empty": "No webhook events found.",
+			"unlinked": "Unlinked",
+			"noMatchingOrder": "No matching payment order",
+			"received": "Received:",
+			"processed": "Processed:"
+		},
+		"limitRequests": {
+			"title": "Limit requests",
+			"description": "Workspaces on the highest plan asking for more members, teamspaces or storage. An approved amount applies only while the workspace keeps the plan it had when approved.",
+			"status": {
+				"PENDING": "Pending",
+				"APPROVED": "Approved",
+				"REJECTED": "Rejected",
+				"REVOKED": "Revoked"
+			},
+			"empty": {
+				"PENDING": "No requests waiting for review.",
+				"APPROVED": "No approved requests.",
+				"REJECTED": "No rejected requests.",
+				"REVOKED": "No revoked limits."
+			},
+			"limits": {
+				"MAX_MEMBERS": "Members",
+				"MAX_TEAMSPACES": "Teamspaces",
+				"MAX_STORAGE_MB": "Storage (MB)",
+				"MAX_FILE_SIZE_MB": "File size (MB)"
+			},
+			"units": {
+				"MAX_MEMBERS": "members",
+				"MAX_TEAMSPACES": "teamspaces",
+				"MAX_STORAGE_MB": "MB of storage",
+				"MAX_FILE_SIZE_MB": "MB per file"
+			},
+			"amounts": {
+				"MAX_MEMBERS": "{amount, plural, one {# member} other {# members}}",
+				"MAX_TEAMSPACES": "{amount, plural, one {# teamspace} other {# teamspaces}}",
+				"MAX_STORAGE_MB": "{amount, number} MB of storage",
+				"MAX_FILE_SIZE_MB": "{amount, number} MB per file"
+			},
+			"columns": {
+				"workspace": "Workspace",
+				"limit": "Limit",
+				"requested": "Requested",
+				"reason": "Reason",
+				"requestedBy": "Requested by",
+				"created": "Created",
+				"actions": "Actions"
+			},
+			"actions": {
+				"approve": "Approve",
+				"reject": "Reject",
+				"revoke": "Revoke"
+			},
+			"loading": "Loading requests…",
+			"loadFailed": "Unable to load requests",
+			"deletedWorkspace": "Deleted workspace",
+			"deletedUser": "Deleted user",
+			"granted": "Granted {amount, number}",
+			"reviewedAt": "Reviewed {date}",
+			"revokedAt": "Revoked {date}",
+			"approve": {
+				"title": "Approve higher limit",
+				"description": "{workspace} asked for {amount}. The granted amount replaces the plan limit while the workspace stays on its current plan.",
+				"asRequested": "Grant as requested ({amount, number})",
+				"differentAmount": "Grant a different amount",
+				"grantedAmount": "Granted amount",
+				"mustBeHigher": "Must be higher than the current plan limit.",
+				"failed": "Unable to approve this request"
+			},
+			"reason": {
+				"label": "Reason",
+				"other": "Other",
+				"yours": "Your reason",
+				"length": "{length, number} / {max, number} characters, at least {min, number}."
+			},
+			"reject": {
+				"title": "Reject request",
+				"description": "{workspace} keeps its plan limit. The reason is sent to the person who asked.",
+				"failed": "Unable to reject this request"
+			},
+			"revoke": {
+				"title": "Revoke higher limit",
+				"description": "{workspace} goes back to its plan limit for {unit}, and every approved amount for this limit is revoked. Existing data stays; they can't add more until they are under the plan limit. The reason is sent to the person who asked.",
+				"failed": "Unable to revoke this limit"
+			},
+			"pendingCount": "{count, plural, one {# pending request} other {# pending requests}}"
+		},
+		"salesOverview": {
+			"commission": "Commission revenue this month",
+			"sales": "Template sales this month",
+			"earnings": "Creator earnings this month",
+			"orders": "Paid template orders this month",
+			"allTime": "{value} all time",
+			"salesAllTime": "{value} all time · paid by buyers",
+			"earningsAllTime": "{value} all time · owed to creators",
+			"ordersHint": "Paid marketplace purchases",
+			"loadFailed": "Unable to load marketplace sales"
+		},
+		"salesTrend": {
+			"title": "Template sales per day",
+			"description": "Paid template purchases by payment day and the commission the platform kept. Days are UTC.",
+			"sales": "Template sales",
+			"commission": "Platform commission",
+			"summary": "{sales} from {orders, plural, one {# paid order} other {# paid orders}} · {commission} commission in the last {days, plural, one {# day} other {# days}}"
+		},
+		"sales": {
+			"title": "Template sales",
+			"description": "Paid marketplace orders with the commission rate each one was created with.",
+			"searchPlaceholder": "Order code, template, buyer or creator",
+			"columns": {
+				"paidAt": "Paid at",
+				"creator": "Creator",
+				"commission": "Commission",
+				"creatorEarnings": "Creator earnings"
+			},
+			"loading": "Loading template sales…",
+			"loadFailed": "Unable to load template sales",
+			"empty": "No paid template orders found."
+		},
+		"reconcile": {
+			"title": "Purchases to reconcile",
+			"description": "Payments the webhook could not settle automatically, such as a mismatched amount, an expired order or a buyer who already owns the template. Check the payment at the provider first.",
+			"searchPlaceholder": "Search order code, template or buyer...",
+			"filter": {
+				"RECONCILIATION_REQUIRED": "Awaiting reconciliation",
+				"REFUNDED": "Marked refunded"
+			},
+			"empty": {
+				"RECONCILIATION_REQUIRED": "Nothing to reconcile.",
+				"REFUNDED": "No refunded purchases."
+			},
+			"loading": "Loading purchases…",
+			"loadFailed": "Unable to load purchases",
+			"refunded": "Refunded",
+			"needsReview": "Needs review",
+			"unknownProvider": "Unknown provider",
+			"alreadyOwns": "Already owns this template",
+			"grantDisabled": "The buyer already paid for this template, so this payment can only be refunded.",
+			"actions": {
+				"grant": "Grant access",
+				"refund": "Mark refunded"
+			},
+			"resolve": {
+				"grantTitle": "Grant access to this template?",
+				"refundTitle": "Mark as refunded?",
+				"grantDescription": "The payment of {amount} for order {order} is treated as valid. {buyer} gets paid access to \"{template}\". This cannot be undone.",
+				"refundDescription": "{buyer} gets no access to \"{template}\". Refund {amount} at {provider} yourself; this only records it. This cannot be undone.",
+				"anyProvider": "the payment provider",
+				"failed": "Unable to resolve this purchase"
+			}
+		},
+		"commission": {
+			"rate": "{rate, number}%",
+			"title": "Marketplace commission",
+			"description": "Share of each paid template purchase kept by the platform. A new rate applies to purchases created after the change; existing purchases keep the rate they were created with.",
+			"current": "Current rate",
+			"loadFailed": "Unable to load commission rate",
+			"neverChanged": "Platform default · never changed",
+			"newRate": "New rate (%)",
+			"placeholder": "e.g. 7.5",
+			"update": "Update",
+			"invalid": "Enter a number from 0 to 100 with at most two decimals.",
+			"historyTitle": "Rate history",
+			"historyDescription": "The {count, number} most recent changes.",
+			"columns": {
+				"rate": "Rate",
+				"changedBy": "Changed by",
+				"changedAt": "Changed at"
+			},
+			"historyLoading": "Loading history…",
+			"historyEmpty": "No changes yet.",
+			"confirmTitle": "Change commission rate?",
+			"confirmDescription": "{from} → {to}. Purchases created from now on use the new rate. Purchases already created are not changed.",
+			"confirm": "Confirm",
+			"updateFailed": "Unable to update commission rate"
+		}
+	},
+	"jobs": {
+		"description": "How many jobs wait, run or failed in each BullMQ queue. Failed jobs can be retried one at a time; nothing can be removed from here.",
+		"checked": "Checked {time}",
+		"refresh": "Refresh",
+		"loadFailed": "Unable to load job queues",
+		"noPermission": "You don't have permission to view background jobs.",
+		"summary": {
+			"waiting": "Waiting",
+			"waitingHint": "Jobs ready to run",
+			"running": "Running",
+			"runningHint": "Jobs being processed now",
+			"scheduled": "Scheduled",
+			"scheduledHint": "Retries and timed jobs",
+			"failed": "Failed (kept)",
+			"failedHint": "Failures still stored in Redis"
+		},
+		"queueNames": {
+			"billing-subscription-expiry": {
+				"label": "Subscription expiry",
+				"description": "Reminds owners and downgrades expired plans"
+			},
+			"google-calendar-sync": {
+				"label": "Google Calendar sync",
+				"description": "Syncs connected Google calendars"
+			},
+			"slack-delivery": {
+				"label": "Slack notifications",
+				"description": "Sends notifications to Slack"
+			},
+			"slack-unfurl": {
+				"label": "Slack link previews",
+				"description": "Shows page previews for links posted in Slack"
+			},
+			"template-thumbnail": {
+				"label": "Template thumbnails",
+				"description": "Renders preview images for templates"
+			}
+		},
+		"queues": {
+			"title": "Queues",
+			"description": "Jobs currently stored in each BullMQ queue. *Completed only counts the jobs still kept: each queue deletes finished jobs on its own schedule, so it is not the total number of jobs that ran.",
+			"columns": {
+				"queue": "Queue",
+				"state": "State",
+				"waiting": "Waiting",
+				"active": "Running",
+				"delayed": "Scheduled",
+				"failed": "Failed",
+				"completed": "Completed*"
+			},
+			"paused": "Paused",
+			"active": "Active",
+			"repeats": "Repeats"
+		},
+		"failures": {
+			"title": "Failed jobs",
+			"description": "Failed jobs still kept by the queue, newest first. Only the error message is shown; job data is never sent to the admin app.",
+			"queue": "Queue",
+			"queueOption": "{queue} ({count, number})",
+			"loadFailed": "Unable to load failed jobs",
+			"loading": "Loading failed jobs…",
+			"empty": "No failed jobs are stored in this queue.",
+			"columns": {
+				"failedAt": "Failed at",
+				"job": "Job",
+				"tries": "Tries",
+				"error": "Error"
+			},
+			"noError": "No error message",
+			"retry": "Retry"
+		},
+		"retry": {
+			"title": "Retry this job?",
+			"description": "{job} (#{id}) goes back to the waiting list of {queue} and runs again with the same data. If it already did part of its work, that part may run twice.",
+			"failed": "Unable to retry the job",
+			"retrying": "Retrying…",
+			"confirm": "Retry job"
+		}
+	},
+	"notifications": {
+		"description": "How many in-app notifications users received, how many they read and whether Slack delivery worked. Notification content is never shown.",
+		"noPermission": "You don't have permission to view notification statistics.",
+		"loadFailed": "Unable to load notification statistics",
+		"period": "Period",
+		"lastDays": "Last {days, number} days",
+		"since": "Since {date} (UTC)",
+		"overview": {
+			"sent": "Notifications sent",
+			"archived": "{count, number} archived by receivers",
+			"readRate": "Read rate",
+			"readUnread": "{read, number} read · {unread, number} unread",
+			"receivers": "Receivers",
+			"receiversHint": "Users who got at least one notification",
+			"slackFailures": "Slack delivery failures",
+			"slackTotal": "{count, number} Slack deliveries"
+		},
+		"daily": {
+			"title": "Notifications per day",
+			"description": "Each bar is one day (UTC): how many in-app notifications were sent and how many of them have been read. Hover a bar for the exact numbers.",
+			"read": "Read",
+			"unread": "Unread",
+			"empty": "No notifications in this period.",
+			"summary": "{total, plural, one {# notification} other {# notifications}} on {activeDays, number} of {days, plural, one {# day} other {# days}}, {read, number} read.",
+			"chartLabel": "Notifications per day: {total} sent, {read} read",
+			"tooltipTotal": "{count, plural, one {# notification} other {# notifications}}",
+			"tooltipRead": "{count, number} read",
+			"tooltipUnread": "{count, number} unread"
+		},
+		"breakdowns": {
+			"readOfType": "{count, number} read · {type}",
+			"deletedWorkspace": "Deleted workspace",
+			"noWorkspace": "No workspace",
+			"unknownError": "Unknown error",
+			"tries": "{count, plural, one {# try} other {# tries}}",
+			"emptyPeriod": "No notifications in this period.",
+			"byType": {
+				"title": "By type",
+				"description": "Notifications per event type."
+			},
+			"bySender": {
+				"title": "By sender",
+				"description": "Whether a user action or the system triggered it."
+			},
+			"topWorkspaces": {
+				"title": "Top workspaces",
+				"description": "The 5 workspaces with the most notifications."
+			},
+			"slack": {
+				"title": "Slack deliveries",
+				"description": "Notifications forwarded to Slack.",
+				"empty": "No Slack deliveries in this period."
+			},
+			"slackFailures": {
+				"title": "Recent Slack failures",
+				"description": "The last 10 failed Slack deliveries. Message content is never shown.",
+				"empty": "No Slack failures in this period."
+			},
+			"email": {
+				"title": "Email",
+				"description": "Emails sent for invites, password resets and similar events.",
+				"empty": "Not tracked: emails are sent directly and no delivery log is kept."
+			}
+		},
+		"types": {
+			"system": {
+				"announcement": "System announcement",
+				"maintenance": "System maintenance"
+			},
+			"account": {
+				"security": "Account security",
+				"password_changed": "Password changed",
+				"email_verified": "Email verified"
+			},
+			"workspace": {
+				"invite": "Workspace invite",
+				"invite_accepted": "Workspace invite accepted",
+				"member_joined": "Member joined workspace",
+				"member_removed": "Member removed from workspace",
+				"limit_request_approved": "Limit request approved",
+				"limit_request_rejected": "Limit request rejected",
+				"limit_grant_revoked": "Approved limit revoked"
+			},
+			"teamspace": {
+				"invitation_received": "Teamspace invitation",
+				"ownership_transferred": "Teamspace ownership transferred"
+			},
+			"page": {
+				"access": {
+					"requested": "Page access requested",
+					"approved": "Page access approved",
+					"rejected": "Page access rejected"
+				},
+				"edit": {
+					"requested": "Page edit requested",
+					"approved": "Page edit approved",
+					"rejected": "Page edit rejected"
+				},
+				"mentioned": "Mentioned in a page"
+			},
+			"comment": {
+				"mentioned": "Mentioned in a comment",
+				"replied": "Reply to a comment"
+			}
+		},
+		"senders": {
+			"USER": "Sent by a user",
+			"SYSTEM": "Sent by the system"
+		},
+		"slackStatuses": {
+			"SENT": "Delivered",
+			"FAILED": "Failed"
+		}
+	},
+	"ai": {
+		"description": "How often AI features ran, how many tokens they used and why they failed. Prompt and answer content is never shown.",
+		"noPermission": "You don't have permission to view AI statistics.",
+		"loadFailed": "Unable to load AI statistics",
+		"period": "Period",
+		"lastDays": "Last {days, number} days",
+		"since": "Since {date} (UTC)",
+		"overview": {
+			"requests": "AI requests",
+			"processing": "{count, number} still processing",
+			"requestsHint": "Generations started in this period",
+			"successRate": "Success rate",
+			"succeededOf": "{succeeded} of {finished, number} finished",
+			"tokens": "Tokens used",
+			"tokenSplit": "{prompt, number} prompt · {completion, number} completion",
+			"failed": "Failed requests",
+			"mostCommon": "Most common: {code}",
+			"noErrors": "No errors"
+		},
+		"daily": {
+			"title": "AI requests per day",
+			"description": "Each bar is one day (UTC): how many AI requests were started and how many of them failed. Hover a bar for the exact numbers.",
+			"succeeded": "Succeeded",
+			"failed": "Failed",
+			"empty": "No AI requests in this period.",
+			"summary": "{total, plural, one {# request} other {# requests}} on {activeDays, number} of {days, plural, one {# day} other {# days}}, {failed, number} failed.",
+			"chartLabel": "AI requests per day: {total} requests, {failed} failed",
+			"tooltipTotal": "{count, plural, one {# request} other {# requests}}",
+			"tooltipSucceeded": "{count, number} succeeded",
+			"tooltipFailed": "{count, number} failed"
+		},
+		"breakdowns": {
+			"failedCount": "{count, number} failed",
+			"noFailures": "No failures",
+			"tokens": "{count, plural, one {# token} other {# tokens}}",
+			"providerCalls": "{provider} · {count, plural, one {# call} other {# calls}}",
+			"deletedWorkspace": "Deleted workspace",
+			"noWorkspace": "No workspace",
+			"unknownCurrency": "Unknown currency",
+			"byFeature": {
+				"title": "By feature",
+				"description": "Requests per AI feature.",
+				"empty": "No requests in this period."
+			},
+			"byModel": {
+				"title": "By model",
+				"description": "Tokens recorded per model.",
+				"empty": "No token usage recorded."
+			},
+			"topWorkspaces": {
+				"title": "Top workspaces",
+				"description": "The 5 workspaces with the most requests.",
+				"empty": "No workspace used AI in this period."
+			},
+			"topErrors": {
+				"title": "Top errors",
+				"description": "Error codes of failed requests.",
+				"empty": "No errors in this period."
+			},
+			"ask": {
+				"title": "Ask AI outcomes",
+				"description": "How Ask AI requests were handled.",
+				"empty": "No Ask AI requests in this period."
+			},
+			"cost": {
+				"title": "Estimated cost",
+				"description": "Summed from the cost the provider reported.",
+				"empty": "Not tracked: the current models do not report a cost."
+			}
+		},
+		"generations": {
+			"title": "AI requests",
+			"description": "One row per generation. Prompts and AI answers are never shown here.",
+			"filterByFeature": "Filter by feature",
+			"allStatuses": "All statuses",
+			"allFeatures": "All features",
+			"count": "{count, plural, one {# request} other {# requests}}",
+			"columns": {
+				"time": "Time",
+				"feature": "Feature",
+				"status": "Status",
+				"workspace": "Workspace",
+				"user": "User",
+				"model": "Model",
+				"tokens": "Tokens"
+			},
+			"loading": "Loading AI requests…",
+			"loadFailed": "Unable to load AI requests",
+			"empty": "No AI requests in this period.",
+			"deletedWorkspace": "Deleted workspace",
+			"unknownUser": "Unknown user"
+		},
+		"capabilities": {
+			"GENERATE_PAGE_COMPOSITION": "Generate page",
+			"GENERATE_PAGE_MODIFICATION_PLAN": "Edit page",
+			"writing": {
+				"improve": "Improve writing"
+			}
+		},
+		"statuses": {
+			"PROCESSING": "Processing",
+			"COMPLETED": "Completed",
+			"APPLIED": "Applied",
+			"DISCARDED": "Discarded",
+			"FAILED": "Failed"
+		},
+		"askStatuses": {
+			"GENERATION_CREATED": "Draft created",
+			"NEEDS_CLARIFICATION": "Needed clarification",
+			"ERROR": "Error"
+		}
+	}
+}

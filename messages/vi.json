@@ -1,0 +1,1506 @@
+{
+	"common": {
+		"close": "Đóng",
+		"tryAgain": "Thử lại",
+		"cancel": "Huỷ",
+		"search": "Tìm",
+		"clearFilters": "Xoá bộ lọc",
+		"updating": "Đang cập nhật…",
+		"saving": "Đang lưu…",
+		"loading": "Đang tải…",
+		"filterByStatus": "Lọc theo trạng thái",
+		"filterByRole": "Lọc theo vai trò",
+		"actionsFor": "Thao tác cho {name}",
+		"changeRole": "Đổi vai trò",
+		"platform": "Nền tảng",
+		"accountStatus": {
+			"active": "Hoạt động",
+			"locked": "Đã khoá"
+		}
+	},
+	"localeSwitcher": {
+		"label": "Ngôn ngữ"
+	},
+	"errors": {
+		"api": {
+			"AUTH_INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng",
+			"USER_INACTIVE": "Tài khoản đã bị vô hiệu hoá",
+			"NETWORK_ERROR": "Không kết nối được máy chủ",
+			"UNKNOWN_ERROR": "Đã xảy ra lỗi không mong muốn",
+			"INVALID_RESPONSE": "Máy chủ trả về dữ liệu không hợp lệ"
+		},
+		"fallback": "Đã có lỗi. Vui lòng thử lại."
+	},
+	"layout": {
+		"tagline": "Trung tâm quản trị nền tảng",
+		"navigationLabel": "Điều hướng quản trị",
+		"openNavigation": "Mở menu điều hướng",
+		"administrator": "Quản trị viên",
+		"adminAccount": "Tài khoản quản trị",
+		"adminFallbackName": "Admin",
+		"signOut": "Đăng xuất",
+		"signingOut": "Đang đăng xuất..."
+	},
+	"navigation": {
+		"groups": {
+			"overview": "Tổng quan",
+			"platform": "Nền tảng",
+			"content": "Nội dung",
+			"operations": "SaaS & vận hành",
+			"trust": "Bảo mật & hệ thống"
+		},
+		"items": {
+			"dashboard": "Bảng điều khiển",
+			"users": "Người dùng",
+			"workspaces": "Workspace",
+			"publishedSites": "Trang đã xuất bản",
+			"templates": "Mẫu",
+			"billing": "Gói & thanh toán",
+			"requests": "Yêu cầu",
+			"marketplace": "Marketplace",
+			"ai": "Vận hành AI",
+			"notifications": "Thông báo",
+			"jobs": "Tác vụ nền",
+			"security": "Nhật ký & bảo mật",
+			"accessControl": "Phân quyền"
+		}
+	},
+	"access": {
+		"verifying": "Đang kiểm tra quyền quản trị...",
+		"loadingWorkspace": "Đang tải trang quản trị...",
+		"deniedTitle": "Không có quyền truy cập",
+		"deniedDescription": "Tài khoản của bạn không có quyền vào khu vực quản trị.",
+		"failedTitle": "Không kiểm tra được quyền",
+		"failedDescription": "Máy chủ chưa kiểm tra được quyền quản trị của bạn. Vui lòng thử lại."
+	},
+	"login": {
+		"badge": "Chỉ dành cho quản trị viên",
+		"title": "Đăng nhập Taskmanly",
+		"subtitle": "Dùng tài khoản tổ chức đã được cấp quyền để vào trang quản trị.",
+		"cardTitle": "Đăng nhập quản trị",
+		"email": "Email công việc",
+		"emailPlaceholder": "ten@congty.com",
+		"password": "Mật khẩu",
+		"passwordPlaceholder": "Nhập mật khẩu",
+		"submit": "Tiếp tục",
+		"submitting": "Đang đăng nhập...",
+		"failed": "Không đăng nhập được. Vui lòng thử lại.",
+		"sessionTitle": "Phiên quản trị được bảo vệ",
+		"auditNotice": "Các lần đăng nhập và thao tác quản trị được ghi vào nhật ký kiểm tra."
+	},
+	"pagination": {
+		"label": "Phân trang",
+		"summary": "Hiển thị {first, number}–{last, number} trên {total, plural, other {# bản ghi}}",
+		"previous": "Trước",
+		"next": "Sau",
+		"page": "Trang {page, number}"
+	},
+	"trendChart": {
+		"period": "Khoảng thời gian",
+		"lastDays": "{days, plural, other {# ngày gần nhất}}",
+		"chartLabel": "{title}, {days, plural, other {# ngày gần nhất}} (UTC)",
+		"utcDay": "{day} (UTC)",
+		"loadFailed": "Không tải được biểu đồ"
+	},
+	"dashboard": {
+		"title": "Bảng điều khiển",
+		"descriptionLoading": "Đang tải số liệu mới nhất của nền tảng Taskmanly.",
+		"descriptionError": "Tổng quan nền tảng Taskmanly.",
+		"description": "Tổng quan người dùng, workspace, nội dung và dung lượng trên nền tảng Taskmanly.",
+		"loadingMetrics": "Đang tải số liệu bảng điều khiển",
+		"loadErrorTitle": "Không tải được bảng điều khiển",
+		"loadError": "Không tải được dữ liệu bảng điều khiển.",
+		"updated": "Cập nhật lúc {time}",
+		"updatedUnknown": "Chưa rõ lúc cập nhật",
+		"refresh": "Làm mới",
+		"refreshing": "Đang làm mới...",
+		"keyMetrics": "Chỉ số chính",
+		"stats": {
+			"totalUsers": "Tổng người dùng",
+			"activeRate": "{rate} tài khoản đang hoạt động",
+			"workspaces": "Workspace",
+			"teamspacesInside": "{count, plural, other {# teamspace bên trong}}",
+			"pages": "Trang",
+			"pagesPerWorkspace": "~{value} trang mỗi workspace",
+			"storageUsed": "Dung lượng đã dùng",
+			"filesUploaded": "{count, plural, other {# file đã tải lên}}"
+		},
+		"accounts": {
+			"title": "Tài khoản người dùng",
+			"description": "Trạng thái truy cập của các tài khoản đã đăng ký.",
+			"totalLabel": "tài khoản",
+			"active": "Hoạt động",
+			"inactive": "Không hoạt động"
+		},
+		"workspaces": {
+			"title": "Workspace",
+			"description": "Workspace đang hoạt động và đã lưu trữ.",
+			"totalLabel": "workspace",
+			"active": "Hoạt động",
+			"archived": "Đã lưu trữ",
+			"teamspaces": "Teamspace"
+		},
+		"segmentShare": "{label}: {percent}",
+		"content": {
+			"title": "Nội dung và dung lượng",
+			"description": "Những gì người dùng đã tạo và tải lên.",
+			"pages": "Trang",
+			"pagesHint": "Đã tạo trên toàn nền tảng",
+			"attachments": "Tệp đính kèm",
+			"attachmentsHint": "File đã tải lên",
+			"storage": "Dung lượng",
+			"storageHint": "Trung bình {size} mỗi file"
+		},
+		"trend": {
+			"title": "Tăng trưởng nền tảng",
+			"description": "Người dùng và workspace mới (trục trái), trang mới (trục phải) theo ngày, giờ UTC. Không tính người dùng và trang đã xoá.",
+			"newUsers": "Người dùng mới",
+			"newWorkspaces": "Workspace mới",
+			"newPages": "Trang mới",
+			"summary": "{users, plural, other {# người dùng mới}} · {workspaces, plural, other {# workspace mới}} · {pages, plural, other {# trang mới}} trong {days, plural, other {# ngày}} gần nhất"
+		}
+	},
+	"users": {
+		"title": "Người dùng",
+		"description": "Tài khoản, vai trò hệ thống và trạng thái trên toàn nền tảng.",
+		"roles": {
+			"USER": "Người dùng",
+			"SYSTEM_ADMIN": "Quản trị hệ thống",
+			"SUPER_ADMIN": "Quản trị cấp cao"
+		},
+		"overview": {
+			"totalUsers": "Tổng người dùng",
+			"active": "Hoạt động",
+			"locked": "Đã khoá",
+			"newIn30Days": "Mới trong 30 ngày",
+			"inLast7Days": "{count, number} trong 7 ngày gần nhất"
+		},
+		"table": {
+			"title": "Tất cả người dùng",
+			"description": "Tài khoản, vai trò hệ thống và trạng thái.",
+			"searchPlaceholder": "Tìm email hoặc tên người dùng...",
+			"allStatuses": "Mọi trạng thái",
+			"allRoles": "Mọi vai trò",
+			"count": "{count, plural, other {# người dùng}}",
+			"user": "Người dùng",
+			"role": "Vai trò",
+			"status": "Trạng thái",
+			"joined": "Ngày tham gia",
+			"loading": "Đang tải người dùng…",
+			"loadError": "Không tải được danh sách người dùng",
+			"empty": "Không tìm thấy người dùng.",
+			"unverified": "Chưa xác minh",
+			"viewDetails": "Xem chi tiết",
+			"lockAccount": "Khoá tài khoản",
+			"unlockAccount": "Mở khoá tài khoản",
+			"resendInvitation": "Gửi lại lời mời"
+		},
+		"detail": {
+			"title": "Chi tiết người dùng",
+			"description": "Thông tin tài khoản từ cơ sở dữ liệu của nền tảng.",
+			"loading": "Đang tải người dùng…",
+			"loadError": "Không tải được người dùng",
+			"role": "Vai trò",
+			"status": "Trạng thái",
+			"email": "Email",
+			"verified": "Đã xác minh",
+			"notVerified": "Chưa xác minh",
+			"joined": "Ngày tham gia",
+			"lastUpdated": "Cập nhật lần cuối",
+			"userId": "ID người dùng",
+			"security": "Bảo mật"
+		},
+		"workspaces": {
+			"title": "Workspace",
+			"showing": "Hiển thị {shown, number} trên {total, number}",
+			"total": "Tổng {total, number}",
+			"loadError": "Không tải được danh sách workspace",
+			"empty": "Chưa là thành viên của workspace nào",
+			"joinedOn": "Tham gia {date}",
+			"lastOpenedOn": "Mở lần cuối {date}",
+			"neverOpened": "Chưa mở lần nào",
+			"guest": "Khách",
+			"owner": "Chủ workspace",
+			"member": "Thành viên",
+			"inTrash": "Trong thùng rác"
+		},
+		"roleDialog": {
+			"title": "Đổi vai trò hệ thống",
+			"current": "{name} đang có vai trò {role}.",
+			"roleLabel": "Vai trò hệ thống",
+			"saveError": "Không cập nhật được vai trò hệ thống",
+			"save": "Lưu vai trò"
+		},
+		"statusDialog": {
+			"lockTitle": "Khoá tài khoản",
+			"unlockTitle": "Mở khoá tài khoản",
+			"lockDescription": "{name} sẽ bị đăng xuất và không đăng nhập được cho tới khi tài khoản được mở khoá.",
+			"unlockDescription": "{name} sẽ đăng nhập lại được.",
+			"saveError": "Không cập nhật được trạng thái tài khoản"
+		},
+		"inviteButton": "Mời quản trị viên",
+		"inviteDialog": {
+			"title": "Mời quản trị viên",
+			"description": "Hệ thống gửi link kích hoạt qua email. Người được mời tự đặt mật khẩu; link hết hạn sau 72 giờ.",
+			"emailLabel": "Email",
+			"roleLabel": "Vai trò hệ thống",
+			"submit": "Gửi lời mời",
+			"sending": "Đang gửi...",
+			"error": "Không gửi được lời mời",
+			"sent": "Đã gửi lời mời tới {email}. Link hết hạn lúc {expiresAt}.",
+			"notSent": "Đã tạo tài khoản cho {email} nhưng chưa gửi được email. Dùng \"Gửi lại lời mời\" trong danh sách người dùng."
+		},
+		"resendDialog": {
+			"title": "Gửi lại lời mời",
+			"description": "Gửi link kích hoạt mới tới {email}. Link cũ sẽ không dùng được nữa.",
+			"submit": "Gửi lại",
+			"sending": "Đang gửi...",
+			"error": "Không gửi lại được lời mời"
+		}
+	},
+	"workspaces": {
+		"title": "Workspace",
+		"description": "Workspace, chủ sở hữu và thành viên trên toàn nền tảng.",
+		"overview": {
+			"active": "Workspace hoạt động",
+			"inTrash": "Trong thùng rác",
+			"teamspaces": "Teamspace",
+			"pages": "Trang"
+		},
+		"table": {
+			"title": "Tất cả workspace",
+			"description": "Workspace, chủ sở hữu và thành viên.",
+			"searchPlaceholder": "Tìm tên, slug hoặc chủ sở hữu...",
+			"statusActive": "Hoạt động",
+			"statusTrashed": "Trong thùng rác",
+			"statusAll": "Tất cả",
+			"count": "{count, plural, other {# workspace}}",
+			"workspace": "Workspace",
+			"owner": "Chủ sở hữu",
+			"members": "Thành viên",
+			"created": "Ngày tạo",
+			"loading": "Đang tải workspace…",
+			"loadError": "Không tải được danh sách workspace",
+			"empty": "Không tìm thấy workspace.",
+			"inTrash": "Trong thùng rác",
+			"view": "Xem workspace"
+		},
+		"detail": {
+			"back": "Tất cả workspace",
+			"loading": "Đang tải workspace…",
+			"notFound": "Không tìm thấy workspace",
+			"loadError": "Không tải được workspace",
+			"wrongLink": "Có thể đường dẫn bị sai.",
+			"tryAgain": "Vui lòng thử lại.",
+			"owner": "Chủ sở hữu {name} ({email})",
+			"noOwner": "Không có chủ sở hữu",
+			"createdBy": "Tạo bởi {id}",
+			"createdOn": "Tạo lúc {date}",
+			"inTrashSince": "Trong thùng rác từ {date}",
+			"inTrashSinceBy": "Trong thùng rác từ {date}, do {name} ({email})",
+			"viewActivity": "Xem hoạt động"
+		},
+		"usage": {
+			"loading": "Đang tải mức dùng…",
+			"loadError": "Không tải được mức dùng",
+			"noPeriod": "Chưa có kỳ thanh toán",
+			"publicPagesAllowed": "Được công khai trang",
+			"publicPagesNotAllowed": "Không được công khai trang",
+			"usedOfLimit": "Mức dùng {label} so với hạn mức của gói",
+			"meters": {
+				"MAX_MEMBERS": "Thành viên",
+				"MAX_TEAMSPACES": "Teamspace",
+				"MAX_STORAGE_MB": "Lưu trữ",
+				"AI_REQUESTS_MONTHLY": "Lượt dùng AI"
+			},
+			"hints": {
+				"MAX_MEMBERS": "Gồm cả lời mời đang chờ",
+				"AI_REQUESTS_MONTHLY": "Kỳ này"
+			}
+		},
+		"tabs": {
+			"members": "Thành viên ({count, number})",
+			"teamspaces": "Teamspace ({count, number})",
+			"pages": "Trang",
+			"loadError": "Không tải được dữ liệu",
+			"memberCount": "{count, plural, other {# thành viên}}",
+			"teamspaceCount": "{count, plural, other {# teamspace}}",
+			"pageCount": "{count, plural, other {# trang}}",
+			"memberSearch": "Tìm email hoặc tên người dùng...",
+			"member": "Thành viên",
+			"role": "Vai trò",
+			"account": "Tài khoản",
+			"joined": "Ngày tham gia",
+			"lastOpened": "Mở lần cuối",
+			"membersEmpty": "Không tìm thấy thành viên.",
+			"owner": "Chủ workspace",
+			"memberRole": "Thành viên",
+			"teamspaceSearch": "Tìm tên teamspace...",
+			"teamspace": "Teamspace",
+			"visibility": "Chế độ hiển thị",
+			"membersColumn": "Thành viên",
+			"pagesColumn": "Trang",
+			"created": "Ngày tạo",
+			"teamspacesEmpty": "Workspace này chưa có teamspace.",
+			"visibilities": {
+				"OPEN": "Mở",
+				"CLOSED": "Đóng",
+				"PRIVATE": "Riêng tư"
+			},
+			"pageSearch": "Tìm tiêu đề trang...",
+			"filterByTeamspace": "Lọc theo teamspace",
+			"allTeamspaces": "Mọi teamspace",
+			"page": "Trang",
+			"updated": "Cập nhật",
+			"pagesEmpty": "Không tìm thấy trang.",
+			"untitled": "Không có tiêu đề",
+			"subPage": "Trang con",
+			"noTeamspace": "Không thuộc teamspace"
+		}
+	},
+	"accessControl": {
+		"eyebrow": "Tin cậy và hệ thống",
+		"title": "Phân quyền",
+		"description": "Tài khoản quản trị và các quyền mà mỗi vai trò hệ thống được cấp.",
+		"tabs": {
+			"admins": "Tài khoản quản trị",
+			"roles": "Vai trò và quyền"
+		},
+		"overview": {
+			"superAdmins": "Quản trị cấp cao",
+			"systemAdmins": "Quản trị hệ thống",
+			"yourPermissions": "Quyền của bạn",
+			"permissionRatio": "{own, number} / {total, number}"
+		},
+		"admins": {
+			"title": "Tài khoản quản trị",
+			"description": "Tài khoản có vai trò quản trị hệ thống.",
+			"superAdmins": "Quản trị cấp cao",
+			"systemAdmins": "Quản trị hệ thống",
+			"admin": "Quản trị viên",
+			"account": "Tài khoản",
+			"created": "Ngày tạo",
+			"loading": "Đang tải quản trị viên…",
+			"loadError": "Không tải được danh sách quản trị viên",
+			"empty": "Không có quản trị viên nào có vai trò này.",
+			"you": "Bạn"
+		},
+		"roles": {
+			"loading": "Đang tải vai trò…",
+			"loadError": "Không tải được vai trò",
+			"yourRole": "Vai trò của bạn",
+			"permissionCount": "{count, plural, other {# quyền}}",
+			"granted": "Bạn có quyền này",
+			"notGranted": "Bạn không có quyền này",
+			"areas": {
+				"access": "Phân quyền",
+				"ai": "AI",
+				"audit": "Nhật ký",
+				"billing": "Thanh toán",
+				"dashboard": "Bảng điều khiển",
+				"jobs": "Tác vụ nền",
+				"notifications": "Thông báo",
+				"sessions": "Phiên đăng nhập",
+				"sites": "Trang công khai",
+				"template-categories": "Danh mục mẫu",
+				"templates": "Mẫu",
+				"users": "Người dùng",
+				"workspaces": "Workspace"
+			}
+		}
+	},
+	"security": {
+		"page": {
+			"eyebrow": "Bảo mật & hệ thống",
+			"title": "Nhật ký & bảo mật",
+			"description": "Người dùng đã làm gì trong workspace, thiết bị nào đang đăng nhập, ai đã thử đăng nhập và admin đã thay đổi gì.",
+			"noPermission": "Bạn không có quyền xem dữ liệu nhật ký và bảo mật.",
+			"tabs": {
+				"activity": "Hoạt động người dùng",
+				"sessions": "Phiên đăng nhập",
+				"signIns": "Lượt đăng nhập",
+				"adminActions": "Thao tác của admin"
+			}
+		},
+		"columns": {
+			"time": "Thời gian",
+			"user": "Người dùng",
+			"role": "Vai trò",
+			"action": "Hành động",
+			"page": "Trang",
+			"workspace": "Workspace",
+			"admin": "Admin",
+			"target": "Đối tượng",
+			"changes": "Thay đổi",
+			"ipAddress": "Địa chỉ IP",
+			"device": "Thiết bị",
+			"lastActive": "Hoạt động gần nhất",
+			"expires": "Hết hạn",
+			"actions": "Thao tác",
+			"account": "Tài khoản",
+			"result": "Kết quả",
+			"method": "Phương thức",
+			"firstSeen": "Lần đầu",
+			"lastSeen": "Lần cuối",
+			"tokens": "Token"
+		},
+		"dateRange": "Khoảng thời gian",
+		"unknown": "Không rõ",
+		"system": "Hệ thống",
+		"deletedUser": "Người dùng đã xoá",
+		"revoke": "Thu hồi",
+		"signOutAll": "Đăng xuất tất cả",
+		"activity": {
+			"title": "Nhật ký hoạt động",
+			"description": "Người dùng đã làm gì trong workspace: trang, cơ sở dữ liệu, bình luận, file, thành viên và teamspace.",
+			"searchPlaceholder": "Tìm người dùng hoặc workspace...",
+			"filterByObject": "Lọc theo đối tượng",
+			"allObjects": "Mọi đối tượng",
+			"workspaceFilter": "Workspace: {name}",
+			"selectedWorkspace": "đã chọn",
+			"count": "{count, plural, other {# hoạt động}}",
+			"loading": "Đang tải hoạt động…",
+			"loadError": "Không tải được hoạt động",
+			"empty": "Không có hoạt động trong khoảng thời gian này.",
+			"untitled": "Không có tiêu đề",
+			"deletedWorkspace": "Workspace đã xoá"
+		},
+		"sessions": {
+			"title": "Phiên đang mở",
+			"description": "Thiết bị đang đăng nhập và còn làm mới được quyền truy cập. Thiết bị và IP lấy từ lần đăng nhập hoặc làm mới gần nhất.",
+			"userDescription": "Thiết bị của người dùng này còn làm mới được quyền truy cập.",
+			"searchPlaceholder": "Tìm email hoặc tên người dùng...",
+			"allRoles": "Mọi vai trò",
+			"count": "{count, plural, other {# phiên}}",
+			"loading": "Đang tải phiên đăng nhập…",
+			"loadError": "Không tải được phiên đăng nhập",
+			"empty": "Không có phiên nào đang mở."
+		},
+		"overview": {
+			"openSessions": "Phiên đang mở",
+			"signedInUsers": "Người dùng đang đăng nhập",
+			"adminSessions": "Phiên của admin"
+		},
+		"revokeDialog": {
+			"sessionTitle": "Thu hồi phiên này?",
+			"userTitle": "Đăng xuất mọi phiên?",
+			"sessionDescription": "{name} sẽ không làm mới được quyền truy cập trên thiết bị này.",
+			"userDescription": "Mọi phiên đang mở của {name} sẽ bị thu hồi.",
+			"tokenNote": "Trang đang mở vẫn dùng được đến khi access token hết hạn, nên sẽ bị đăng xuất trong vòng 15 phút.",
+			"error": "Không thu hồi được phiên",
+			"revoking": "Đang thu hồi…",
+			"revokeSession": "Thu hồi phiên"
+		},
+		"signIns": {
+			"title": "Lượt đăng nhập",
+			"userTitle": "Nhật ký đăng nhập",
+			"description": "Lượt đăng nhập bằng mật khẩu và Google, thành công hay không.",
+			"descriptionSince": "Lượt đăng nhập bằng mật khẩu và Google, thành công hay không, từ {date}.",
+			"userNote": "Có cả các lượt dùng email này trước khi khớp với một tài khoản.",
+			"allNote": "Lượt đăng nhập bằng email chưa có tài khoản chỉ hiện ở đây.",
+			"searchPlaceholder": "Tìm email hoặc IP...",
+			"filterByResult": "Lọc theo kết quả",
+			"allResults": "Mọi kết quả",
+			"succeeded": "Thành công",
+			"failed": "Thất bại",
+			"count": "{count, plural, other {# lượt}}",
+			"notAnEmail": "Không phải email",
+			"loading": "Đang tải lượt đăng nhập…",
+			"loadError": "Không tải được lượt đăng nhập",
+			"empty": "Không có lượt đăng nhập trong khoảng thời gian này."
+		},
+		"adminActions": {
+			"title": "Thao tác của admin",
+			"description": "Thay đổi do admin thực hiện: trạng thái tài khoản, vai trò, gói, giá, danh mục mẫu, hoa hồng, đối soát giao dịch mua và gỡ trang.",
+			"searchPlaceholder": "Tìm email hoặc tên admin...",
+			"filterByAction": "Lọc theo hành động",
+			"allActions": "Mọi hành động",
+			"count": "{count, plural, other {# thao tác}}",
+			"loading": "Đang tải thao tác của admin…",
+			"loadError": "Không tải được thao tác của admin",
+			"empty": "Không có thao tác nào trong khoảng thời gian này."
+		},
+		"ipHistory": {
+			"title": "Lịch sử IP",
+			"description": "IP và thiết bị đã nhận token đăng nhập hoặc làm mới.",
+			"descriptionSince": "IP và thiết bị đã nhận token đăng nhập hoặc làm mới từ {date}.",
+			"loading": "Đang tải lịch sử IP…",
+			"loadError": "Không tải được lịch sử IP",
+			"empty": "Không có lượt đăng nhập trong khoảng thời gian này.",
+			"open": "Đang mở",
+			"note": "IP được ghi từ 18/11/2026. Mỗi lần đăng nhập hoặc làm mới cấp một token, nên số này tăng khi người dùng còn hoạt động."
+		},
+		"userPage": {
+			"back": "Quay lại phiên đăng nhập",
+			"loading": "Đang tải người dùng…",
+			"notFound": "Không tìm thấy người dùng",
+			"loadError": "Không tải được người dùng",
+			"wrongLink": "Có thể đường dẫn bị sai.",
+			"retryHint": "Vui lòng thử lại."
+		},
+		"userAgent": {
+			"unknown": "Không rõ",
+			"other": "Ứng dụng khác"
+		},
+		"entityTypes": {
+			"PAGE": "Trang",
+			"PAGE_BLOCK": "Khối trang",
+			"DATABASE": "Cơ sở dữ liệu",
+			"DATABASE_ROW": "Dòng cơ sở dữ liệu",
+			"COMMENT": "Bình luận",
+			"ATTACHMENT": "Tệp đính kèm",
+			"WORKSPACE": "Workspace",
+			"TEAMSPACE": "Teamspace",
+			"PROJECT": "Dự án",
+			"TASK": "Công việc",
+			"SPRINT": "Sprint"
+		},
+		"actionTypes": {
+			"USER_STATUS_CHANGED": "Đổi trạng thái người dùng",
+			"USER_ROLE_CHANGED": "Đổi vai trò người dùng",
+			"ADMIN_INVITED": "Mời quản trị viên",
+			"ADMIN_INVITATION_RESENT": "Gửi lại lời mời quản trị viên",
+			"BILLING_PLAN_UPDATED": "Cập nhật gói",
+			"BILLING_PRICE_VERSION_CREATED": "Tạo phiên bản giá",
+			"TEMPLATE_CATEGORY_CREATED": "Tạo danh mục mẫu",
+			"TEMPLATE_CATEGORY_UPDATED": "Cập nhật danh mục mẫu",
+			"TEMPLATE_CATEGORY_STATUS_CHANGED": "Đổi trạng thái danh mục mẫu",
+			"MARKETPLACE_COMMISSION_UPDATED": "Cập nhật hoa hồng marketplace",
+			"TEMPLATE_PURCHASE_RECONCILED": "Đối soát giao dịch mua mẫu",
+			"PUBLISHED_SITE_DISABLED": "Gỡ trang đã xuất bản",
+			"PUBLISHED_SITE_RESTORED": "Khôi phục trang đã xuất bản",
+			"SESSION_REVOKED": "Thu hồi phiên",
+			"USER_SESSIONS_REVOKED": "Thu hồi mọi phiên của người dùng",
+			"JOB_RETRIED": "Chạy lại tác vụ nền"
+		},
+		"targetTypes": {
+			"USER": "Người dùng",
+			"BILLING_PLAN": "Gói",
+			"TEMPLATE_CATEGORY": "Danh mục mẫu",
+			"MARKETPLACE_COMMISSION": "Hoa hồng marketplace",
+			"TEMPLATE_PURCHASE": "Giao dịch mua mẫu",
+			"PUBLISHED_SITE": "Trang đã xuất bản",
+			"JOB": "Tác vụ nền"
+		},
+		"loginReasons": {
+			"USER_NOT_FOUND": "Không có tài khoản với email này",
+			"WRONG_PASSWORD": "Sai mật khẩu",
+			"ACCOUNT_LOCKED": "Tài khoản đã khoá",
+			"PASSWORD_NOT_SET": "Chưa có mật khẩu (chỉ dùng Google)",
+			"EMAIL_NOT_VERIFIED": "Email chưa xác minh",
+			"GOOGLE_EMAIL_UNVERIFIED": "Email Google chưa xác minh",
+			"GOOGLE_EMAIL_CONFLICT": "Email đã dùng cho cách đăng nhập khác",
+			"GOOGLE_FAILED": "Đăng nhập Google thất bại"
+		},
+		"loginMethods": {
+			"PASSWORD": "Mật khẩu",
+			"GOOGLE": "Google"
+		}
+	},
+	"publishedSites": {
+		"page": {
+			"eyebrow": "Nội dung",
+			"title": "Trang đã xuất bản",
+			"description": "Các site người dùng xuất bản từ workspace, kèm trang và chủ sở hữu.",
+			"noPermission": "Bạn không có quyền xem trang đã xuất bản."
+		},
+		"overview": {
+			"sites": "Site",
+			"active": "Đang hoạt động",
+			"disabled": "Đã tắt",
+			"publicPages": "Trang công khai"
+		},
+		"status": {
+			"active": "Đang hoạt động",
+			"disabled": "Đã tắt",
+			"removed": "Admin đã gỡ"
+		},
+		"table": {
+			"title": "Danh sách site",
+			"description": "Các site người dùng xuất bản từ workspace.",
+			"searchPlaceholder": "Tìm site, trang hoặc người tạo...",
+			"allStatuses": "Mọi trạng thái",
+			"count": "{count, plural, other {# site}}",
+			"site": "Site",
+			"workspace": "Workspace",
+			"creator": "Người tạo",
+			"publicPages": "Trang công khai",
+			"allowUpdates": "Cho phép cập nhật",
+			"lastPublished": "Xuất bản gần nhất",
+			"created": "Ngày tạo",
+			"status": "Trạng thái",
+			"loading": "Đang tải site…",
+			"loadError": "Không tải được site",
+			"empty": "Không tìm thấy site nào.",
+			"open": "Mở {name}",
+			"untitled": "Không có tiêu đề",
+			"on": "Bật",
+			"off": "Tắt"
+		},
+		"detail": {
+			"back": "Mọi trang đã xuất bản",
+			"loading": "Đang tải site…",
+			"notFound": "Không tìm thấy site",
+			"loadError": "Không tải được site",
+			"wrongLink": "Có thể đường dẫn bị sai.",
+			"retryHint": "Vui lòng thử lại.",
+			"workspace": "Workspace",
+			"createdBy": "Người tạo",
+			"allowUpdates": "Cho phép cập nhật",
+			"created": "Ngày tạo",
+			"disabledAt": "Thời điểm tắt",
+			"livePages": "Trang đang hiện",
+			"pagesTitle": "Trang đã xuất bản",
+			"pagesDescription": "Đang hiện nghĩa là khách mở được trang ngay lúc này.",
+			"path": "Đường dẫn",
+			"page": "Trang",
+			"type": "Loại",
+			"status": "Trạng thái",
+			"publishedBy": "Người xuất bản",
+			"published": "Ngày xuất bản",
+			"unpublished": "Ngày ngừng xuất bản",
+			"empty": "Không có trang nào được xuất bản.",
+			"direct": "Trực tiếp",
+			"inherited": "Kế thừa",
+			"withSubpages": " + trang con",
+			"live": "Đang hiện",
+			"notLive": "Không hiện",
+			"notLiveReasons": {
+				"SITE_DISABLED": "Site đã tắt",
+				"UNPUBLISHED": "Đã ngừng xuất bản",
+				"PAGE_IN_TRASH": "Trang trong thùng rác",
+				"NOT_REACHABLE": "Không truy cập được"
+			}
+		},
+		"moderation": {
+			"title": "Kiểm duyệt",
+			"removedDescription": "Admin đã gỡ site này. Bỏ gỡ thì chủ site được xuất bản lại; site vẫn ngừng hoạt động đến khi họ xuất bản.",
+			"activeDescription": "Gỡ site này nếu vi phạm quy định nội dung.",
+			"lifting": "Đang bỏ gỡ…",
+			"lift": "Bỏ gỡ",
+			"removeSite": "Gỡ site",
+			"removedBy": "Người gỡ",
+			"removedAt": "Thời điểm gỡ",
+			"reason": "Lý do",
+			"liftError": "Không bỏ gỡ được",
+			"dialogTitle": "Gỡ {name}",
+			"dialogDescription": "Khách sẽ không mở được site này, và chủ site không xuất bản lại được đến khi admin bỏ gỡ.",
+			"reasonLength": "{length, number} / {max, number} ký tự, tối thiểu {min, number}.",
+			"removeError": "Không gỡ được site",
+			"removing": "Đang gỡ…"
+		}
+	},
+	"templates": {
+		"page": {
+			"eyebrow": "Nội dung",
+			"title": "Mẫu",
+			"description": "Mẫu do người tạo đăng trên marketplace và các danh mục nhóm chúng.",
+			"tabs": {
+				"templates": "Mẫu",
+				"categories": "Danh mục"
+			},
+			"noTemplatePermission": "Bạn không có quyền xem mẫu trên marketplace.",
+			"noCategoryPermission": "Bạn không có quyền xem danh mục mẫu.",
+			"loadingCategories": "Đang tải danh mục…",
+			"categoriesLoadError": "Không tải được danh mục"
+		},
+		"overview": {
+			"listings": "Mẫu đã đăng",
+			"draftCount": "{count, number} bản nháp",
+			"published": "Đã xuất bản",
+			"publishedDetail": "Hiện trên marketplace",
+			"paid": "Trả phí",
+			"freeCount": "{count, number} miễn phí",
+			"totalSales": "Tổng doanh số",
+			"totalSalesDetail": "Lượt mua trả phí, từ trước đến nay"
+		},
+		"status": {
+			"PUBLISHED": "Đã xuất bản",
+			"DRAFT": "Bản nháp"
+		},
+		"offer": {
+			"FREE": "Miễn phí",
+			"PAID": "Trả phí"
+		},
+		"table": {
+			"title": "Mẫu trên marketplace",
+			"description": "Mẫu người tạo đăng trên marketplace, kèm lượt tương tác và doanh số.",
+			"searchPlaceholder": "Tìm mẫu hoặc người tạo...",
+			"allStatuses": "Mọi trạng thái",
+			"filterByPrice": "Lọc theo giá",
+			"allPrices": "Mọi mức giá",
+			"filterByCategory": "Lọc theo danh mục",
+			"allCategories": "Mọi danh mục",
+			"count": "{count, plural, other {# mẫu}}",
+			"template": "Mẫu",
+			"creator": "Người tạo",
+			"workspace": "Workspace",
+			"categories": "Danh mục",
+			"status": "Trạng thái",
+			"price": "Giá",
+			"engagement": "Tương tác",
+			"sales": "Doanh số",
+			"published": "Ngày xuất bản",
+			"loading": "Đang tải mẫu…",
+			"loadError": "Không tải được mẫu",
+			"empty": "Không tìm thấy mẫu nào.",
+			"likes": "Lượt thích",
+			"reviews": "Đánh giá",
+			"purchases": "{count, plural, other {# lượt mua}}"
+		},
+		"categories": {
+			"cards": {
+				"categories": "Danh mục",
+				"active": "Đang dùng",
+				"inactive": "Ngừng dùng"
+			},
+			"title": "Danh mục mẫu",
+			"description": "Người dùng chọn các danh mục này khi xuất bản mẫu.",
+			"newCategory": "Danh mục mới",
+			"searchPlaceholder": "Tìm tên hoặc slug...",
+			"allStatuses": "Mọi trạng thái",
+			"active": "Đang dùng",
+			"inactive": "Ngừng dùng",
+			"count": "{count, plural, other {# danh mục}}",
+			"category": "Danh mục",
+			"descriptionColumn": "Mô tả",
+			"sortOrder": "Thứ tự",
+			"status": "Trạng thái",
+			"updated": "Cập nhật",
+			"empty": "Không tìm thấy danh mục nào.",
+			"edit": "Sửa",
+			"activate": "Bật",
+			"deactivate": "Tắt"
+		},
+		"categoryDialog": {
+			"editTitle": "Sửa danh mục",
+			"newTitle": "Danh mục mới",
+			"description": "Danh mục dùng để nhóm mẫu trên marketplace.",
+			"name": "Tên",
+			"slug": "Slug",
+			"slugPlaceholder": "Để trống để tạo từ tên",
+			"descriptionLabel": "Mô tả",
+			"sortOrder": "Thứ tự",
+			"saveError": "Không lưu được danh mục",
+			"slugTaken": "Slug này đã được dùng",
+			"saveChanges": "Lưu thay đổi",
+			"create": "Tạo"
+		},
+		"statusDialog": {
+			"activateTitle": "Bật {name}?",
+			"deactivateTitle": "Tắt {name}?",
+			"activateDescription": "Danh mục sẽ hiện lại trên marketplace.",
+			"deactivateDescription": "Danh mục sẽ bị ẩn khỏi marketplace. Mẫu vẫn giữ danh mục của mình.",
+			"error": "Không đổi được trạng thái",
+			"activate": "Bật",
+			"deactivate": "Tắt"
+		}
+	},
+	"billing": {
+		"pages": {
+			"billingDescription": "Theo dõi doanh thu, gói đăng ký của workspace, đơn thanh toán, giá gói và sự kiện webhook từ nhà cung cấp.",
+			"marketplaceDescription": "Theo dõi doanh số template, đối soát giao dịch cần xem lại và quản lý mức hoa hồng của marketplace.",
+			"requestsDescription": "Xem xét yêu cầu từ các workspace cần nhiều hơn mức gói cho phép.",
+			"refresh": "Làm mới dữ liệu",
+			"refreshing": "Đang làm mới...",
+			"overviewFailed": "Không tải được tổng quan thanh toán",
+			"tabs": {
+				"subscriptions": "Gói đăng ký",
+				"plans": "Gói & giá",
+				"paymentOrders": "Đơn thanh toán",
+				"webhookEvents": "Sự kiện webhook",
+				"sales": "Doanh số",
+				"reconcile": "Cần đối soát",
+				"commission": "Mức hoa hồng"
+			}
+		},
+		"status": {
+			"ACTIVE": "Đang hoạt động",
+			"PAID": "Đã thanh toán",
+			"SUCCESS": "Thành công",
+			"PROCESSED": "Đã xử lý",
+			"PENDING": "Đang chờ",
+			"PAST_DUE": "Quá hạn",
+			"EXPIRED": "Hết hạn",
+			"FAILED": "Thất bại",
+			"CANCELED": "Đã huỷ",
+			"IGNORED": "Bỏ qua"
+		},
+		"statusFilter": {
+			"PENDING": "Đang chờ",
+			"PAID": "Đã thanh toán",
+			"FAILED": "Thất bại",
+			"EXPIRED": "Hết hạn",
+			"CANCELED": "Đã huỷ",
+			"PROCESSED": "Đã xử lý",
+			"IGNORED": "Bỏ qua",
+			"ACTIVE": "Đang hoạt động",
+			"PAST_DUE": "Quá hạn"
+		},
+		"intervalCode": {
+			"MONTHLY": "Hằng tháng",
+			"YEARLY": "Hằng năm"
+		},
+		"filters": {
+			"status": "Trạng thái",
+			"provider": "Nhà cung cấp",
+			"allStatuses": "Mọi trạng thái",
+			"allProviders": "Mọi nhà cung cấp",
+			"reset": "Xoá bộ lọc"
+		},
+		"columns": {
+			"provider": "Nhà cung cấp",
+			"workspacePlan": "Workspace & gói",
+			"workspace": "Workspace",
+			"plan": "Gói",
+			"amount": "Số tiền",
+			"status": "Trạng thái",
+			"order": "Đơn",
+			"template": "Template",
+			"buyer": "Người mua",
+			"updated": "Cập nhật",
+			"actions": "Thao tác"
+		},
+		"overview": {
+			"revenue": "Doanh thu đã thu tháng này",
+			"revenueHint": "Doanh thu từ đơn đã thanh toán",
+			"subscriptions": "Gói đang hoạt động",
+			"subscriptionsHint": "Gói workspace đang hoạt động",
+			"pending": "Thanh toán đang chờ",
+			"pendingHint": "Đơn đang chờ chưa hết hạn",
+			"failed": "Thất bại hoặc hết hạn",
+			"failedHint": "Tình trạng thanh toán và webhook",
+			"failedWebhooks": "{count, number} sự kiện webhook lỗi"
+		},
+		"revenueTrend": {
+			"title": "Doanh thu theo ngày",
+			"description": "Đơn VND đã thanh toán theo ngày thanh toán (trục trái); đơn đã thanh toán và đơn thất bại hoặc hết hạn (trục phải). Ngày tính theo UTC.",
+			"paidRevenue": "Doanh thu đã thu",
+			"paidOrders": "Đơn đã thanh toán",
+			"failedOrders": "Đơn thất bại hoặc hết hạn",
+			"summary": "{revenue} từ {paid, number} đơn đã thanh toán · {failed, number} đơn thất bại hoặc hết hạn trong {days, number} ngày qua"
+		},
+		"subscriptions": {
+			"title": "Tổng quan gói đăng ký",
+			"description": "Gói của workspace, kỳ thanh toán và trạng thái thanh toán gần nhất.",
+			"searchPlaceholder": "Tìm workspace, gói hoặc mã đơn...",
+			"columns": {
+				"currentPeriod": "Kỳ hiện tại",
+				"latestPayment": "Thanh toán gần nhất"
+			},
+			"loading": "Đang tải gói đăng ký…",
+			"loadFailed": "Không tải được gói đăng ký",
+			"empty": "Không tìm thấy gói đăng ký nào.",
+			"noPrice": "Chưa có giá"
+		},
+		"plans": {
+			"title": "Gói & giá",
+			"description": "Xem trạng thái hiển thị, giới hạn tính năng và giá tháng, giá năm áp dụng cho mọi phương thức thanh toán.",
+			"searchPlaceholder": "Tìm tên gói, mã hoặc ID...",
+			"filters": {
+				"interval": "Chu kỳ",
+				"allIntervals": "Mọi chu kỳ",
+				"activity": "Hoạt động",
+				"allActivity": "Mọi trạng thái",
+				"visibility": "Hiển thị",
+				"allVisibility": "Mọi chế độ",
+				"reset": "Xoá bộ lọc"
+			},
+			"interval": {
+				"MONTHLY": "Hằng tháng",
+				"YEARLY": "Hằng năm"
+			},
+			"active": "Đang bật",
+			"inactive": "Đã tắt",
+			"public": "Công khai",
+			"private": "Riêng tư",
+			"columns": {
+				"plan": "Gói",
+				"availability": "Trạng thái",
+				"monthlyPrice": "Giá tháng",
+				"yearlyPrice": "Giá năm",
+				"updated": "Cập nhật",
+				"actions": "Thao tác"
+			},
+			"loading": "Đang tải gói…",
+			"loadFailed": "Không tải được danh sách gói",
+			"empty": "Không tìm thấy gói nào.",
+			"noDescription": "Chưa có mô tả",
+			"activePrices": "{count, number} giá đang dùng",
+			"manage": "Quản lý",
+			"noPrice": {
+				"MONTHLY": "Chưa có giá tháng",
+				"YEARLY": "Chưa có giá năm"
+			},
+			"discountOff": "Giảm {discount, number}%"
+		},
+		"manage": {
+			"title": "Quản lý gói",
+			"description": "Xem và cập nhật thông tin gói, trạng thái và giới hạn tính năng.",
+			"code": "Mã gói",
+			"codeLocked": "Không thể đổi mã gói.",
+			"name": "Tên gói",
+			"descriptionLabel": "Mô tả",
+			"descriptionPlaceholder": "Mô tả gói này...",
+			"activeTitle": "Gói đang bật",
+			"activeHint": "Cho phép hệ thống thanh toán dùng gói này.",
+			"publicTitle": "Gói công khai",
+			"publicHint": "Hiện gói này cho người dùng workspace.",
+			"featuresTitle": "Tính năng của gói",
+			"featuresHint": "Cấu hình giới hạn và tính năng có trong gói.",
+			"notConfigured": "Chưa cấu hình",
+			"noFeatureDescription": "Chưa có mô tả tính năng",
+			"enabled": "Bật",
+			"disabled": "Tắt",
+			"save": "Lưu thay đổi",
+			"saveFailed": "Không cập nhật được gói",
+			"loading": "Đang tải chi tiết gói…",
+			"loadFailed": "Không tải được gói",
+			"errors": {
+				"nameRequired": "Cần nhập tên gói.",
+				"nameTooLong": "Tên gói không được quá 150 ký tự.",
+				"descriptionTooLong": "Mô tả gói không được quá 2000 ký tự.",
+				"featureNotNumber": "{feature} phải là số nguyên không âm.",
+				"featureEmpty": "{feature} không được để trống.",
+				"featureTooLong": "{feature} không được quá 1000 ký tự."
+			}
+		},
+		"pricing": {
+			"title": "Giá",
+			"description": "Giá áp dụng cho mọi phương thức thanh toán. Giá năm bằng 12 tháng trừ phần giảm, làm tròn tới {step, number} ₫ gần nhất. Giá cũ được giữ cho lịch sử thanh toán.",
+			"monthlyPrice": "Giá tháng (₫)",
+			"yearlyDiscount": "Giảm giá 12 tháng (%)",
+			"yearlyPrice": "Giá năm:",
+			"update": "Cập nhật giá",
+			"updateFailed": "Không cập nhật được giá",
+			"errors": {
+				"amount": "Giá tháng phải từ {min, number} đến {max, number} ₫, theo bước {step, number} ₫.",
+				"discount": "Mức giảm phải từ 0% đến 90%, tối đa 2 chữ số thập phân.",
+				"unchanged": "Hãy đổi giá hoặc mức giảm trước khi lưu."
+			},
+			"locked": {
+				"FREE_PLAN": "Gói Free không có giá để sửa.",
+				"SERVER_OUTDATED": "Có thể sửa giá sau khi server được cập nhật.",
+				"PRICES_INCOMPLETE": "Để sửa giá, gói này cần đúng một giá tháng và một giá năm bằng VND."
+			}
+		},
+		"orders": {
+			"title": "Đơn thanh toán",
+			"description": "Xem các lần thanh toán qua Stripe, số tiền và trạng thái xử lý thực tế.",
+			"searchPlaceholder": "Tìm mã đơn, workspace, gói hoặc ID...",
+			"columns": {
+				"order": "Đơn",
+				"timeline": "Mốc thời gian"
+			},
+			"loading": "Đang tải đơn thanh toán…",
+			"loadFailed": "Không tải được đơn thanh toán",
+			"empty": "Không tìm thấy đơn thanh toán nào.",
+			"planPrice": "Giá gói: {price}",
+			"created": "Tạo:",
+			"paid": "Thanh toán:",
+			"expired": "Hết hạn:",
+			"expires": "Hết hạn lúc:"
+		},
+		"webhooks": {
+			"title": "Sự kiện webhook",
+			"description": "Xem kết quả xử lý, khớp đơn và gửi webhook của Stripe.",
+			"searchPlaceholder": "Tìm ID sự kiện, mã đơn, workspace hoặc gói...",
+			"filters": {
+				"eventType": "Loại sự kiện",
+				"allEventTypes": "Mọi loại sự kiện"
+			},
+			"eventTypes": {
+				"checkoutCompleted": "Stripe: thanh toán xong",
+				"checkoutExpired": "Stripe: phiên thanh toán hết hạn"
+			},
+			"columns": {
+				"event": "Sự kiện",
+				"processing": "Xử lý",
+				"paymentOrder": "Đơn thanh toán",
+				"timestamps": "Thời điểm"
+			},
+			"loading": "Đang tải sự kiện webhook…",
+			"loadFailed": "Không tải được sự kiện webhook",
+			"empty": "Không tìm thấy sự kiện webhook nào.",
+			"unlinked": "Chưa liên kết",
+			"noMatchingOrder": "Không có đơn thanh toán khớp",
+			"received": "Nhận:",
+			"processed": "Xử lý:"
+		},
+		"limitRequests": {
+			"title": "Yêu cầu nâng giới hạn",
+			"description": "Workspace ở gói cao nhất xin thêm thành viên, teamspace hoặc dung lượng. Mức đã duyệt chỉ áp dụng khi workspace còn giữ gói lúc được duyệt.",
+			"status": {
+				"PENDING": "Đang chờ",
+				"APPROVED": "Đã duyệt",
+				"REJECTED": "Đã từ chối",
+				"REVOKED": "Đã thu hồi"
+			},
+			"empty": {
+				"PENDING": "Không có yêu cầu nào chờ duyệt.",
+				"APPROVED": "Không có yêu cầu nào đã duyệt.",
+				"REJECTED": "Không có yêu cầu nào bị từ chối.",
+				"REVOKED": "Không có giới hạn nào bị thu hồi."
+			},
+			"limits": {
+				"MAX_MEMBERS": "Thành viên",
+				"MAX_TEAMSPACES": "Teamspace",
+				"MAX_STORAGE_MB": "Dung lượng (MB)",
+				"MAX_FILE_SIZE_MB": "Kích thước file (MB)"
+			},
+			"units": {
+				"MAX_MEMBERS": "số thành viên",
+				"MAX_TEAMSPACES": "số teamspace",
+				"MAX_STORAGE_MB": "dung lượng",
+				"MAX_FILE_SIZE_MB": "kích thước mỗi file"
+			},
+			"amounts": {
+				"MAX_MEMBERS": "{amount, number} thành viên",
+				"MAX_TEAMSPACES": "{amount, number} teamspace",
+				"MAX_STORAGE_MB": "{amount, number} MB dung lượng",
+				"MAX_FILE_SIZE_MB": "{amount, number} MB mỗi file"
+			},
+			"columns": {
+				"workspace": "Workspace",
+				"limit": "Giới hạn",
+				"requested": "Mức xin",
+				"reason": "Lý do",
+				"requestedBy": "Người gửi",
+				"created": "Ngày gửi",
+				"actions": "Thao tác"
+			},
+			"actions": {
+				"approve": "Duyệt",
+				"reject": "Từ chối",
+				"revoke": "Thu hồi"
+			},
+			"loading": "Đang tải yêu cầu…",
+			"loadFailed": "Không tải được yêu cầu",
+			"deletedWorkspace": "Workspace đã xoá",
+			"deletedUser": "Người dùng đã xoá",
+			"granted": "Đã cấp {amount, number}",
+			"reviewedAt": "Duyệt lúc {date}",
+			"revokedAt": "Thu hồi lúc {date}",
+			"approve": {
+				"title": "Duyệt giới hạn cao hơn",
+				"description": "{workspace} xin {amount}. Mức được cấp thay cho giới hạn của gói khi workspace còn ở gói hiện tại.",
+				"asRequested": "Cấp đúng mức xin ({amount, number})",
+				"differentAmount": "Cấp mức khác",
+				"grantedAmount": "Mức cấp",
+				"mustBeHigher": "Phải cao hơn giới hạn hiện tại của gói.",
+				"failed": "Không duyệt được yêu cầu này"
+			},
+			"reason": {
+				"label": "Lý do",
+				"other": "Khác",
+				"yours": "Lý do của bạn",
+				"length": "{length, number} / {max, number} ký tự, tối thiểu {min, number}."
+			},
+			"reject": {
+				"title": "Từ chối yêu cầu",
+				"description": "{workspace} giữ giới hạn của gói. Lý do được gửi cho người đã xin.",
+				"failed": "Không từ chối được yêu cầu này"
+			},
+			"revoke": {
+				"title": "Thu hồi giới hạn cao hơn",
+				"description": "{workspace} quay về giới hạn của gói cho {unit}, mọi mức đã duyệt cho giới hạn này bị thu hồi. Dữ liệu hiện có vẫn giữ; workspace không thêm được nữa cho tới khi xuống dưới giới hạn của gói. Lý do được gửi cho người đã xin.",
+				"failed": "Không thu hồi được giới hạn này"
+			},
+			"pendingCount": "{count, number} yêu cầu đang chờ"
+		},
+		"salesOverview": {
+			"commission": "Doanh thu hoa hồng tháng này",
+			"sales": "Doanh số template tháng này",
+			"earnings": "Người tạo nhận tháng này",
+			"orders": "Đơn template đã trả tháng này",
+			"allTime": "Tổng: {value}",
+			"salesAllTime": "Tổng: {value} · người mua đã trả",
+			"earningsAllTime": "Tổng: {value} · phải trả người tạo",
+			"ordersHint": "Lượt mua đã thanh toán trên marketplace",
+			"loadFailed": "Không tải được doanh số marketplace"
+		},
+		"salesTrend": {
+			"title": "Doanh số template theo ngày",
+			"description": "Lượt mua template đã thanh toán theo ngày thanh toán và phần hoa hồng nền tảng giữ lại. Ngày tính theo UTC.",
+			"sales": "Doanh số template",
+			"commission": "Hoa hồng nền tảng",
+			"summary": "{sales} từ {orders, number} đơn đã thanh toán · hoa hồng {commission} trong {days, number} ngày qua"
+		},
+		"sales": {
+			"title": "Doanh số template",
+			"description": "Đơn marketplace đã thanh toán, kèm mức hoa hồng lúc tạo đơn.",
+			"searchPlaceholder": "Mã đơn, template, người mua, người tạo",
+			"columns": {
+				"paidAt": "Thanh toán lúc",
+				"creator": "Người tạo",
+				"commission": "Hoa hồng",
+				"creatorEarnings": "Người tạo nhận"
+			},
+			"loading": "Đang tải doanh số template…",
+			"loadFailed": "Không tải được doanh số template",
+			"empty": "Không có đơn template nào đã thanh toán."
+		},
+		"reconcile": {
+			"title": "Giao dịch cần đối soát",
+			"description": "Các khoản thanh toán webhook không tự xử lý được, như số tiền lệch, đơn đã hết hạn hoặc người mua đã có template. Hãy kiểm tra khoản thanh toán ở nhà cung cấp trước.",
+			"searchPlaceholder": "Tìm mã đơn, template, người mua...",
+			"filter": {
+				"RECONCILIATION_REQUIRED": "Chờ đối soát",
+				"REFUNDED": "Đã đánh dấu hoàn tiền"
+			},
+			"empty": {
+				"RECONCILIATION_REQUIRED": "Không có gì cần đối soát.",
+				"REFUNDED": "Không có giao dịch nào đã hoàn tiền."
+			},
+			"loading": "Đang tải giao dịch…",
+			"loadFailed": "Không tải được giao dịch",
+			"refunded": "Đã hoàn tiền",
+			"needsReview": "Cần xem lại",
+			"unknownProvider": "Không rõ nhà cung cấp",
+			"alreadyOwns": "Đã sở hữu template này",
+			"grantDisabled": "Người mua đã trả tiền cho template này nên khoản thanh toán này chỉ có thể hoàn lại.",
+			"actions": {
+				"grant": "Cấp quyền",
+				"refund": "Đánh dấu hoàn tiền"
+			},
+			"resolve": {
+				"grantTitle": "Cấp quyền dùng template này?",
+				"refundTitle": "Đánh dấu đã hoàn tiền?",
+				"grantDescription": "Khoản thanh toán {amount} cho đơn {order} được coi là hợp lệ. {buyer} được quyền dùng \"{template}\" như đã mua. Không thể hoàn tác.",
+				"refundDescription": "{buyer} không được quyền dùng \"{template}\". Bạn tự hoàn {amount} tại {provider}; thao tác này chỉ ghi nhận. Không thể hoàn tác.",
+				"anyProvider": "nhà cung cấp thanh toán",
+				"failed": "Không xử lý được giao dịch này"
+			}
+		},
+		"commission": {
+			"rate": "{rate, number}%",
+			"title": "Hoa hồng marketplace",
+			"description": "Phần nền tảng giữ lại từ mỗi lượt mua template có trả phí. Mức mới áp dụng cho giao dịch tạo sau khi đổi; giao dịch đã có giữ mức lúc tạo.",
+			"current": "Mức hiện tại",
+			"loadFailed": "Không tải được mức hoa hồng",
+			"neverChanged": "Mặc định của nền tảng · chưa đổi lần nào",
+			"newRate": "Mức mới (%)",
+			"placeholder": "VD: 7.5",
+			"update": "Cập nhật",
+			"invalid": "Nhập số từ 0 đến 100, tối đa hai chữ số thập phân.",
+			"historyTitle": "Lịch sử thay đổi",
+			"historyDescription": "{count, number} lần thay đổi gần nhất.",
+			"columns": {
+				"rate": "Mức",
+				"changedBy": "Người đổi",
+				"changedAt": "Thời điểm đổi"
+			},
+			"historyLoading": "Đang tải lịch sử…",
+			"historyEmpty": "Chưa có thay đổi nào.",
+			"confirmTitle": "Đổi mức hoa hồng?",
+			"confirmDescription": "{from} → {to}. Giao dịch tạo từ bây giờ dùng mức mới. Giao dịch đã tạo không đổi.",
+			"confirm": "Xác nhận",
+			"updateFailed": "Không cập nhật được mức hoa hồng"
+		}
+	},
+	"jobs": {
+		"description": "Số tác vụ đang chờ, đang chạy hoặc lỗi trong từng hàng đợi BullMQ. Có thể chạy lại từng tác vụ lỗi; không xoá được gì từ đây.",
+		"checked": "Kiểm tra lúc {time}",
+		"refresh": "Làm mới",
+		"loadFailed": "Không tải được hàng đợi tác vụ",
+		"noPermission": "Bạn không có quyền xem tác vụ nền.",
+		"summary": {
+			"waiting": "Đang chờ",
+			"waitingHint": "Tác vụ sẵn sàng chạy",
+			"running": "Đang chạy",
+			"runningHint": "Tác vụ đang được xử lý",
+			"scheduled": "Đã hẹn giờ",
+			"scheduledHint": "Lần thử lại và tác vụ hẹn giờ",
+			"failed": "Lỗi (còn lưu)",
+			"failedHint": "Lỗi còn lưu trong Redis"
+		},
+		"queueNames": {
+			"billing-subscription-expiry": {
+				"label": "Hết hạn gói",
+				"description": "Nhắc chủ sở hữu và hạ gói đã hết hạn"
+			},
+			"google-calendar-sync": {
+				"label": "Đồng bộ Google Calendar",
+				"description": "Đồng bộ các lịch Google đã kết nối"
+			},
+			"slack-delivery": {
+				"label": "Thông báo Slack",
+				"description": "Gửi thông báo sang Slack"
+			},
+			"slack-unfurl": {
+				"label": "Xem trước liên kết Slack",
+				"description": "Hiện bản xem trước trang cho liên kết gửi trong Slack"
+			},
+			"template-thumbnail": {
+				"label": "Ảnh thu nhỏ mẫu",
+				"description": "Tạo ảnh xem trước cho mẫu"
+			}
+		},
+		"queues": {
+			"title": "Hàng đợi",
+			"description": "Tác vụ đang lưu trong từng hàng đợi BullMQ. *Cột Hoàn tất chỉ đếm tác vụ còn lưu: mỗi hàng đợi tự xoá tác vụ đã xong theo lịch riêng, nên đây không phải tổng số tác vụ đã chạy.",
+			"columns": {
+				"queue": "Hàng đợi",
+				"state": "Trạng thái",
+				"waiting": "Đang chờ",
+				"active": "Đang chạy",
+				"delayed": "Hẹn giờ",
+				"failed": "Lỗi",
+				"completed": "Hoàn tất*"
+			},
+			"paused": "Tạm dừng",
+			"active": "Hoạt động",
+			"repeats": "Lặp lại"
+		},
+		"failures": {
+			"title": "Tác vụ lỗi",
+			"description": "Tác vụ lỗi hàng đợi còn lưu, mới nhất trước. Chỉ hiện thông báo lỗi; dữ liệu tác vụ không bao giờ được gửi tới trang quản trị.",
+			"queue": "Hàng đợi",
+			"queueOption": "{queue} ({count, number})",
+			"loadFailed": "Không tải được tác vụ lỗi",
+			"loading": "Đang tải tác vụ lỗi…",
+			"empty": "Hàng đợi này không lưu tác vụ lỗi nào.",
+			"columns": {
+				"failedAt": "Lỗi lúc",
+				"job": "Tác vụ",
+				"tries": "Số lần chạy",
+				"error": "Lỗi"
+			},
+			"noError": "Không có thông báo lỗi",
+			"retry": "Chạy lại"
+		},
+		"retry": {
+			"title": "Chạy lại tác vụ này?",
+			"description": "{job} (#{id}) được đưa lại vào danh sách chờ của {queue} và chạy lại với cùng dữ liệu. Nếu tác vụ đã làm được một phần, phần đó có thể chạy hai lần.",
+			"failed": "Không chạy lại được tác vụ",
+			"retrying": "Đang chạy lại…",
+			"confirm": "Chạy lại tác vụ"
+		}
+	},
+	"notifications": {
+		"description": "Số thông báo trong ứng dụng người dùng nhận được, số đã đọc và việc gửi sang Slack có thành công không. Nội dung thông báo không bao giờ được hiển thị.",
+		"noPermission": "Bạn không có quyền xem thống kê thông báo.",
+		"loadFailed": "Không tải được thống kê thông báo",
+		"period": "Khoảng thời gian",
+		"lastDays": "{days, number} ngày qua",
+		"since": "Từ {date} (UTC)",
+		"overview": {
+			"sent": "Thông báo đã gửi",
+			"archived": "{count, number} đã được người nhận lưu trữ",
+			"readRate": "Tỷ lệ đã đọc",
+			"readUnread": "{read, number} đã đọc · {unread, number} chưa đọc",
+			"receivers": "Người nhận",
+			"receiversHint": "Người dùng nhận ít nhất một thông báo",
+			"slackFailures": "Gửi Slack lỗi",
+			"slackTotal": "{count, number} lượt gửi Slack"
+		},
+		"daily": {
+			"title": "Thông báo mỗi ngày",
+			"description": "Mỗi cột là một ngày (UTC): số thông báo trong ứng dụng đã gửi và số đã được đọc. Rê chuột lên cột để xem số chính xác.",
+			"read": "Đã đọc",
+			"unread": "Chưa đọc",
+			"empty": "Không có thông báo nào trong khoảng này.",
+			"summary": "{total, number} thông báo trong {activeDays, number}/{days, number} ngày, {read, number} đã đọc.",
+			"chartLabel": "Thông báo mỗi ngày: {total, number} đã gửi, {read, number} đã đọc",
+			"tooltipTotal": "{count, number} thông báo",
+			"tooltipRead": "{count, number} đã đọc",
+			"tooltipUnread": "{count, number} chưa đọc"
+		},
+		"breakdowns": {
+			"readOfType": "{count, number} đã đọc · {type}",
+			"deletedWorkspace": "Workspace đã xoá",
+			"noWorkspace": "Không thuộc workspace",
+			"unknownError": "Lỗi không rõ",
+			"tries": "{count, number} lần thử",
+			"emptyPeriod": "Không có thông báo nào trong khoảng này.",
+			"byType": {
+				"title": "Theo loại",
+				"description": "Số thông báo theo loại sự kiện."
+			},
+			"bySender": {
+				"title": "Theo người gửi",
+				"description": "Do thao tác của người dùng hay do hệ thống tạo ra."
+			},
+			"topWorkspaces": {
+				"title": "Workspace nhiều nhất",
+				"description": "5 workspace có nhiều thông báo nhất."
+			},
+			"slack": {
+				"title": "Gửi sang Slack",
+				"description": "Thông báo được chuyển tiếp sang Slack.",
+				"empty": "Không có lượt gửi Slack nào trong khoảng này."
+			},
+			"slackFailures": {
+				"title": "Lỗi Slack gần đây",
+				"description": "10 lượt gửi Slack lỗi gần nhất. Nội dung tin nhắn không bao giờ được hiển thị.",
+				"empty": "Không có lỗi Slack nào trong khoảng này."
+			},
+			"email": {
+				"title": "Email",
+				"description": "Email gửi khi mời, đặt lại mật khẩu và các sự kiện tương tự.",
+				"empty": "Không theo dõi: email được gửi trực tiếp và không lưu nhật ký gửi."
+			}
+		},
+		"types": {
+			"system": {
+				"announcement": "Thông báo hệ thống",
+				"maintenance": "Bảo trì hệ thống"
+			},
+			"account": {
+				"security": "Bảo mật tài khoản",
+				"password_changed": "Đã đổi mật khẩu",
+				"email_verified": "Đã xác minh email"
+			},
+			"workspace": {
+				"invite": "Lời mời vào workspace",
+				"invite_accepted": "Đã nhận lời mời vào workspace",
+				"member_joined": "Thành viên tham gia workspace",
+				"member_removed": "Thành viên bị xoá khỏi workspace",
+				"limit_request_approved": "Yêu cầu nâng giới hạn được duyệt",
+				"limit_request_rejected": "Yêu cầu nâng giới hạn bị từ chối",
+				"limit_grant_revoked": "Giới hạn đã duyệt bị thu hồi"
+			},
+			"teamspace": {
+				"invitation_received": "Lời mời vào teamspace",
+				"ownership_transferred": "Chuyển quyền sở hữu teamspace"
+			},
+			"page": {
+				"access": {
+					"requested": "Yêu cầu quyền xem trang",
+					"approved": "Quyền xem trang được duyệt",
+					"rejected": "Quyền xem trang bị từ chối"
+				},
+				"edit": {
+					"requested": "Yêu cầu quyền sửa trang",
+					"approved": "Quyền sửa trang được duyệt",
+					"rejected": "Quyền sửa trang bị từ chối"
+				},
+				"mentioned": "Được nhắc trong trang"
+			},
+			"comment": {
+				"mentioned": "Được nhắc trong bình luận",
+				"replied": "Trả lời bình luận"
+			}
+		},
+		"senders": {
+			"USER": "Do người dùng gửi",
+			"SYSTEM": "Do hệ thống gửi"
+		},
+		"slackStatuses": {
+			"SENT": "Đã gửi",
+			"FAILED": "Lỗi"
+		}
+	},
+	"ai": {
+		"description": "Tần suất chạy các tính năng AI, số token đã dùng và lý do lỗi. Nội dung câu lệnh và câu trả lời không bao giờ được hiển thị.",
+		"noPermission": "Bạn không có quyền xem thống kê AI.",
+		"loadFailed": "Không tải được thống kê AI",
+		"period": "Khoảng thời gian",
+		"lastDays": "{days, number} ngày qua",
+		"since": "Từ {date} (UTC)",
+		"overview": {
+			"requests": "Yêu cầu AI",
+			"processing": "{count, number} đang xử lý",
+			"requestsHint": "Lượt tạo bắt đầu trong khoảng này",
+			"successRate": "Tỷ lệ thành công",
+			"succeededOf": "{succeeded}/{finished, number} lượt đã xong",
+			"tokens": "Token đã dùng",
+			"tokenSplit": "{prompt, number} đầu vào · {completion, number} đầu ra",
+			"failed": "Yêu cầu lỗi",
+			"mostCommon": "Hay gặp nhất: {code}",
+			"noErrors": "Không có lỗi"
+		},
+		"daily": {
+			"title": "Yêu cầu AI mỗi ngày",
+			"description": "Mỗi cột là một ngày (UTC): số yêu cầu AI đã bắt đầu và số bị lỗi. Rê chuột lên cột để xem số chính xác.",
+			"succeeded": "Thành công",
+			"failed": "Lỗi",
+			"empty": "Không có yêu cầu AI nào trong khoảng này.",
+			"summary": "{total, number} yêu cầu trong {activeDays, number}/{days, number} ngày, {failed, number} lỗi.",
+			"chartLabel": "Yêu cầu AI mỗi ngày: {total, number} yêu cầu, {failed, number} lỗi",
+			"tooltipTotal": "{count, number} yêu cầu",
+			"tooltipSucceeded": "{count, number} thành công",
+			"tooltipFailed": "{count, number} lỗi"
+		},
+		"breakdowns": {
+			"failedCount": "{count, number} lỗi",
+			"noFailures": "Không có lỗi",
+			"tokens": "{count, number} token",
+			"providerCalls": "{provider} · {count, number} lượt gọi",
+			"deletedWorkspace": "Workspace đã xoá",
+			"noWorkspace": "Không thuộc workspace",
+			"unknownCurrency": "Không rõ tiền tệ",
+			"byFeature": {
+				"title": "Theo tính năng",
+				"description": "Số yêu cầu theo tính năng AI.",
+				"empty": "Không có yêu cầu nào trong khoảng này."
+			},
+			"byModel": {
+				"title": "Theo model",
+				"description": "Số token ghi nhận theo model.",
+				"empty": "Chưa ghi nhận token nào."
+			},
+			"topWorkspaces": {
+				"title": "Workspace nhiều nhất",
+				"description": "5 workspace có nhiều yêu cầu nhất.",
+				"empty": "Không workspace nào dùng AI trong khoảng này."
+			},
+			"topErrors": {
+				"title": "Lỗi hay gặp",
+				"description": "Mã lỗi của các yêu cầu lỗi.",
+				"empty": "Không có lỗi nào trong khoảng này."
+			},
+			"ask": {
+				"title": "Kết quả Ask AI",
+				"description": "Cách các yêu cầu Ask AI được xử lý.",
+				"empty": "Không có yêu cầu Ask AI nào trong khoảng này."
+			},
+			"cost": {
+				"title": "Chi phí ước tính",
+				"description": "Cộng từ chi phí nhà cung cấp báo về.",
+				"empty": "Không theo dõi: các model hiện tại không báo chi phí."
+			}
+		},
+		"generations": {
+			"title": "Yêu cầu AI",
+			"description": "Mỗi dòng là một lượt tạo. Câu lệnh và câu trả lời của AI không bao giờ hiện ở đây.",
+			"filterByFeature": "Lọc theo tính năng",
+			"allStatuses": "Mọi trạng thái",
+			"allFeatures": "Mọi tính năng",
+			"count": "{count, number} yêu cầu",
+			"columns": {
+				"time": "Thời gian",
+				"feature": "Tính năng",
+				"status": "Trạng thái",
+				"workspace": "Workspace",
+				"user": "Người dùng",
+				"model": "Model",
+				"tokens": "Token"
+			},
+			"loading": "Đang tải yêu cầu AI…",
+			"loadFailed": "Không tải được yêu cầu AI",
+			"empty": "Không có yêu cầu AI nào trong khoảng này.",
+			"deletedWorkspace": "Workspace đã xoá",
+			"unknownUser": "Người dùng không rõ"
+		},
+		"capabilities": {
+			"GENERATE_PAGE_COMPOSITION": "Tạo trang",
+			"GENERATE_PAGE_MODIFICATION_PLAN": "Sửa trang",
+			"writing": {
+				"improve": "Cải thiện văn bản"
+			}
+		},
+		"statuses": {
+			"PROCESSING": "Đang xử lý",
+			"COMPLETED": "Hoàn tất",
+			"APPLIED": "Đã áp dụng",
+			"DISCARDED": "Đã bỏ",
+			"FAILED": "Lỗi"
+		},
+		"askStatuses": {
+			"GENERATION_CREATED": "Đã tạo bản nháp",
+			"NEEDS_CLARIFICATION": "Cần làm rõ",
+			"ERROR": "Lỗi"
+		}
+	}
+}

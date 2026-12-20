@@ -1,119 +1,395 @@
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import {
-  Activity, AlertTriangle, ArrowRight, Bot, Building2, CalendarDays,
-  CheckCircle2, Clock3, Cpu, Database, DollarSign, MoreHorizontal,
-  RefreshCw, Server, Users, Zap,
-} from "lucide-react"
+	Archive,
+	Building2,
+	FileText,
+	HardDrive,
+	Layers3,
+	Paperclip,
+	RefreshCw,
+	UserCheck,
+	Users,
+	UserX,
+} from "lucide-react";
 
-import { TrendChart } from "@/modules/dashboard/components/TrendChart"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { MetricCard } from "@/shared/components/MetricCard"
-import { PageHeader } from "@/shared/components/PageHeader"
-import { StatusBadge } from "@/shared/components/StatusBadge"
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useApiErrorMessage } from "@/i18n/use-api-error-message";
+import { useFormat } from "@/i18n/use-format";
+import { cn } from "@/lib/utils";
+import { useAdminDashboardOverview } from "@/modules/dashboard/hooks";
+import { PageHeader } from "@/shared/components/PageHeader";
+import { StatCard } from "@/shared/components/StatCard";
 
-const services = [
-  { name: "Public API", icon: Server, uptime: "99.99%", latency: "128ms", status: "healthy" as const },
-  { name: "PostgreSQL", icon: Database, uptime: "99.98%", latency: "18ms", status: "healthy" as const },
-  { name: "Redis", icon: Zap, uptime: "99.99%", latency: "4ms", status: "healthy" as const },
-  { name: "AI service", icon: Bot, uptime: "99.72%", latency: "1.83s", status: "warning" as const },
-]
+import { DashboardTrendCard } from "../components/DashboardTrendCard";
 
-const workspaces = [
-  { name: "Acme Design", plan: "Enterprise", users: "428", ai: "2.8M", storage: 84, amount: "$4,280" },
-  { name: "Northstar Labs", plan: "Business", users: "216", ai: "1.9M", storage: 62, amount: "$2,840" },
-  { name: "Paper Street", plan: "Business", users: "184", ai: "1.4M", storage: 57, amount: "$2,120" },
-  { name: "Mori Studio", plan: "Pro", users: "98", ai: "948K", storage: 46, amount: "$980" },
-]
+function percentOf(part: number, total: number): number {
+	return total > 0 ? (part / total) * 100 : 0;
+}
+
+type Tone = "blue" | "emerald" | "rose" | "violet" | "amber" | "cyan" | "indigo" | "orange" | "slate";
+
+const toneClassNames: Record<Tone, { icon: string; bar: string; dot: string }> = {
+	blue: { icon: "bg-blue-500/10 text-blue-600 ring-blue-500/20", bar: "bg-blue-500", dot: "bg-blue-500" },
+	emerald: { icon: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/20", bar: "bg-emerald-500", dot: "bg-emerald-500" },
+	rose: { icon: "bg-rose-500/10 text-rose-600 ring-rose-500/20", bar: "bg-rose-400", dot: "bg-rose-400" },
+	violet: { icon: "bg-violet-500/10 text-violet-600 ring-violet-500/20", bar: "bg-violet-500", dot: "bg-violet-500" },
+	amber: { icon: "bg-amber-500/10 text-amber-600 ring-amber-500/20", bar: "bg-amber-400", dot: "bg-amber-400" },
+	cyan: { icon: "bg-cyan-500/10 text-cyan-600 ring-cyan-500/20", bar: "bg-cyan-500", dot: "bg-cyan-500" },
+	indigo: { icon: "bg-indigo-500/10 text-indigo-600 ring-indigo-500/20", bar: "bg-indigo-500", dot: "bg-indigo-500" },
+	orange: { icon: "bg-orange-500/10 text-orange-600 ring-orange-500/20", bar: "bg-orange-500", dot: "bg-orange-500" },
+	slate: { icon: "bg-slate-500/10 text-slate-600 ring-slate-500/20", bar: "bg-slate-400", dot: "bg-slate-400" },
+};
+
+function IconBadge({ icon: Icon, tone, className }: { icon: LucideIcon; tone: Tone; className?: string }) {
+	return (
+		<div
+			className={cn(
+				"grid size-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset",
+				toneClassNames[tone].icon,
+				className,
+			)}
+		>
+			<Icon className='size-5' />
+		</div>
+	);
+}
+
+type Segment = {
+	id: string;
+	label: string;
+	value: number;
+	tone: Tone;
+	icon: LucideIcon;
+};
+
+type BreakdownPanelProps = {
+	title: string;
+	description: string;
+	total: number;
+	totalLabel: string;
+	segments: Segment[];
+	footer?: ReactNode;
+};
+
+function BreakdownPanel({ title, description, total, totalLabel, segments, footer }: BreakdownPanelProps) {
+	const t = useTranslations("dashboard");
+	const format = useFormat();
+
+	return (
+		<Card className='gap-0 py-0 shadow-xs'>
+			<div className='flex items-start justify-between gap-4 border-b px-5 py-4'>
+				<div>
+					<h2 className='text-sm font-semibold'>{title}</h2>
+					<p className='mt-0.5 text-xs text-muted-foreground'>{description}</p>
+				</div>
+				<div className='text-right'>
+					<p className='text-xl font-semibold tabular-nums'>{format.number(total)}</p>
+					<p className='text-[11px] text-muted-foreground'>{totalLabel}</p>
+				</div>
+			</div>
+
+			<CardContent className='space-y-5 p-5'>
+				<div
+					className='flex h-2.5 w-full overflow-hidden rounded-full bg-muted'
+					role='img'
+					aria-label={segments
+						.map((s) =>
+							t("segmentShare", {
+								label: s.label,
+								percent: format.percent(percentOf(s.value, total), 1),
+							}),
+						)
+						.join(", ")}
+				>
+					{segments.map((segment) => (
+						<div
+							key={segment.id}
+							className={cn("h-full transition-[width] duration-500", toneClassNames[segment.tone].bar)}
+							style={{ width: `${percentOf(segment.value, total)}%` }}
+						/>
+					))}
+				</div>
+
+				<ul className='space-y-3'>
+					{segments.map(({ id, label, value, tone, icon: Icon }) => (
+						<li key={id} className='flex items-center gap-3'>
+							<span className={cn("size-2 rounded-full", toneClassNames[tone].dot)} />
+							<Icon className='size-4 text-muted-foreground' />
+							<span className='text-sm'>{label}</span>
+							<span className='ml-auto text-sm font-medium tabular-nums'>{format.number(value)}</span>
+							<span className='w-14 text-right text-xs text-muted-foreground tabular-nums'>
+								{format.percent(percentOf(value, total), 1)}
+							</span>
+						</li>
+					))}
+				</ul>
+
+				{footer ? <div className='border-t pt-4'>{footer}</div> : null}
+			</CardContent>
+		</Card>
+	);
+}
+
+type StatRowProps = {
+	icon: LucideIcon;
+	tone: Tone;
+	label: string;
+	value: string;
+	hint: string;
+};
+
+function StatRow({ icon, tone, label, value, hint }: StatRowProps) {
+	return (
+		<li className='flex items-center gap-3 rounded-lg p-2 -mx-2 transition-colors hover:bg-muted/60'>
+			<IconBadge icon={icon} tone={tone} className='size-9 rounded-lg [&_svg]:size-4' />
+			<div className='min-w-0'>
+				<p className='text-sm font-medium'>{label}</p>
+				<p className='truncate text-xs text-muted-foreground'>{hint}</p>
+			</div>
+			<span className='ml-auto text-base font-semibold tabular-nums'>{value}</span>
+		</li>
+	);
+}
+
+function DashboardLoadingState() {
+	const t = useTranslations("dashboard");
+
+	return (
+		<div className='space-y-6' aria-label={t("loadingMetrics")}>
+			<section className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
+				{Array.from({ length: 4 }).map((_, index) => (
+					<Card key={index} className='py-0 shadow-xs'>
+						<CardContent className='animate-pulse p-5'>
+							<div className='flex items-start justify-between'>
+								<div className='space-y-2.5'>
+									<div className='h-3.5 w-24 rounded bg-muted' />
+									<div className='h-8 w-20 rounded bg-muted' />
+									<div className='h-3 w-32 rounded bg-muted' />
+								</div>
+								<div className='size-10 rounded-xl bg-muted' />
+							</div>
+						</CardContent>
+					</Card>
+				))}
+			</section>
+			<section className='grid gap-4 lg:grid-cols-3'>
+				{Array.from({ length: 3 }).map((_, index) => (
+					<Card key={index} className='py-0 shadow-xs'>
+						<CardContent className='animate-pulse space-y-4 p-5'>
+							<div className='h-4 w-32 rounded bg-muted' />
+							<div className='h-2.5 w-full rounded-full bg-muted' />
+							<div className='h-3 w-full rounded bg-muted' />
+							<div className='h-3 w-3/4 rounded bg-muted' />
+						</CardContent>
+					</Card>
+				))}
+			</section>
+		</div>
+	);
+}
 
 export function DashboardPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow="Friday, August 28"
-        title="Good evening, Alex"
-        description="Here’s what’s happening across the Taskmanly platform today."
-        actions={<Button variant="outline"><RefreshCw className="size-4" /> Refresh data</Button>}
-      />
+	const {
+		data,
+		error,
+		isError,
+		isFetching,
+		isPending,
+		dataUpdatedAt,
+		refetch,
+	} = useAdminDashboardOverview();
+	const t = useTranslations("dashboard");
+	const tCommon = useTranslations("common");
+	const format = useFormat();
+	const errorText = useApiErrorMessage();
 
-      <Card className="py-0 shadow-none">
-        <CardContent className="flex flex-wrap items-center gap-3 p-3">
-          <div className="flex items-center gap-2 px-1 text-xs font-medium text-muted-foreground"><CalendarDays className="size-4" /> Global filters</div>
-          <Select defaultValue="7d"><SelectTrigger className="h-8 w-[142px] text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="today">Today</SelectItem><SelectItem value="7d">Last 7 days</SelectItem><SelectItem value="30d">Last 30 days</SelectItem></SelectContent></Select>
-          <Select defaultValue="prod"><SelectTrigger className="h-8 w-[130px] text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="prod">Production</SelectItem><SelectItem value="stage">Staging</SelectItem></SelectContent></Select>
-          <Select defaultValue="all"><SelectTrigger className="h-8 w-[130px] text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All plans</SelectItem><SelectItem value="enterprise">Enterprise</SelectItem><SelectItem value="business">Business</SelectItem></SelectContent></Select>
-          <span className="ml-auto flex items-center gap-1.5 text-[11px] text-muted-foreground"><Clock3 className="size-3.5" /> Data fresh as of 20:41</span>
-        </CardContent>
-      </Card>
+	const currentDate = format.longDate(new Date());
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Platform metrics">
-        <MetricCard label="Total users" value="128,420" change="12.4%" note="All registered user accounts across the platform." icon={Users} iconClassName="bg-blue-50 text-blue-600" />
-        <MetricCard label="Active workspaces" value="3,842" change="8.7%" note="Workspaces with at least one tracked activity in the selected period." icon={Building2} iconClassName="bg-violet-50 text-violet-600" />
-        <MetricCard label="AI requests" value="1.28M" change="17.2%" note="Completed and failed AI generation requests in the selected period." icon={Bot} iconClassName="bg-amber-50 text-amber-600" />
-        <MetricCard label="API error rate" value="0.42%" change="0.08%" trend="down" note="Percentage of 5xx responses across platform APIs." icon={Activity} iconClassName="bg-emerald-50 text-emerald-600" />
-      </section>
+	if (isPending) {
+		return (
+			<div className='space-y-6'>
+				<PageHeader
+					eyebrow={currentDate}
+					title={t("title")}
+					description={t("descriptionLoading")}
+				/>
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(340px,1fr)]">
-        <Card className="shadow-none">
-          <CardHeader className="flex-row items-start justify-between gap-4">
-            <div><CardTitle>Platform growth</CardTitle><CardDescription>Active users and workspace adoption</CardDescription></div>
-            <Select defaultValue="users"><SelectTrigger className="h-8 w-[126px] text-xs"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="users">Active users</SelectItem><SelectItem value="workspaces">Workspaces</SelectItem></SelectContent></Select>
-          </CardHeader>
-          <CardContent>
-            <div className="mb-3 flex items-baseline gap-3"><span className="text-3xl font-semibold tracking-tight">42,680</span><Badge className="bg-emerald-50 text-emerald-700 hover:bg-emerald-50">+11.8%</Badge></div>
-            <TrendChart />
-          </CardContent>
-        </Card>
+				<DashboardLoadingState />
+			</div>
+		);
+	}
 
-        <Card className="shadow-none">
-          <CardHeader className="flex-row items-start justify-between"><div><CardTitle>Platform health</CardTitle><CardDescription>Live service availability</CardDescription></div><Badge variant="outline" className="gap-1.5 border-emerald-200 bg-emerald-50 text-emerald-700"><span className="size-1.5 rounded-full bg-emerald-500" /> Operational</Badge></CardHeader>
-          <CardContent className="space-y-1">
-            {services.map(({ name, icon: Icon, uptime, latency, status }) => (
-              <div key={name} className="flex items-center gap-3 rounded-lg px-2 py-3 hover:bg-muted/50">
-                <div className="grid size-9 place-items-center rounded-lg bg-muted text-muted-foreground"><Icon className="size-4" /></div>
-                <div className="min-w-0 flex-1"><p className="text-sm font-medium">{name}</p><p className="text-[11px] text-muted-foreground">{uptime} uptime</p></div>
-                <div className="text-right"><StatusBadge status={status} /><p className="mt-1 text-[10px] text-muted-foreground">{latency}</p></div>
-              </div>
-            ))}
-            <Button variant="ghost" className="mt-2 w-full justify-between text-xs text-muted-foreground">View system monitoring <ArrowRight className="size-4" /></Button>
-          </CardContent>
-        </Card>
-      </section>
+	if (isError || !data) {
+		const errorMessage = errorText(error, t("loadError"));
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(340px,1fr)]">
-        <Card className="shadow-none">
-          <CardHeader className="flex-row items-center justify-between"><div><CardTitle>Top consuming workspaces</CardTitle><CardDescription>Ranked by AI usage in the last 7 days</CardDescription></div><Button variant="outline" size="sm">View all</Button></CardHeader>
-          <CardContent className="px-0 pb-0">
-            <Table>
-              <TableHeader><TableRow><TableHead className="pl-6">Workspace</TableHead><TableHead>Members</TableHead><TableHead>AI tokens</TableHead><TableHead>Storage</TableHead><TableHead className="pr-6 text-right">MRR</TableHead></TableRow></TableHeader>
-              <TableBody>{workspaces.map((workspace, index) => <TableRow key={workspace.name}>
-                <TableCell className="pl-6"><div className="flex items-center gap-3"><div className="grid size-8 place-items-center rounded-lg bg-primary/10 text-xs font-semibold text-primary">{workspace.name.slice(0, 2).toUpperCase()}</div><div><p className="text-sm font-medium">{workspace.name}</p><p className="text-[11px] text-muted-foreground">{workspace.plan}</p></div></div></TableCell>
-                <TableCell>{workspace.users}</TableCell><TableCell className="font-mono text-xs">{workspace.ai}</TableCell>
-                <TableCell><div className="w-24"><div className="mb-1 flex justify-between text-[10px] text-muted-foreground"><span>{workspace.storage}%</span></div><Progress value={workspace.storage} className={index === 0 ? "[&>div]:bg-amber-500" : ""} /></div></TableCell>
-                <TableCell className="pr-6 text-right font-medium">{workspace.amount}</TableCell>
-              </TableRow>)}</TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+		return (
+			<div className='space-y-6'>
+				<PageHeader
+					eyebrow={currentDate}
+					title={t("title")}
+					description={t("descriptionError")}
+				/>
 
-        <Card className="shadow-none">
-          <CardHeader className="flex-row items-start justify-between"><div><CardTitle>Open alerts</CardTitle><CardDescription>Events requiring admin attention</CardDescription></div><Button variant="ghost" size="icon"><MoreHorizontal className="size-4" /></Button></CardHeader>
-          <CardContent className="space-y-3">
-            <div className="rounded-lg border border-rose-200 bg-rose-50/60 p-3.5"><div className="flex gap-3"><AlertTriangle className="mt-0.5 size-4 shrink-0 text-rose-600" /><div><div className="flex items-center gap-2"><p className="text-sm font-medium">RAG indexing failures</p><Badge variant="destructive" className="h-5 text-[10px]">Critical</Badge></div><p className="mt-1 text-xs leading-5 text-muted-foreground">24 documents failed across 3 workspaces.</p><p className="mt-2 text-[10px] text-muted-foreground">8 minutes ago</p></div></div></div>
-            <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3.5"><div className="flex gap-3"><Cpu className="mt-0.5 size-4 shrink-0 text-amber-600" /><div><p className="text-sm font-medium">Queue backlog increasing</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Email delivery queue has 1,428 waiting jobs.</p><p className="mt-2 text-[10px] text-muted-foreground">22 minutes ago</p></div></div></div>
-            <div className="rounded-lg border p-3.5"><div className="flex gap-3"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" /><div><p className="text-sm font-medium">Database recovery complete</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Read replica latency has returned to normal.</p><p className="mt-2 text-[10px] text-muted-foreground">1 hour ago</p></div></div></div>
-          </CardContent>
-        </Card>
-      </section>
+				<Card className='items-center border-destructive/30 px-6 py-10 text-center shadow-xs'>
+					<div className='grid size-12 place-items-center rounded-full bg-destructive/10 text-destructive'>
+						<RefreshCw className='size-5' />
+					</div>
+					<div>
+						<p className='text-base font-semibold'>{t("loadErrorTitle")}</p>
+						<p className='mt-1 text-sm text-muted-foreground'>{errorMessage}</p>
+					</div>
+					<Button variant='outline' onClick={() => void refetch()}>
+						<RefreshCw className='size-4' />
+						{tCommon("tryAgain")}
+					</Button>
+				</Card>
+			</div>
+		);
+	}
 
-      <section className="grid gap-4 md:grid-cols-3">
-        {[{ title: "AI cost", value: "$18,420", note: "72% of monthly budget", icon: DollarSign, progress: 72 }, { title: "Queue throughput", value: "42.8K/hr", note: "4 queues, 1 warning", icon: Zap, progress: 86 }, { title: "Storage used", value: "18.4 TB", note: "61% of allocated capacity", icon: Database, progress: 61 }].map(({ title, value, note, icon: Icon, progress }) => (
-          <Card key={title} className="py-0 shadow-none"><CardContent className="p-5"><div className="flex items-start justify-between"><div><p className="text-sm text-muted-foreground">{title}</p><p className="mt-1 text-xl font-semibold">{value}</p></div><Icon className="size-5 text-muted-foreground" /></div><Progress value={progress} className="mt-4" /><p className="mt-2 text-[11px] text-muted-foreground">{note}</p></CardContent></Card>
-        ))}
-      </section>
-    </div>
-  )
+	const activeUserRate = percentOf(data.activeUsers, data.totalUsers);
+	const activeWorkspaces = Math.max(data.totalWorkspaces - data.archivedWorkspaces, 0);
+	const averageAttachmentSize =
+		data.totalAttachments > 0 ? data.storageBytes / data.totalAttachments : 0;
+	const pagesPerWorkspace =
+		data.totalWorkspaces > 0 ? data.totalPages / data.totalWorkspaces : 0;
+
+	const lastUpdated = dataUpdatedAt
+		? t("updated", { time: format.time(dataUpdatedAt) })
+		: t("updatedUnknown");
+
+	return (
+		<div className='space-y-6'>
+			<PageHeader
+				eyebrow={currentDate}
+				title={t("title")}
+				description={t("description")}
+				actions={
+					<>
+						<span className='hidden items-center gap-1.5 text-xs text-muted-foreground sm:inline-flex'>
+							<span className='relative flex size-2'>
+								<span className='absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60' />
+								<span className='relative inline-flex size-2 rounded-full bg-emerald-500' />
+							</span>
+							{lastUpdated}
+						</span>
+						<Button
+							variant='outline'
+							disabled={isFetching}
+							onClick={() => void refetch()}
+						>
+							<RefreshCw className={cn("size-4", isFetching && "animate-spin")} />
+							{isFetching ? t("refreshing") : t("refresh")}
+						</Button>
+					</>
+				}
+			/>
+
+			<section
+				className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'
+				aria-label={t("keyMetrics")}
+			>
+				<StatCard
+					label={t("stats.totalUsers")}
+					value={format.number(data.totalUsers)}
+					detail={t("stats.activeRate", { rate: format.percent(activeUserRate) })}
+					icon={Users}
+					iconClassName='bg-blue-50 text-blue-600'
+				/>
+				<StatCard
+					label={t("stats.workspaces")}
+					value={format.number(data.totalWorkspaces)}
+					detail={t("stats.teamspacesInside", { count: data.totalTeamspaces })}
+					icon={Building2}
+					iconClassName='bg-violet-50 text-violet-600'
+				/>
+				<StatCard
+					label={t("stats.pages")}
+					value={format.number(data.totalPages)}
+					detail={t("stats.pagesPerWorkspace", { value: format.fixed(pagesPerWorkspace, 1) })}
+					icon={FileText}
+					iconClassName='bg-indigo-50 text-indigo-600'
+				/>
+				<StatCard
+					label={t("stats.storageUsed")}
+					value={format.bytes(data.storageBytes)}
+					detail={t("stats.filesUploaded", { count: data.totalAttachments })}
+					icon={HardDrive}
+					iconClassName='bg-orange-50 text-orange-600'
+				/>
+			</section>
+
+			<section className='grid gap-4 lg:grid-cols-3'>
+				<BreakdownPanel
+					title={t("accounts.title")}
+					description={t("accounts.description")}
+					total={data.totalUsers}
+					totalLabel={t("accounts.totalLabel")}
+					segments={[
+						{ id: "active", label: t("accounts.active"), value: data.activeUsers, tone: "emerald", icon: UserCheck },
+						{ id: "inactive", label: t("accounts.inactive"), value: data.inactiveUsers, tone: "rose", icon: UserX },
+					]}
+				/>
+
+				<BreakdownPanel
+					title={t("workspaces.title")}
+					description={t("workspaces.description")}
+					total={data.totalWorkspaces}
+					totalLabel={t("workspaces.totalLabel")}
+					segments={[
+						{ id: "active", label: t("workspaces.active"), value: activeWorkspaces, tone: "violet", icon: Building2 },
+						{ id: "archived", label: t("workspaces.archived"), value: data.archivedWorkspaces, tone: "amber", icon: Archive },
+					]}
+					footer={
+						<div className='flex items-center gap-3'>
+							<Layers3 className='size-4 text-cyan-600' />
+							<span className='text-sm'>{t("workspaces.teamspaces")}</span>
+							<span className='ml-auto text-sm font-medium tabular-nums'>
+								{format.number(data.totalTeamspaces)}
+							</span>
+						</div>
+					}
+				/>
+
+				<Card className='gap-0 py-0 shadow-xs'>
+					<div className='border-b px-5 py-4'>
+						<h2 className='text-sm font-semibold'>{t("content.title")}</h2>
+						<p className='mt-0.5 text-xs text-muted-foreground'>
+							{t("content.description")}
+						</p>
+					</div>
+					<CardContent className='p-5'>
+						<ul className='space-y-1'>
+							<StatRow
+								icon={FileText}
+								tone='indigo'
+								label={t("content.pages")}
+								hint={t("content.pagesHint")}
+								value={format.number(data.totalPages)}
+							/>
+							<StatRow
+								icon={Paperclip}
+								tone='orange'
+								label={t("content.attachments")}
+								hint={t("content.attachmentsHint")}
+								value={format.number(data.totalAttachments)}
+							/>
+							<StatRow
+								icon={HardDrive}
+								tone='slate'
+								label={t("content.storage")}
+								hint={t("content.storageHint", { size: format.bytes(averageAttachmentSize) })}
+								value={format.bytes(data.storageBytes)}
+							/>
+						</ul>
+					</CardContent>
+				</Card>
+			</section>
+
+			<DashboardTrendCard />
+		</div>
+	);
 }
