@@ -8,6 +8,7 @@ export type SystemRole = "USER" | "SYSTEM_ADMIN" | "SUPER_ADMIN";
 export interface AdminUserSummary {
   id: string;
   email: string;
+  contactEmail: string | null;
   username: string;
   systemRole: SystemRole;
   isActive: boolean;
@@ -48,9 +49,16 @@ export interface AdminUserStatusResult {
 
 export type InvitableSystemRole = Exclude<SystemRole, "USER">;
 
+export interface InviteAdminInput {
+  email: string;
+  accountName?: string;
+  systemRole: InvitableSystemRole;
+}
+
 export interface AdminInvitationResult {
   id: string;
   email: string;
+  contactEmail: string;
   username: string;
   systemRole: SystemRole;
   activationExpiresAt: string;

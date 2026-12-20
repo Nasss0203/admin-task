@@ -28,6 +28,11 @@ import type {
 	AdminUserSummary,
 	InvitableSystemRole,
 } from "../types";
+import {
+	ADMIN_ACCOUNT_DOMAIN,
+	ADMIN_ACCOUNT_NAME_PATTERN,
+	suggestAccountName,
+} from "../utils/admin-invitation";
 import { useRoleLabel } from "../utils/use-role-label";
 
 const INVITABLE_ROLES: InvitableSystemRole[] = ["SYSTEM_ADMIN", "SUPER_ADMIN"];
@@ -55,6 +60,7 @@ function InvitationResult({
 			>
 				{result.invitationSent
 					? t("sent", {
+							contactEmail: result.contactEmail,
 							email: result.email,
 							expiresAt: format.dateTime(result.activationExpiresAt),
 						})
@@ -77,15 +83,24 @@ function InviteAdminForm({ onClose }: { onClose: () => void }) {
 	const roleLabel = useRoleLabel();
 	const mutation = useInviteAdmin();
 	const [email, setEmail] = useState("");
+	const [editedAccountName, setEditedAccountName] = useState<string | null>(null);
 	const [role, setRole] = useState<InvitableSystemRole>("SYSTEM_ADMIN");
 
 	if (mutation.data) {
 		return <InvitationResult result={mutation.data} onClose={onClose} />;
 	}
 
+	const suggestedAccountName = suggestAccountName(email);
+
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		mutation.mutate({ email: email.trim(), systemRole: role });
+		mutation.mutate({
+			email: email.trim(),
+			systemRole: role,
+			...(editedAccountName && editedAccountName !== suggestedAccountName
+				? { accountName: editedAccountName }
+				: {}),
+		});
 	};
 
 	return (
@@ -101,6 +116,40 @@ function InviteAdminForm({ onClose }: { onClose: () => void }) {
 					disabled={mutation.isPending}
 					onChange={(event) => setEmail(event.target.value)}
 				/>
+			</div>
+
+			<div className='space-y-2'>
+				<Label htmlFor='invite-admin-account'>{t("accountLabel")}</Label>
+				<div className='flex items-center gap-2'>
+					<Input
+						id='invite-admin-account'
+						className='min-w-0 flex-1'
+						autoComplete='off'
+						autoCapitalize='none'
+						spellCheck={false}
+						pattern={ADMIN_ACCOUNT_NAME_PATTERN}
+						title={t("accountRule")}
+						aria-describedby='invite-admin-account-domain invite-admin-account-hint'
+						placeholder={suggestedAccountName}
+						value={editedAccountName ?? suggestedAccountName}
+						disabled={mutation.isPending}
+						onChange={(event) =>
+							setEditedAccountName(event.target.value.trim().toLowerCase())
+						}
+					/>
+					<span
+						id='invite-admin-account-domain'
+						className='shrink-0 text-sm text-muted-foreground'
+					>
+						@{ADMIN_ACCOUNT_DOMAIN}
+					</span>
+				</div>
+				<p
+					id='invite-admin-account-hint'
+					className='text-xs text-muted-foreground'
+				>
+					{t("accountHint")}
+				</p>
 			</div>
 
 			<div className='space-y-2'>
@@ -187,7 +236,10 @@ function ResendInvitationBody({
 	return (
 		<>
 			<p className='text-sm text-muted-foreground'>
-				{t("description", { email: user.email })}
+				{t("description", {
+					contactEmail: user.contactEmail ?? user.email,
+					email: user.email,
+				})}
 			</p>
 
 			{mutation.isError ? (

@@ -119,6 +119,12 @@ export function UserDetailDialog({ userId, onOpenChange }: UserDetailDialogProps
 								{user.isEmailVerified ? t("verified") : t("notVerified")}
 							</DetailRow>
 
+							{user.contactEmail ? (
+								<DetailRow label={t("contactEmail")}>
+									<span className='break-all'>{user.contactEmail}</span>
+								</DetailRow>
+							) : null}
+
 							<DetailRow label={t("joined")}>
 								{format.dateTime(user.createdAt)}
 							</DetailRow>

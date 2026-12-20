@@ -111,6 +111,7 @@ export const dashboardTrend: AdminDashboardTrend = {
 export const lan: AdminUserSummary = {
 	id: "user-lan",
 	email: "lan@example.test",
+	contactEmail: null,
 	username: "Lan",
 	systemRole: "USER",
 	isActive: true,
@@ -121,6 +122,7 @@ export const lan: AdminUserSummary = {
 export const lockedMinh: AdminUserSummary = {
 	id: "user-minh",
 	email: "minh@example.test",
+	contactEmail: null,
 	username: "Minh",
 	systemRole: "SYSTEM_ADMIN",
 	isActive: false,
@@ -131,6 +133,7 @@ export const lockedMinh: AdminUserSummary = {
 export const rootAsUser: AdminUserSummary = {
 	id: ADMIN_ID,
 	email: adminUser.email,
+	contactEmail: null,
 	username: adminUser.username,
 	systemRole: "SUPER_ADMIN",
 	isActive: true,

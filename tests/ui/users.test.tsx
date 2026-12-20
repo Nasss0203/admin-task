@@ -195,7 +195,8 @@ describe("user details", () => {
 describe("administrator invitations", () => {
 	const invitation = {
 		id: "user-new",
-		email: "new.admin@example.test",
+		email: "new.admin@admin.taskmanly.app",
+		contactEmail: "new.admin@example.test",
 		username: "new.admin",
 		systemRole: "SUPER_ADMIN",
 		activationExpiresAt: "2026-12-20T10:00:00.000Z",
@@ -209,16 +210,59 @@ describe("administrator invitations", () => {
 
 		await user.click(screen.getByRole("button", { name: "Invite administrator" }));
 		const form = await dialog();
-		await user.type(form.getByLabelText("Email"), " new.admin@example.test ");
+		await user.type(form.getByLabelText("Invitation email"), " new.admin@example.test ");
+		expect(form.getByLabelText("Sign-in account")).toHaveValue("new.admin");
+		expect(form.getByText("@admin.taskmanly.app")).toBeInTheDocument();
 		await choose(user, form.getByRole("combobox", { name: "System role" }), "Super admin");
 		await user.click(form.getByRole("button", { name: "Send invitation" }));
 
 		expect(await screen.findByRole("status")).toHaveTextContent(
-			"Invitation sent to new.admin@example.test",
+			"Invitation sent to new.admin@example.test. Sign-in account: new.admin@admin.taskmanly.app.",
 		);
 		expect(fakeApi.lastRequest("POST /admin/users/invitations")?.body).toEqual({
 			email: "new.admin@example.test",
 			systemRole: "SUPER_ADMIN",
+		});
+	});
+
+	it("sends the account name only when the inviter changed it", async () => {
+		const { user } = await renderApp("/users");
+		await rowOf("lan@example.test");
+		fakeApi.on("POST /admin/users/invitations", invitation);
+
+		await user.click(screen.getByRole("button", { name: "Invite administrator" }));
+		const form = await dialog();
+		const account = form.getByLabelText("Sign-in account");
+		await user.type(form.getByLabelText("Invitation email"), "Nam+Ops@example.test");
+		expect(account).toHaveValue("namops");
+
+		await user.clear(account);
+		await user.type(account, "Nam.Nguyen");
+		await user.click(form.getByRole("button", { name: "Send invitation" }));
+
+		await screen.findByRole("status");
+		expect(fakeApi.lastRequest("POST /admin/users/invitations")?.body).toEqual({
+			email: "Nam+Ops@example.test",
+			accountName: "nam.nguyen",
+			systemRole: "SYSTEM_ADMIN",
+		});
+	});
+
+	it("lets the server create the account name when the field is emptied", async () => {
+		const { user } = await renderApp("/users");
+		await rowOf("lan@example.test");
+		fakeApi.on("POST /admin/users/invitations", invitation);
+
+		await user.click(screen.getByRole("button", { name: "Invite administrator" }));
+		const form = await dialog();
+		await user.type(form.getByLabelText("Invitation email"), "nam@example.test");
+		await user.clear(form.getByLabelText("Sign-in account"));
+		await user.click(form.getByRole("button", { name: "Send invitation" }));
+
+		await screen.findByRole("status");
+		expect(fakeApi.lastRequest("POST /admin/users/invitations")?.body).toEqual({
+			email: "nam@example.test",
+			systemRole: "SYSTEM_ADMIN",
 		});
 	});
 
@@ -234,11 +278,11 @@ describe("administrator invitations", () => {
 
 		await user.click(screen.getByRole("button", { name: "Invite administrator" }));
 		const form = await dialog();
-		await user.type(form.getByLabelText("Email"), "lan@example.test");
+		await user.type(form.getByLabelText("Invitation email"), "lan@example.test");
 		await user.click(form.getByRole("button", { name: "Send invitation" }));
 
 		expect(
-			await form.findByText(/already exists/i),
+			await form.findByText("This account name is already used. Choose another one."),
 		).toBeInTheDocument();
 		expect(screen.queryByRole("status")).not.toBeInTheDocument();
 	});
@@ -250,6 +294,7 @@ describe("administrator invitations", () => {
 			...invitation,
 			id: "user-minh",
 			email: "minh@example.test",
+			contactEmail: "minh@example.test",
 		});
 
 		await openRowMenu(user, "Minh", "Resend invitation");

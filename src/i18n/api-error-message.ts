@@ -3,6 +3,7 @@ import { ApiError } from "../shared/api/api-error.ts";
 export const TRANSLATED_API_ERROR_CODES = [
 	"AUTH_INVALID_CREDENTIALS",
 	"USER_INACTIVE",
+	"USER_ALREADY_EXISTS",
 	"NETWORK_ERROR",
 	"UNKNOWN_ERROR",
 	"INVALID_RESPONSE",

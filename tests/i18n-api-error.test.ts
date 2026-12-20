@@ -17,6 +17,7 @@ test("translates only the agreed codes", () => {
 		"INVALID_RESPONSE",
 		"NETWORK_ERROR",
 		"UNKNOWN_ERROR",
+		"USER_ALREADY_EXISTS",
 		"USER_INACTIVE",
 	]);
 

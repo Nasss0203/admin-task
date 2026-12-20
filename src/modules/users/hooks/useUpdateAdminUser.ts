@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { dashboardQueryKeys } from "@/modules/dashboard/hooks/dashboard-query-keys";
 
 import { usersApi } from "../api";
-import type { InvitableSystemRole, SystemRole } from "../types";
+import type { SystemRole } from "../types";
 import { usersQueryKeys } from "./users-query-keys";
 
 function useRefreshUsersAfterChange() {
@@ -47,13 +47,7 @@ export function useInviteAdmin() {
   const refresh = useRefreshUsersAfterChange();
 
   return useMutation({
-    mutationFn: ({
-      email,
-      systemRole,
-    }: {
-      email: string;
-      systemRole: InvitableSystemRole;
-    }) => usersApi.inviteAdmin(email, systemRole),
+    mutationFn: usersApi.inviteAdmin,
     onSuccess: refresh,
   });
 }

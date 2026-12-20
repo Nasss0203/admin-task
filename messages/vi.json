@@ -25,6 +25,7 @@
 		"api": {
 			"AUTH_INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng",
 			"USER_INACTIVE": "Tài khoản đã bị vô hiệu hoá",
+			"USER_ALREADY_EXISTS": "Tên tài khoản này đã được dùng. Hãy chọn tên khác.",
 			"NETWORK_ERROR": "Không kết nối được máy chủ",
 			"UNKNOWN_ERROR": "Đã xảy ra lỗi không mong muốn",
 			"INVALID_RESPONSE": "Máy chủ trả về dữ liệu không hợp lệ"
@@ -205,6 +206,7 @@
 			"email": "Email",
 			"verified": "Đã xác minh",
 			"notVerified": "Chưa xác minh",
+			"contactEmail": "Email nhận thư",
 			"joined": "Ngày tham gia",
 			"lastUpdated": "Cập nhật lần cuối",
 			"userId": "ID người dùng",
@@ -242,17 +244,20 @@
 		"inviteDialog": {
 			"title": "Mời quản trị viên",
 			"description": "Hệ thống gửi link kích hoạt qua email. Người được mời tự đặt mật khẩu; link hết hạn sau 72 giờ.",
-			"emailLabel": "Email",
+			"emailLabel": "Email nhận lời mời",
+			"accountLabel": "Tài khoản đăng nhập",
+			"accountRule": "Dùng 3–50 ký tự: chữ thường, số, dấu chấm và gạch nối.",
+			"accountHint": "Giữ nguyên hoặc để trống để hệ thống tự tạo. Nếu tên tự tạo bị trùng, hệ thống thêm -2, -3.",
 			"roleLabel": "Vai trò hệ thống",
 			"submit": "Gửi lời mời",
 			"sending": "Đang gửi...",
 			"error": "Không gửi được lời mời",
-			"sent": "Đã gửi lời mời tới {email}. Link hết hạn lúc {expiresAt}.",
+			"sent": "Đã gửi lời mời tới {contactEmail}. Tài khoản đăng nhập: {email}. Link hết hạn lúc {expiresAt}.",
 			"notSent": "Đã tạo tài khoản cho {email} nhưng chưa gửi được email. Dùng \"Gửi lại lời mời\" trong danh sách người dùng."
 		},
 		"resendDialog": {
 			"title": "Gửi lại lời mời",
-			"description": "Gửi link kích hoạt mới tới {email}. Link cũ sẽ không dùng được nữa.",
+			"description": "Gửi link kích hoạt mới cho tài khoản {email} tới {contactEmail}. Link cũ sẽ không dùng được nữa.",
 			"submit": "Gửi lại",
 			"sending": "Đang gửi...",
 			"error": "Không gửi lại được lời mời"
