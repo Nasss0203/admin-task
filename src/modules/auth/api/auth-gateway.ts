@@ -1,4 +1,4 @@
-import axios, { type AxiosRequestConfig } from "axios";
+import axios, { AxiosError, type AxiosRequestConfig } from "axios";
 
 import { API_CONFIG } from "@/shared/api/api-config";
 import {
@@ -17,17 +17,47 @@ import type {
 	LoginResponse,
 } from "../types/auth.types";
 
+const REFRESH_RETRY_DELAYS_MS = [1_000, 3_000];
+
 const rawAuthInstance = axios.create(API_CONFIG);
 
-rawAuthInstance.interceptors.response.use(
-	(response) => response,
-	(error: unknown) => Promise.reject(normalizeApiError(error)),
-);
+function isTemporaryFailure(error: unknown): boolean {
+	if (!axios.isAxiosError(error)) {
+		return false;
+	}
+
+	return error.response
+		? error.response.status >= 500
+		: error.code === AxiosError.ERR_NETWORK;
+}
+
+async function sendAuthRequest<T>(
+	config: AxiosRequestConfig,
+	retryDelays: number[],
+) {
+	for (const delay of retryDelays) {
+		try {
+			return await rawAuthInstance.request<ApiResponse<T>>(config);
+		} catch (error) {
+			if (!isTemporaryFailure(error)) {
+				throw error;
+			}
+			await new Promise((resolve) => setTimeout(resolve, delay));
+		}
+	}
+
+	return rawAuthInstance.request<ApiResponse<T>>(config);
+}
 
 async function executeAuthRequest<T>(
 	config: AxiosRequestConfig,
+	retryDelays: number[] = [],
 ): Promise<T> {
-	const response = await rawAuthInstance.request<ApiResponse<T>>(config);
+	const response = await sendAuthRequest<T>(config, retryDelays).catch(
+		(error: unknown) => {
+			throw normalizeApiError(error);
+		},
+	);
 
 	if (response.status === 204) {
 		return undefined as T;
@@ -52,7 +82,10 @@ export const authGateway = {
 	},
 
 	refresh(): Promise<LoginResponse> {
-		return executeAuthRequest<LoginResponse>(createRefreshRequest());
+		return executeAuthRequest<LoginResponse>(
+			createRefreshRequest(),
+			REFRESH_RETRY_DELAYS_MS,
+		);
 	},
 
 	getMe(accessToken: string): Promise<AuthUser> {

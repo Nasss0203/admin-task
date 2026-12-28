@@ -86,8 +86,11 @@ authenticatedInstance.interceptors.response.use(
 			);
 			return await authenticatedInstance.request(requestConfig);
 		} catch (refreshError) {
-			authStore.clear();
-			return Promise.reject(normalizeApiError(refreshError));
+			const refreshApiError = normalizeApiError(refreshError);
+			if (refreshApiError.isUnauthorized) {
+				authStore.clear();
+			}
+			return Promise.reject(refreshApiError);
 		}
 	},
 );

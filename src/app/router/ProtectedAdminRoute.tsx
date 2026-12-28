@@ -1,4 +1,4 @@
-import { LoaderCircle, ShieldAlert } from "lucide-react";
+import { CloudOff, LoaderCircle, ShieldAlert } from "lucide-react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useTranslations } from "use-intl";
 
@@ -14,10 +14,11 @@ export function ProtectedAdminRoute() {
 	const tLayout = useTranslations("layout");
 	const logoutMutation = useLogout();
 	const location = useLocation();
-	const { accessToken, isBootstrapped } = useAuthStore();
+	const { accessToken, isBootstrapped, hasConnectionError } = useAuthStore();
 	const authRouteDecision = getAuthRouteDecision({
 		accessToken,
 		isBootstrapped,
+		hasConnectionError,
 	});
 
 	const {
@@ -34,6 +35,32 @@ export function ProtectedAdminRoute() {
 				<div className='flex items-center gap-2 text-sm text-muted-foreground'>
 					<LoaderCircle className='size-4 animate-spin' />
 					{t("verifying")}
+				</div>
+			</div>
+		);
+	}
+
+	if (authRouteDecision === "unreachable") {
+		return (
+			<div className='flex min-h-screen items-center justify-center p-6'>
+				<div className='w-full max-w-md rounded-xl border bg-card p-6 text-center shadow-sm'>
+					<CloudOff className='mx-auto size-10 text-muted-foreground' />
+
+					<h1 className='mt-4 text-xl font-semibold'>
+						{t("unreachableTitle")}
+					</h1>
+
+					<p className='mt-2 text-sm text-muted-foreground'>
+						{t("unreachableDescription")}
+					</p>
+
+					<Button
+						type='button'
+						className='mt-5'
+						onClick={() => window.location.reload()}
+					>
+						{tCommon("tryAgain")}
+					</Button>
 				</div>
 			</div>
 		);

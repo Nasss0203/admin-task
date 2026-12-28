@@ -1,3 +1,5 @@
+import { ApiError } from "../../../shared/api/api-error.ts";
+
 export interface LifecycleState<TUser> {
 	accessToken: string | null;
 	user: TUser | null;
@@ -9,7 +11,7 @@ export interface LifecycleStore<TUser> {
 	setAccessToken(accessToken: string): void;
 	setUser(user: TUser): void;
 	startBootstrap(): void;
-	finishBootstrap(): void;
+	finishBootstrap(hasConnectionError: boolean): void;
 	clear(): void;
 }
 
@@ -60,6 +62,8 @@ export function createAuthLifecycle<TCredentials, TUser>(
 			if (!bootstrapPromise) {
 				store.startBootstrap();
 				bootstrapPromise = (async () => {
+					let hasConnectionError = false;
+
 					try {
 						let { accessToken } = store.getState();
 
@@ -71,11 +75,14 @@ export function createAuthLifecycle<TCredentials, TUser>(
 
 						await loadUser(accessToken);
 						return true;
-					} catch {
+					} catch (error) {
 						store.clear();
+						hasConnectionError = !(
+							error instanceof ApiError && error.isUnauthorized
+						);
 						return false;
 					} finally {
-						store.finishBootstrap();
+						store.finishBootstrap(hasConnectionError);
 					}
 				})().finally(() => {
 					bootstrapPromise = null;
