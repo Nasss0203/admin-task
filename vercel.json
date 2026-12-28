@@ -1,5 +1,20 @@
 {
   "git": { "deploymentEnabled": false },
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "continue": true,
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": { "key": "x-origin-secret" },
+          "args": "$ORIGIN_SECRET",
+          "env": ["ORIGIN_SECRET"]
+        }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://dwj791jjp4bw4.cloudfront.net/api/:path*" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
