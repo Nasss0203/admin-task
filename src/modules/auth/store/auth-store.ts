@@ -7,6 +7,7 @@ export interface AuthState {
 	user: AuthUser | null;
 	isBootstrapping: boolean;
 	isBootstrapped: boolean;
+	hasConnectionError: boolean;
 }
 
 const initialState: AuthState = {
@@ -14,6 +15,7 @@ const initialState: AuthState = {
 	user: null,
 	isBootstrapping: false,
 	isBootstrapped: false,
+	hasConnectionError: false,
 };
 
 let state = initialState;
@@ -50,11 +52,12 @@ export const authStore = {
 		});
 	},
 
-	finishBootstrap(): void {
+	finishBootstrap(hasConnectionError: boolean): void {
 		updateState({
 			...state,
 			isBootstrapping: false,
 			isBootstrapped: true,
+			hasConnectionError,
 		});
 	},
 
@@ -63,6 +66,7 @@ export const authStore = {
 			...state,
 			accessToken: null,
 			user: null,
+			hasConnectionError: false,
 		});
 	},
 };

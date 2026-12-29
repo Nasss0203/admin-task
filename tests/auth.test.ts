@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { ApiError } from "../src/shared/api/api-error.ts";
 import {
 	createLoginRequest,
 	createLogoutRequest,
@@ -24,11 +25,15 @@ interface Credentials {
 }
 
 function createTestStore() {
-	let state: LifecycleState<TestUser> & { isBootstrapping: boolean } = {
+	let state: LifecycleState<TestUser> & {
+		isBootstrapping: boolean;
+		hasConnectionError: boolean;
+	} = {
 		accessToken: null,
 		user: null,
 		isBootstrapped: false,
 		isBootstrapping: false,
+		hasConnectionError: false,
 	};
 
 	return {
@@ -46,11 +51,12 @@ function createTestStore() {
 				isBootstrapped: false,
 			};
 		},
-		finishBootstrap: () => {
+		finishBootstrap: (hasConnectionError: boolean) => {
 			state = {
 				...state,
 				isBootstrapping: false,
 				isBootstrapped: true,
+				hasConnectionError,
 			};
 		},
 		clear: () => {
@@ -93,15 +99,19 @@ test("login stores only the access token and current user in memory", async () =
 		user: { id: "user-1", email: "admin@example.com" },
 		isBootstrapped: false,
 		isBootstrapping: false,
+		hasConnectionError: false,
 	});
 });
 
-test("refresh and logout requests send an empty body with credentials", () => {
+test("refresh outlives its page and keeps the browser User-Agent, logout is a plain request", () => {
 	assert.deepEqual(createRefreshRequest(), {
 		method: "POST",
 		url: "/auth/refresh",
 		data: {},
 		withCredentials: true,
+		adapter: "fetch",
+		fetchOptions: { keepalive: true },
+		headers: { "User-Agent": false },
 	});
 	assert.deepEqual(createLogoutRequest(), {
 		method: "POST",
@@ -161,13 +171,13 @@ test("reload bootstrap refreshes first and then loads /auth/me", async () => {
 	assert.equal(store.getState().user?.id, "user-1");
 });
 
-test("failed refresh clears auth and makes the guard choose login", async () => {
+test("refused refresh clears auth and makes the guard choose login", async () => {
 	const store = createTestStore();
 	const lifecycle = createAuthLifecycle<Credentials, TestUser>(
 		store,
 		createDependencies({
 			refresh: async () => {
-				throw new Error("expired");
+				throw new ApiError({ statusCode: 401, message: "expired" });
 			},
 		}),
 	);
@@ -179,6 +189,26 @@ test("failed refresh clears auth and makes the guard choose login", async () => 
 	);
 	assert.equal(store.getState().user, null);
 });
+
+for (const failingStep of ["refresh", "getMe"]) {
+	test(`temporary ${failingStep} failure does not make the guard choose login`, async () => {
+		const store = createTestStore();
+		const lifecycle = createAuthLifecycle<Credentials, TestUser>(
+			store,
+			createDependencies({
+				[failingStep]: async () => {
+					throw new ApiError({ statusCode: 503, message: "unavailable" });
+				},
+			}),
+		);
+
+		assert.equal(await lifecycle.bootstrap(), false);
+		assert.equal(
+			getAuthRouteDecision(store.getState()),
+			"unreachable",
+		);
+	});
+}
 
 test("logout clears local auth even when the server request fails", async () => {
 	const store = createTestStore();

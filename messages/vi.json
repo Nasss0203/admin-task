@@ -74,7 +74,9 @@
 		"deniedTitle": "Không có quyền truy cập",
 		"deniedDescription": "Tài khoản của bạn không có quyền vào khu vực quản trị.",
 		"failedTitle": "Không kiểm tra được quyền",
-		"failedDescription": "Máy chủ chưa kiểm tra được quyền quản trị của bạn. Vui lòng thử lại."
+		"failedDescription": "Máy chủ chưa kiểm tra được quyền quản trị của bạn. Vui lòng thử lại.",
+		"unreachableTitle": "Không kết nối được máy chủ",
+		"unreachableDescription": "Lỗi này không làm bạn bị đăng xuất. Hãy kiểm tra mạng rồi thử lại."
 	},
 	"login": {
 		"badge": "Chỉ dành cho quản trị viên",

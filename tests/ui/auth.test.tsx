@@ -1,8 +1,10 @@
 import { screen, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { AxiosError } from "axios";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { router } from "@/app/router/router";
 import { authStore } from "@/modules/auth/store/auth-store";
+import { apiClient } from "@/shared/api";
 
 import { fakeApi } from "./support/fake-api";
 import { choose, currentUrl, renderApp, signInAs } from "./support/render-app";
@@ -83,6 +85,102 @@ describe("sign in", () => {
 		expect(
 			await screen.findByRole("heading", { name: "Admin dashboard" }),
 		).toBeInTheDocument();
+	});
+});
+
+describe("temporary token refresh failures", () => {
+	const refreshCalls = () => fakeApi.requests("POST /auth/refresh").length;
+	const loseConnection = (code: string) => () =>
+		fakeApi.onRequest("POST /auth/refresh", () => {
+			throw new AxiosError("Connection lost", code);
+		});
+	const failWith = (status: number) => () =>
+		fakeApi.fail("POST /auth/refresh", status, "Refresh failed");
+
+	beforeEach(() => {
+		vi.useFakeTimers({ toFake: ["setTimeout"], shouldAdvanceTime: true });
+	});
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	it.each([
+		["the network is down", loseConnection(AxiosError.ERR_NETWORK), 3],
+		["the server answers 503", failWith(503), 3],
+		["the server answers 429", failWith(429), 1],
+		["no answer comes in time", loseConnection(AxiosError.ETIMEDOUT), 1],
+	])("keeps the session and offers to retry when %s", async (_reason, arrange, calls) => {
+		await renderApp("/users", { arrange });
+
+		expect(
+			await screen.findByText("Can't reach the server", {}, { timeout: 8_000 }),
+		).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+		expect(currentUrl()).toBe("/users");
+		expect(refreshCalls()).toBe(calls);
+	});
+
+	it("opens the dashboard when only the first refresh fails", async () => {
+		let isFirstCall = true;
+		await renderApp("/", {
+			arrange: () =>
+				fakeApi.onRequest("POST /auth/refresh", () => {
+					if (isFirstCall) {
+						isFirstCall = false;
+						throw new AxiosError("Connection lost", AxiosError.ERR_NETWORK);
+					}
+					return { access_token: "test-access-token" };
+				}),
+		});
+
+		expect(
+			await screen.findByRole("heading", { name: "Admin dashboard" }),
+		).toBeInTheDocument();
+		expect(refreshCalls()).toBe(2);
+	});
+
+	it("still shows the sign in form to a visitor", async () => {
+		await renderApp("/login", { arrange: failWith(429) });
+		await waitFor(() => expect(authStore.getState().isBootstrapped).toBe(true));
+
+		expect(await screen.findByText("Sign in to Taskmanly")).toBeInTheDocument();
+		expect(screen.queryByText("Can't reach the server")).not.toBeInTheDocument();
+	});
+
+	it.each([
+		["keeps", "the refresh is limited", 429, "/", "test-access-token"],
+		["keeps", "the server is down", 503, "/", "test-access-token"],
+		["ends", "the refresh is refused", 401, "/login", null],
+	])("%s an open session when %s", async (_result, _reason, status, url, accessToken) => {
+		await renderApp("/");
+		await screen.findByRole("heading", { name: "Admin dashboard" });
+		fakeApi.fail("GET /admin/users", 401, "Token expired");
+		fakeApi.fail("POST /auth/refresh", status, "Refresh failed");
+
+		await expect(apiClient.get("/admin/users")).rejects.toMatchObject({
+			statusCode: status,
+		});
+
+		await waitFor(() => expect(currentUrl()).toBe(url));
+		expect(authStore.getState().accessToken).toBe(accessToken);
+	});
+
+	it("keeps an open session when the repeated request fails", async () => {
+		await renderApp("/");
+		await screen.findByRole("heading", { name: "Admin dashboard" });
+		fakeApi.fail("GET /admin/users", 401, "Token expired");
+		fakeApi.onRequest("POST /auth/refresh", () => {
+			fakeApi.fail("GET /admin/users", 500, "Server error");
+			return { access_token: "new-access-token" };
+		});
+
+		await expect(apiClient.get("/admin/users")).rejects.toMatchObject({
+			statusCode: 500,
+		});
+
+		expect(authStore.getState().accessToken).toBe("new-access-token");
+		expect(currentUrl()).toBe("/");
 	});
 });
 

@@ -19,6 +19,7 @@ interface RenderAppOptions {
 	systemRole?: SystemRole;
 	signedIn?: boolean;
 	accessFailure?: number;
+	arrange?: () => void;
 }
 
 export function signInAs({
@@ -61,6 +62,8 @@ export async function renderApp(path: string, options: RenderAppOptions = {}) {
 	if (fakeApi.unset("GET /admin/dashboard/trends")) {
 		fakeApi.on("GET /admin/dashboard/trends", dashboardTrend);
 	}
+
+	options.arrange?.();
 
 	await act(() => router.navigate(path));
 	const view = render(

@@ -5,7 +5,15 @@ import { afterEach, beforeEach, expect, vi } from "vitest";
 
 import { fakeAdapter, fakeApi } from "./fake-api";
 
-axios.defaults.adapter = fakeAdapter;
+const createInstance = axios.create;
+axios.create = (config) => {
+	const instance = createInstance(config);
+	instance.interceptors.request.use((request) => ({
+		...request,
+		adapter: fakeAdapter,
+	}));
+	return instance;
+};
 
 configure({ asyncUtilTimeout: 5_000 });
 

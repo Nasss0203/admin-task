@@ -1,12 +1,17 @@
-export type AuthRouteDecision = "loading" | "login" | "authorized";
+export type AuthRouteDecision = "loading" | "unreachable" | "login" | "authorized";
 
 export function getAuthRouteDecision(state: {
 	isBootstrapped: boolean;
 	accessToken: string | null;
+	hasConnectionError: boolean;
 }): AuthRouteDecision {
 	if (!state.isBootstrapped) {
 		return "loading";
 	}
 
-	return state.accessToken ? "authorized" : "login";
+	if (state.accessToken) {
+		return "authorized";
+	}
+
+	return state.hasConnectionError ? "unreachable" : "login";
 }

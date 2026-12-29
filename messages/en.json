@@ -74,7 +74,9 @@
 		"deniedTitle": "Access denied",
 		"deniedDescription": "Your account does not have permission to access the administrator area.",
 		"failedTitle": "Unable to verify access",
-		"failedDescription": "The server could not verify your administrator access. Please try again."
+		"failedDescription": "The server could not verify your administrator access. Please try again.",
+		"unreachableTitle": "Can't reach the server",
+		"unreachableDescription": "This doesn't sign you out. Check your connection, then try again."
 	},
 	"login": {
 		"badge": "Restricted admin access",
