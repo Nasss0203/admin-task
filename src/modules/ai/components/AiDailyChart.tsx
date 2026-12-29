@@ -18,6 +18,22 @@ function niceMax(value: number): number {
 	return rounded % 4 === 0 ? rounded : Math.ceil(value / 4) * 4;
 }
 
+const TOKEN_LINES = [
+	{ key: "promptTokens", color: "#f59e0b", dash: undefined },
+	{ key: "completionTokens", color: "#0f172a", dash: "6 4" },
+] as const;
+
+function LegendLine({ color, dash, label }: { color: string; dash?: string; label: string }) {
+	return (
+		<span className='flex items-center gap-1.5'>
+			<svg className='h-2 w-5' viewBox='0 0 20 8' aria-hidden='true'>
+				<line x1='0' x2='20' y1='4' y2='4' stroke={color} strokeWidth='2' strokeDasharray={dash} />
+			</svg>
+			{label}
+		</span>
+	);
+}
+
 function LegendDot({ className, label }: { className: string; label: string }) {
 	return (
 		<span className='flex items-center gap-1.5'>
@@ -36,6 +52,12 @@ export function AiDailyChart({ days }: { days: AdminAiOverview["byDay"] }) {
 	const labelEvery = Math.max(1, Math.ceil(days.length / 8));
 	const total = days.reduce((sum, day) => sum + day.total, 0);
 	const failed = days.reduce((sum, day) => sum + day.failed, 0);
+	const promptTokens = days.reduce((sum, day) => sum + day.promptTokens, 0);
+	const completionTokens = days.reduce((sum, day) => sum + day.completionTokens, 0);
+	const hasTokens = promptTokens + completionTokens > 0;
+	const tokenMax = niceMax(
+		Math.max(0, ...days.flatMap((day) => [day.promptTokens, day.completionTokens])),
+	);
 	const activeDays = days.filter((day) => day.total > 0).length;
 
 	return (
@@ -47,9 +69,14 @@ export function AiDailyChart({ days }: { days: AdminAiOverview["byDay"] }) {
 						<CardDescription>{t("description")}</CardDescription>
 					</div>
 
-					<div className='flex items-center gap-4 text-xs text-muted-foreground'>
+					<div className='flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground'>
 						<LegendDot className='bg-blue-500' label={t("succeeded")} />
 						<LegendDot className='bg-rose-400' label={t("failed")} />
+						{hasTokens
+							? TOKEN_LINES.map((line) => (
+									<LegendLine key={line.key} color={line.color} dash={line.dash} label={t(line.key)} />
+								))
+							: null}
 					</div>
 				</div>
 			</CardHeader>
@@ -59,6 +86,7 @@ export function AiDailyChart({ days }: { days: AdminAiOverview["byDay"] }) {
 					{total === 0
 						? t("empty")
 						: t("summary", { total, activeDays, days: days.length, failed })}
+					{hasTokens ? ` ${t("tokenSummary", { prompt: promptTokens, completion: completionTokens })}` : null}
 				</p>
 
 				<div className='flex gap-2'>
@@ -83,7 +111,12 @@ export function AiDailyChart({ days }: { days: AdminAiOverview["byDay"] }) {
 						<div
 							className='relative flex h-full items-end gap-[3px]'
 							role='img'
-							aria-label={t("chartLabel", { total, failed })}
+							aria-label={[
+								t("chartLabel", { total, failed }),
+								hasTokens && t("tokenSummary", { prompt: promptTokens, completion: completionTokens }),
+							]
+								.filter(Boolean)
+								.join(". ")}
 						>
 							{days.map((day) => {
 								const succeeded = day.total - day.failed;
@@ -118,15 +151,55 @@ export function AiDailyChart({ days }: { days: AdminAiOverview["byDay"] }) {
 											<p>{t("tooltipTotal", { count: day.total })}</p>
 											<p className='text-blue-600'>{t("tooltipSucceeded", { count: succeeded })}</p>
 											<p className='text-rose-600'>{t("tooltipFailed", { count: day.failed })}</p>
+											{hasTokens ? (
+												<>
+													<p>{t("tooltipPromptTokens", { count: day.promptTokens })}</p>
+													<p>{t("tooltipCompletionTokens", { count: day.completionTokens })}</p>
+												</>
+											) : null}
 										</div>
 									</div>
 								);
 							})}
+
+							{hasTokens ? (
+								<svg
+									className='pointer-events-none absolute inset-0 size-full overflow-visible'
+									viewBox={`0 0 ${days.length} ${tokenMax}`}
+									preserveAspectRatio='none'
+									aria-hidden='true'
+								>
+									{TOKEN_LINES.map((line) => (
+										<polyline
+											key={line.key}
+											points={days
+												.map((day, index) => `${index + 0.5},${tokenMax - day[line.key]}`)
+												.join(" ")}
+											fill='none'
+											stroke={line.color}
+											strokeWidth='2'
+											strokeLinejoin='round'
+											strokeDasharray={line.dash}
+											vectorEffect='non-scaling-stroke'
+										/>
+									))}
+								</svg>
+							) : null}
 						</div>
 					</div>
+
+					{hasTokens ? (
+						<div className='flex h-48 w-10 shrink-0 flex-col justify-between text-[10px] text-muted-foreground'>
+							{[4, 3, 2, 1, 0].map((quarter) => (
+								<span key={quarter} className='-translate-y-1/2 leading-none first:translate-y-0 last:translate-y-0'>
+									{format.compactNumber((tokenMax * quarter) / 4)}
+								</span>
+							))}
+						</div>
+					) : null}
 				</div>
 
-				<div className='mt-2 ml-10 flex gap-[3px] text-[10px] text-muted-foreground'>
+				<div className={`mt-2 ml-10 ${hasTokens ? "mr-12" : ""} flex gap-[3px] text-[10px] text-muted-foreground`}>
 					{days.map((day, index) => (
 						<span key={day.date} className='min-w-0 flex-1 overflow-visible whitespace-nowrap'>
 							{index % labelEvery === 0 ? format.utcDay(day.date) : ""}

@@ -33,7 +33,13 @@ export interface AdminAiOverview {
 		tracked: boolean;
 		totals: Array<{ currency: string | null; amount: number }>;
 	};
-	byDay: Array<{ date: string; total: number; failed: number }>;
+	byDay: Array<{
+		date: string;
+		total: number;
+		failed: number;
+		promptTokens: number;
+		completionTokens: number;
+	}>;
 	byCapability: Array<{ capability: string; total: number; failed: number }>;
 	byModel: Array<{
 		provider: string;

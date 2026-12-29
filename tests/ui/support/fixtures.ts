@@ -623,8 +623,14 @@ export const aiOverview: AdminAiOverview = {
 	tokens: { prompt: 12_000, completion: 8_000, total: 20_000 },
 	cost: { tracked: false, totals: [] },
 	byDay: [
-		{ date: "2026-12-10", total: 0, failed: 0 },
-		{ date: "2026-12-11", total: 40, failed: 4 },
+		{ date: "2026-12-10", total: 0, failed: 0, promptTokens: 0, completionTokens: 0 },
+		{
+			date: "2026-12-11",
+			total: 40,
+			failed: 4,
+			promptTokens: 12_000,
+			completionTokens: 8_000,
+		},
 	],
 	byCapability: [{ capability: "GENERATE_PAGE_COMPOSITION", total: 40, failed: 4 }],
 	byModel: [
