@@ -1445,7 +1445,7 @@
 		},
 		"daily": {
 			"title": "Yêu cầu AI mỗi ngày",
-			"description": "Mỗi cột là một ngày (UTC): số yêu cầu AI đã bắt đầu và số bị lỗi. Rê chuột lên cột để xem số chính xác.",
+			"description": "Mỗi cột là một ngày (UTC): số yêu cầu AI đã bắt đầu và số bị lỗi. Đường là token đầu vào và đầu ra, đọc theo trục bên phải. Rê chuột lên cột để xem số chính xác.",
 			"succeeded": "Thành công",
 			"failed": "Lỗi",
 			"empty": "Không có yêu cầu AI nào trong khoảng này.",
@@ -1453,7 +1453,12 @@
 			"chartLabel": "Yêu cầu AI mỗi ngày: {total, number} yêu cầu, {failed, number} lỗi",
 			"tooltipTotal": "{count, number} yêu cầu",
 			"tooltipSucceeded": "{count, number} thành công",
-			"tooltipFailed": "{count, number} lỗi"
+			"tooltipFailed": "{count, number} lỗi",
+			"promptTokens": "Token đầu vào",
+			"completionTokens": "Token đầu ra",
+			"tokenSummary": "{prompt, number} token đầu vào, {completion, number} token đầu ra.",
+			"tooltipPromptTokens": "{count, number} token đầu vào",
+			"tooltipCompletionTokens": "{count, number} token đầu ra"
 		},
 		"breakdowns": {
 			"failedCount": "{count, number} lỗi",

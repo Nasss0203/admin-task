@@ -1445,7 +1445,7 @@
 		},
 		"daily": {
 			"title": "AI requests per day",
-			"description": "Each bar is one day (UTC): how many AI requests were started and how many of them failed. Hover a bar for the exact numbers.",
+			"description": "Each bar is one day (UTC): how many AI requests were started and how many of them failed. The lines are prompt and completion tokens, read on the right axis. Hover a bar for the exact numbers.",
 			"succeeded": "Succeeded",
 			"failed": "Failed",
 			"empty": "No AI requests in this period.",
@@ -1453,7 +1453,12 @@
 			"chartLabel": "AI requests per day: {total} requests, {failed} failed",
 			"tooltipTotal": "{count, plural, one {# request} other {# requests}}",
 			"tooltipSucceeded": "{count, number} succeeded",
-			"tooltipFailed": "{count, number} failed"
+			"tooltipFailed": "{count, number} failed",
+			"promptTokens": "Prompt tokens",
+			"completionTokens": "Completion tokens",
+			"tokenSummary": "{prompt, number} prompt tokens, {completion, number} completion tokens.",
+			"tooltipPromptTokens": "{count, number} prompt tokens",
+			"tooltipCompletionTokens": "{count, number} completion tokens"
 		},
 		"breakdowns": {
 			"failedCount": "{count, number} failed",

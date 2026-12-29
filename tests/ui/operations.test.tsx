@@ -98,6 +98,15 @@ describe("AI operations", () => {
 		const { user } = await renderApp("/ai");
 		expect(await screen.findByText("Most common: AI_TIMEOUT")).toBeInTheDocument();
 		expect(screen.getByText("12,000 prompt · 8,000 completion")).toBeInTheDocument();
+		const chart = screen.getByRole("img", {
+			name: "AI requests per day: 40 requests, 4 failed. 12,000 prompt tokens, 8,000 completion tokens.",
+		});
+		expect(
+			[...chart.querySelectorAll("polyline")].map((line) => line.getAttribute("points")),
+		).toEqual(["0.5,20000 1.5,8000", "0.5,20000 1.5,12000"]);
+		expect(within(chart).getByText("12,000 prompt tokens")).toBeInTheDocument();
+		expect(within(chart).getByText("8,000 completion tokens")).toBeInTheDocument();
+		expect(screen.getByText("20K")).toBeInTheDocument();
 		const row = within(await rowOf("Model did not answer in time"));
 		expect(row.getByRole("link", { name: "Design Studio" })).toHaveAttribute(
 			"href",
@@ -139,7 +148,9 @@ describe("AI operations", () => {
 				byStatus: [],
 			},
 			tokens: { prompt: 0, completion: 0, total: 0 },
-			byDay: [{ date: "2026-12-11", total: 0, failed: 0 }],
+			byDay: [
+				{ date: "2026-12-11", total: 0, failed: 0, promptTokens: 0, completionTokens: 0 },
+			],
 			byCapability: [],
 			byModel: [],
 			topWorkspaces: [],
@@ -153,6 +164,12 @@ describe("AI operations", () => {
 			await screen.findByText("No workspace used AI in this period."),
 		).toBeInTheDocument();
 		expect(screen.getByText("No errors in this period.")).toBeInTheDocument();
+		expect(
+			screen
+				.getByRole("img", { name: "AI requests per day: 0 requests, 0 failed" })
+				.querySelector("polyline"),
+		).toBeNull();
+		expect(screen.queryByText("Prompt tokens")).not.toBeInTheDocument();
 	});
 
 	it("shows a failed load and a missing permission", async () => {
