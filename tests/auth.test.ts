@@ -103,12 +103,15 @@ test("login stores only the access token and current user in memory", async () =
 	});
 });
 
-test("refresh and logout requests send an empty body with credentials", () => {
+test("refresh outlives its page and keeps the browser User-Agent, logout is a plain request", () => {
 	assert.deepEqual(createRefreshRequest(), {
 		method: "POST",
 		url: "/auth/refresh",
 		data: {},
 		withCredentials: true,
+		adapter: "fetch",
+		fetchOptions: { keepalive: true },
+		headers: { "User-Agent": false },
 	});
 	assert.deepEqual(createLogoutRequest(), {
 		method: "POST",

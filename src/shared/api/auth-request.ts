@@ -3,9 +3,9 @@ export interface AuthRequestSpec<TBody = undefined> {
 	url: string;
 	data?: TBody;
 	withCredentials: true;
-	headers?: {
-		Authorization: string;
-	};
+	headers?: { Authorization: string } | { "User-Agent": false };
+	adapter?: "fetch";
+	fetchOptions?: { keepalive: true };
 }
 
 export function createLoginRequest<TBody>(
@@ -27,6 +27,9 @@ export function createRefreshRequest(): AuthRequestSpec<
 		url: "/auth/refresh",
 		data: {},
 		withCredentials: true,
+		adapter: "fetch",
+		fetchOptions: { keepalive: true },
+		headers: { "User-Agent": false },
 	};
 }
 

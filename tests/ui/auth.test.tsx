@@ -109,7 +109,7 @@ describe("temporary token refresh failures", () => {
 		["the network is down", loseConnection(AxiosError.ERR_NETWORK), 3],
 		["the server answers 503", failWith(503), 3],
 		["the server answers 429", failWith(429), 1],
-		["no answer comes in time", loseConnection(AxiosError.ECONNABORTED), 1],
+		["no answer comes in time", loseConnection(AxiosError.ETIMEDOUT), 1],
 	])("keeps the session and offers to retry when %s", async (_reason, arrange, calls) => {
 		await renderApp("/users", { arrange });
 
